@@ -16,7 +16,7 @@ An accessible Cover-style block with background video, a poster fallback, and vi
 
 RAN Enhanced Cover adds the `ran/enhanced-cover` block to the Media category. It combines a background video or poster image with nested WordPress blocks, focal-point controls, a background surface color, an independent color wash, and a native pause/play button.
 
-The block deliberately starts without autoplay in its HTML. Its small frontend script is loaded only for blocks with a selected video, and starts playback only when the visitor has not requested reduced motion. A visitor can pause every Video Cover block on the site; that preference is stored only in browser local storage when available. The plugin does not set or read cookies and does not send data to a third-party service.
+The block deliberately starts without autoplay in its HTML. Its small frontend script is loaded only for blocks with a selected video, and starts playback only when the visitor has not requested reduced motion. A visitor can pause every RAN Enhanced Cover block on the site; that preference is stored only in browser local storage when available. The plugin does not set or read cookies and does not send data to a third-party service.
 
 == Installation ==
 
@@ -41,10 +41,7 @@ The video remains paused. The poster image, or the first available video frame, 
 == Changelog ==
 
 = 1.3.4 =
-* Updated release packaging metadata and WordPress 7.2 compatibility verification.
-
-= 1.3.0 =
-* Streamlined block gradient serialization and build metadata formatting.
+* Release packaging and workflow maintenance; no changes to block behavior.
 
 = 1.1.0 =
 * Renamed the plugin and block to RAN Enhanced Cover (`ran/enhanced-cover`).

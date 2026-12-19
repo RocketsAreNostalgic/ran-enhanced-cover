@@ -10,8 +10,9 @@ This page is for contributors running local checks on RAN Enhanced Cover. The su
 
 - Node.js `24.21.0`
 - pnpm `11.5.2`
-- PHP `8.0` or newer (with `zip` for release archives)
+- PHP `8.3` for local quality tooling (matching CI; runtime floor remains PHP 8.0+, with `zip` for release archives)
 - Composer 2
+- WP-CLI `2.12.0` (required for `pnpm pot` and `pnpm check:generated`)
 - Python 3 (used by `composer test:quality` and archive coverage checks)
 
 Install from the committed lockfiles:
@@ -34,7 +35,7 @@ php scripts/build-release.php --check
 
 - `pnpm check` runs `lint:pkg-json`, `lint:js`, `lint:css`, and `format:check` across the root and build workspaces.
 - `pnpm check:generated` runs `pnpm build` and `pnpm i18n:pot`, then fails if `build/blocks/` or `languages/ran-enhanced-cover.pot` differs from Git.
-- `composer check` runs PHP syntax linting (`lint:syntax`), PHPCS (`standards`), contract tests (`test:quality`), and PHPStan level 4 (`analyze`) targeting PHP 8.0 across the entrypoint, `includes/`, source and generated block templates, scripts, and tests.
+- `composer check` runs PHP syntax linting (`lint:syntax`) and PHPCS (`standards`) across runtime code, scripts, and tests, contract tests (`test:quality`), and PHPStan level 4 (`analyze`) targeting PHP 8.0 across the entrypoint, `includes/`, source and generated block templates, and scripts.
 - `php scripts/build-release.php --check` builds a temporary archive, validates every version mirror and the runtime allowlist in `release-include.txt`, and discards the file.
 
 Run `pnpm build` and `pnpm i18n:pot` after changing source files under `blocks/` or user-facing strings, then commit the updated `build/blocks/` assets and `languages/ran-enhanced-cover.pot`.
