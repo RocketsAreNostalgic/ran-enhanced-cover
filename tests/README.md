@@ -13,9 +13,9 @@ composer test:integration
 The test library must contain `includes/functions.php` and a WordPress test
 database configured by the standard WordPress test bootstrap. The GitHub
 Actions workflow provisions the database and test library for WordPress 6.5 on
-PHP 8.0 and WordPress 7.1.3 on PHP 8.5. Both ordinary source changes and main
+PHP 8.0 and WordPress 7.2 on PHP 8.5. Both ordinary source changes and main
 pushes exercise these endpoints; recognized Release Please candidates retain the
-bounded WordPress 7.1.3 / PHP 8.5 lane. The upper WordPress target is explicit so
+bounded WordPress 7.2 / PHP 8.5 lane. The upper WordPress target is explicit so
 the PHPUnit library and fresh ZIP installation use the same released version,
 rather than combining the latest stable core with the development test library.
 

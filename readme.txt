@@ -2,7 +2,7 @@
 Contributors: rocketsarenostalgic
 Tags: block, video, cover, accessibility, reduced-motion
 Requires at least: 6.5
-Tested up to: 7.1
+Tested up to: 7.2
 Requires PHP: 8.0
 <!-- x-release-please-start-version -->
 Stable tag: 1.3.4
