@@ -40,12 +40,7 @@ The video remains paused. The poster image, or the first available video frame, 
 
 == Changelog ==
 
-= 1.3.4 =
-* Release packaging and workflow maintenance; no changes to block behavior.
-
-= 1.1.0 =
-* Renamed the plugin and block to RAN Enhanced Cover (`ran/enhanced-cover`).
-* Added ordered multi-source video support, transparent media surface backgrounds, Cover-aligned controls, and improved pause-control spacing.
+<!-- generated-from: CHANGELOG.md -->
 
 = 1.0.0 =
 * First public release.

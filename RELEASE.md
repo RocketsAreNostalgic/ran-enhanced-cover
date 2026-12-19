@@ -24,7 +24,7 @@ Use `feat:` or `fix:` only for user-visible or packaged changes that should trig
 3. `.github/workflows/release-please.yml` delegates Release Please PR creation and exact-asset promotion to the pinned shared Profile B workflow. Release archives are created as drafts, promoted strictly from successful `main` Quality artifacts, and marked immutable once published.
 4. `.github/workflows/deploy-wordpress-org.yml` observes successful `Release Please` runs and remains disabled while `wordpress-org/deployment.json` has `"enabled": false`.
 
-When packaging `readme.txt`, `scripts/build-release.php` strips Release Please HTML marker comments (`<!-- x-release-please-start-version -->` and `<!-- x-release-please-end -->`) and verifies that `Stable tag`, `License`, and `License URI` stay contiguous.
+When packaging `readme.txt`, `scripts/build-release.php` strips Release Please HTML marker comments (`<!-- x-release-please-start-version -->` and `<!-- x-release-please-end -->`), automatically expands `<!-- generated-from: CHANGELOG.md -->` from `CHANGELOG.md` into WordPress.org `== Changelog ==` entries, and verifies that `Stable tag`, `License`, and `License URI` stay contiguous and that the changelog contains the packaged version. Never edit `readme.txt` changelog entries manually on Release Please pull requests.
 
 ## Local archive check
 

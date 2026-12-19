@@ -128,10 +128,84 @@ function ran_enhanced_cover_release_files( string $root, array $allowlist ): arr
 }
 
 /**
+ * Convert Release Please CHANGELOG.md entries into WordPress.org changelog text.
+ *
+ * @param string $root Plugin root.
+ * @return string
+ * @throws RuntimeException When CHANGELOG.md cannot be read or contains no releases.
+ */
+function ran_enhanced_cover_release_changelog_from_markdown( string $root ): string {
+	$markdown = file_get_contents( $root . '/CHANGELOG.md' );
+
+	if ( false === $markdown ) {
+		throw new RuntimeException( 'Unable to read CHANGELOG.md.' );
+	}
+
+	$lines           = preg_split( '/\r\n|\n|\r/', $markdown );
+	$sections        = array();
+	$current_heading = null;
+	$current_bullets = array();
+
+	if ( false === $lines ) {
+		throw new RuntimeException( 'Unable to parse CHANGELOG.md.' );
+	}
+
+	foreach ( $lines as $line ) {
+		if ( preg_match( '/^##\s+(?:\[([0-9][0-9A-Za-z.+-]*)\]\([^)]+\)|([0-9][0-9A-Za-z.+-]*))(?:\s+\((\d{4}-\d{2}-\d{2})\))?\s*$/', $line, $matches ) ) {
+			if ( null !== $current_heading && ! empty( $current_bullets ) ) {
+				$sections[] = $current_heading . "\n" . implode( "\n", $current_bullets );
+			}
+
+			$version         = '' !== $matches[1] ? $matches[1] : $matches[2];
+			$date            = $matches[3] ?? '';
+			$current_heading = '' !== $date ? '= ' . $version . ' - ' . $date . ' =' : '= ' . $version . ' =';
+			$current_bullets = array();
+			continue;
+		}
+
+		if ( null === $current_heading || str_starts_with( $line, '### ' ) ) {
+			continue;
+		}
+
+		if ( ! preg_match( '/^\*\s+(.+)$/', $line, $matches ) ) {
+			continue;
+		}
+
+		$entry = preg_replace( '/\s*\(\[(?:#\d+|[0-9a-f]{7,40})\]\([^)]+\)\)/', '', $matches[1] );
+		$entry = null === $entry ? '' : preg_replace( '/^\*\*([^*]+):\*\*\s*/', '$1: ', $entry );
+		$entry = null === $entry ? '' : trim( $entry );
+
+		if ( '' !== $entry ) {
+			$current_bullets[] = '* ' . $entry;
+		}
+	}
+
+	if ( null !== $current_heading && ! empty( $current_bullets ) ) {
+		$sections[] = $current_heading . "\n" . implode( "\n", $current_bullets );
+	}
+
+	if ( empty( $sections ) ) {
+		throw new RuntimeException( 'No changelog entries were found in CHANGELOG.md.' );
+	}
+
+	$max_versions = 20;
+	$truncated    = count( $sections ) > $max_versions;
+	$sections     = array_slice( $sections, 0, $max_versions );
+	$rendered     = implode( "\n\n", $sections );
+
+	if ( $truncated ) {
+		$rendered .= "\n\n* Older releases are listed in CHANGELOG.md on GitHub.";
+	}
+
+	return $rendered;
+}
+
+/**
  * Return the release-ready contents for a runtime file.
  *
  * Release Please needs marker lines in the source readme, but those control
- * comments are not part of the WordPress.org package metadata.
+ * comments are not part of the WordPress.org package metadata. The build also
+ * expands the changelog marker from CHANGELOG.md so readme.txt stays automated.
  *
  * @param string $root Plugin root.
  * @param string $file Runtime relative path.
@@ -157,6 +231,20 @@ function ran_enhanced_cover_release_file_contents( string $root, string $file ):
 
 	if ( null === $contents ) {
 		throw new RuntimeException( 'Unable to prepare readme.txt for release.' );
+	}
+
+	$changelog = ran_enhanced_cover_release_changelog_from_markdown( $root );
+	$matched   = 0;
+	$contents  = preg_replace_callback(
+		'/^[\t ]*<!-- generated-from: CHANGELOG\.md -->[\t ]*$/m',
+		static fn(): string => $changelog,
+		$contents,
+		-1,
+		$matched
+	);
+
+	if ( null === $contents || 1 !== $matched ) {
+		throw new RuntimeException( 'readme.txt must contain exactly one generated-from: CHANGELOG.md marker.' );
 	}
 
 	return $contents;
@@ -306,6 +394,7 @@ function ran_enhanced_cover_release_validate_archive( string $archive_path, arra
 	$expected_readme         = ran_enhanced_cover_release_file_contents( dirname( __DIR__ ), 'readme.txt' );
 	$readme_metadata_pattern = '/^Stable tag:[\t ]*' . preg_quote( $version, '/' ) . '[\t ]*\RLicense:[\t ]*[^\r\n]+\RLicense URI:[\t ]*https?:\/\/[^\s]+[\t ]*$/mi';
 	$release_marker_pattern  = '/^[\t ]*<!-- x-release-please-(?:start-version|end) -->[\t ]*$/m';
+	$changelog_entry_pattern = '/^=\s*' . preg_quote( $version, '/' ) . '(?:\s+-\s+\d{4}-\d{2}-\d{2})?\s*=\s*$/m';
 
 	if (
 		false === $plugin_file ||
@@ -318,6 +407,8 @@ function ran_enhanced_cover_release_validate_archive( string $archive_path, arra
 		! str_contains( $plugin_file, "RAN_VIDEO_COVER_VERSION', '" . $version . "'" ) ||
 		! preg_match( '/^Stable tag:\s*' . preg_quote( $version, '/' ) . '\s*$/mi', $readme ) ||
 		preg_match( $release_marker_pattern, $readme ) ||
+		str_contains( $readme, '<!-- generated-from: CHANGELOG.md -->' ) ||
+		! preg_match( $changelog_entry_pattern, $readme ) ||
 		! preg_match( $readme_metadata_pattern, $readme ) ||
 		! str_contains( $pot, 'Project-Id-Version: RAN Enhanced Cover ' . $version ) ||
 		! preg_match( '/"version"\s*:\s*"' . preg_quote( $version, '/' ) . '"/', $source_block ) ||
