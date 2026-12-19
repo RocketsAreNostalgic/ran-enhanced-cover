@@ -7,26 +7,25 @@ submission.
 
 ## Publish blockers
 
--   [ ] Confirm the WordPress.org plugin slug `ran-enhanced-cover`, contributor
-        account, support ownership, and public repository links are final.
+-   [ ] Confirm the WordPress.org plugin slug `ran-enhanced-cover`, contributors
+        (`rocketsarenostalgic, bnjmnrsh`), support ownership, and public repository links are final.
 -   [ ] Confirm the committed directory artwork in `wordpress-org/assets/` is
-        licence-cleared, project-owned, and approved for public directory use.
+        license-cleared, project-owned, and approved for public directory use.
 -   [ ] Add any required WordPress.org screenshots to `wordpress-org/assets/` and
         update `readme.txt` if screenshots are included in the directory listing.
         Current assets cover icons and banners only.
 -   [ ] Review `readme.txt` against the current WordPress.org readme validator,
         including tags, external-service/privacy language, the current stable tag, and
-        the declared `Tested up to` value.
+        the declared `Tested up to` value (`7.2`).
 -   [ ] Run the full local release gate from a clean worktree:
 
         ```sh
         pnpm install --frozen-lockfile
-        composer install
+        composer install --no-interaction
         pnpm check
         pnpm build
         pnpm check:build
-        composer lint:syntax
-        composer standards
+        composer check
         pnpm pot
         pnpm release
         pnpm release:verify
@@ -39,7 +38,7 @@ submission.
 -   [ ] Run the browser smoke test in `tests/browser/` against a clean WordPress
         install and capture pass/fail notes for the release record.
 -   [ ] Install the generated ZIP into a fresh WordPress site and verify block
-        insertion, saved markup, frontend playback, reduced-motion behaviour,
+        insertion, saved markup, frontend playback, reduced-motion behavior,
         poster fallback, and pause/play persistence.
 -   [ ] Confirm the release ZIP contains the built `build/blocks/` runtime assets
         and excludes development-only files.

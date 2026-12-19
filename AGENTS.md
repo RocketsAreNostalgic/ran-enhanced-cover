@@ -117,10 +117,6 @@ Profile B workflow. WordPress.org publication is a separate downstream observer 
 Profile B caller. It binds the exact main SHA to the already-immutable GitHub
 release before deployment and must not block or mutate the canonical GitHub release.
 
-Treat the existing initial-release preparation commit as the bootstrap
-boundary, preserve version `1.0.0` in the initial manifest, and review the
-first generated release PR before merging it.
-
 ## External AI agent prohibition
 
 Do not invoke, delegate work to, tag, enable, or otherwise use Blacksmith [code]smith,

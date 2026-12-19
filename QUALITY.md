@@ -1,64 +1,60 @@
-# PHP quality acceptance
+# Quality checks
 
-Issue #30 owns the residual quality work after the completed release migration.
-The support floor remains WordPress 6.5 / PHP 8.0. No interactive block/editor
-behavior is changed or claimed verified by this analysis slice.
+**RAN Enhanced Cover technical documentation** · Rockets Are Nostalgic
 
-## Analysis
+---
 
-`composer analyze` is an initial blocking PHPStan level 4 gate, targeting PHP 8.0
-with a 512 MB limit. Direct roots cover all PHP in the plugin entrypoint,
-includes, source/generated block templates and metadata, and maintained scripts.
-Locked WordPress 6.5.7 stubs supply symbols only; bootstrap constants model
-runtime-derived paths without executing plugin hooks. Render-file PHPDoc declares
-the attributes and inner content supplied by WordPress. Source/generated copies
-remain identical and executable behavior is unchanged. There is no error baseline
-or ignored diagnostic; existing locked package records are retained.
+This page is for contributors running local checks on RAN Enhanced Cover. The supported runtime floor is WordPress 6.5 or newer and PHP 8.0 or newer.
 
-The level-5 probe identifies four numeric-to-esc_attr calls in each render copy.
-They currently rely on WordPress's scalar string conversion. Resolving this typing
-boundary and any level increase require separately reviewed behavior evidence;
-this initial level-4 gate is not represented as level 5 or UI acceptance.
-`composer check` runs syntax, standards, `test:quality` and analysis.
+## Prerequisites
 
-## Coverage and remaining acceptance
+- Node.js `24.21.0`
+- pnpm `11.5.2`
+- PHP `8.0` or newer (with `zip` for release archives)
+- Composer 2
+- Python 3 (used by `composer test:quality` and archive coverage checks)
 
-PHPCS/PHPCBF share the same configuration and source/template/test roots. Runtime
-metadata and generated copies retain syntax/generated checks; maintained scripts
-now also use PHPCS/PHPCBF with narrow standalone CLI exceptions. The Blocks.php
-filename exception preserves the established autoload/metadata identity.
-There is no PHP-CS-Fixer dependency or parallel PHP formatter to remove.
+Install from the committed lockfiles:
 
-PHPUnit requires WordPress/database and remains `test:integration`; generated
-block/POT checks, deterministic archive verification, fresh ZIP installation and
-Plugin Check remain required in native CI. Syntax discovery/failure controls,
-formatter evidence and final CI/review/merge acceptance remain tracked in #30.
+```sh
+pnpm install --frozen-lockfile
+composer install --no-interaction
+```
 
-## Final standards and syntax scope
+The private `tools/wordpress-build` workspace isolates `@wordpress/scripts` and its compatible peers so build dependencies do not alter the root lint toolchain. Build and start commands still run from the plugin root.
 
-The syntax runner now includes generated runtime PHP and rejects empty selection.
-Ordinary `test:quality` uses actual-parser fixtures for malformed source in runtime,
-source/generated blocks, scripts and tests, safe filenames, dependency pruning,
-partial discovery failure and PHP process failures. Config-driven standards tests
-prove all authored PHP roots reject formatting defects and that fixes are stable.
-The checks use explicit exceptions rather than Python's removable assertions and
-remain active under Python optimization. Python 3 is an ordinary-test prerequisite.
+## Ordinary local checks
 
-The native Quality job checks PHP entries in the finished release ZIP against
-direct PHPStan roots. A disposable ZIP with an uncovered root PHP file proves
-that later packaging changes fail until analysis is updated. Imported or
-excluded PHPStan paths require review. This leaves the level-4 floor, archive
-bytes and installed behavior unchanged.
+```sh
+pnpm check
+pnpm check:generated
+composer check
+php scripts/build-release.php --check
+```
 
-The blanket scripts exclusion is removed. Packaging exception messages target a
-terminal, not HTML; native local filesystem operations run without WordPress.
-Only these concrete host assumptions are exempted in the relevant CLI files.
-PHPCBF's alignment changes preserve executable tokens. Existing WordPress/database,
-generated build/POT, reproducible archive/install and Plugin Check gates remain
-required. Native final-head/main and review evidence is recorded in #30.
+- `pnpm check` runs `lint:pkg-json`, `lint:js`, `lint:css`, and `format:check` across the root and build workspaces.
+- `pnpm check:generated` runs `pnpm build` and `pnpm i18n:pot`, then fails if `build/blocks/` or `languages/ran-enhanced-cover.pot` differs from Git.
+- `composer check` runs PHP syntax linting (`lint:syntax`), PHPCS (`standards`), contract tests (`test:quality`), and PHPStan level 4 (`analyze`) targeting PHP 8.0 across the entrypoint, `includes/`, source and generated block templates, scripts, and tests.
+- `php scripts/build-release.php --check` builds a temporary archive, validates every version mirror and the runtime allowlist in `release-include.txt`, and discards the file.
 
-Maintained `tests/wp-tests-config.php.template` is explicitly included in syntax
-and PHP-tokenized PHPCS/PHPCBF selection. Actual-command regressions introduce
-malformed PHP and formatting defects in this template, and snapshot repeatability
-includes its bytes. Its `$table_prefix` assignment has one narrow exception because
-WordPress requires that configuration global; other template checks remain active.
+Run `pnpm build` and `pnpm i18n:pot` after changing source files under `blocks/` or user-facing strings, then commit the updated `build/blocks/` assets and `languages/ran-enhanced-cover.pot`.
+
+## PHPCS and PHPStan scope
+
+PHPCS and PHPCBF share `phpcs.xml.dist`, inheriting from `ran/coding-standards` while keeping this plugin's WordPress 6.5+ / PHP 8.0+ floor, `ran-enhanced-cover` text domain, and narrow file-specific annotations (including standalone CLI scripts and `tests/wp-tests-config.php.template`). Use `composer standards:fix` to apply safe PHPCBF fixes.
+
+PHPStan runs from `phpstan.neon.dist` at level 4 with a 512 MB memory limit and no baseline file. The CI Quality workflow verifies that every PHP file in the release archive is covered by PHPStan's direct roots via `tests/phpstan-archive-coverage.py`.
+
+## Integration, browser, and Plugin Check gates
+
+- `composer test:integration` runs the WordPress PHPUnit suite when `WP_TESTS_DIR` is configured.
+- `pnpm test:browser` runs opt-in Playwright checks when fixture URLs are provided.
+- `pnpm release:verify` verifies a built ZIP under `dist/` against the runtime allowlist and version sources.
+- `pnpm release:plugin-check` runs WordPress Plugin Check against a built ZIP in an environment where Plugin Check is installed.
+
+## Where next
+
+- [Integration and browser tests](tests/README.md): how to configure `WP_TESTS_DIR`, CI compatibility lanes, and Playwright fixtures.
+- [Release process](RELEASE.md): how Release Please builds, promotes, and prepares archives for WordPress.org.
+- [Overview](README.md): what RAN Enhanced Cover does and how site owners install and use it.
+- [WordPress.org deployment](wordpress-org/DEPLOYMENT.md): how automated SVN deployment stays gated until directory approval.
