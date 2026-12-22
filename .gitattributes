@@ -9,7 +9,7 @@
 /.eslintrc.json export-ignore
 /.gitignore export-ignore
 /.prettierignore export-ignore
-/.stylelintrc.json export-ignore
+/stylelint.config.mjs export-ignore
 /.wp-env.json export-ignore
 /package.json export-ignore
 /pnpm-lock.yaml export-ignore

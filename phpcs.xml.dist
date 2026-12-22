@@ -37,11 +37,27 @@
 		</properties>
 	</rule>
 
-	<!-- This legacy/runtime filename is dictated by WordPress metadata. -->
-	<rule ref="WordPress.Files.FileName.NotHyphenatedLowercase">
-		<exclude-pattern>*/includes/Blocks.php</exclude-pattern>
+	<rule ref="WordPress.NamingConventions.PrefixAllGlobals">
+		<properties>
+			<property name="prefixes" type="array">
+				<element value="ran_enhanced_cover"/>
+				<element value="ran_video_cover"/>
+				<element value="RAN\VideoCover"/>
+			</property>
+		</properties>
 	</rule>
-	<rule ref="WordPress.Files.FileName.InvalidClassFileName">
-		<exclude-pattern>*/includes/Blocks.php</exclude-pattern>
+
+	<!-- WordPress includes render.php inside a function, and the others run without WordPress, so none of these variables reach its global scope. -->
+	<rule ref="WordPress.NamingConventions.PrefixAllGlobals.NonPrefixedVariableFound">
+		<exclude-pattern>*/blocks/media/video-cover/render.php</exclude-pattern>
+		<exclude-pattern>*/scripts/prepare-pot-for-release.php</exclude-pattern>
+		<exclude-pattern>*/scripts/verify-release.php</exclude-pattern>
+		<exclude-pattern>*/tests/release-changelog-contract.php</exclude-pattern>
 	</rule>
+	<!-- WordPress chooses the constant names in its test configuration. -->
+	<rule ref="WordPress.NamingConventions.PrefixAllGlobals.NonPrefixedConstantFound">
+		<exclude-pattern>*/tests/wp-tests-config.php.template</exclude-pattern>
+	</rule>
+
+	<rule ref="Generic.CodeAnalysis.UnusedFunctionParameter"/>
 </ruleset>
