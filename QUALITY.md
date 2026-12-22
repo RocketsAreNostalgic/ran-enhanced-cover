@@ -9,7 +9,7 @@ This page is for contributors running local checks on RAN Enhanced Cover. The su
 ## Prerequisites
 
 - Node.js `24.21.0`
-- pnpm `11.5.2`
+- pnpm `11.13.1`
 - PHP `8.3` for local quality tooling (matching CI; runtime floor remains PHP 8.0+, with `zip` for release archives)
 - Composer 2
 - WP-CLI `2.12.0` (required for `pnpm pot` and `pnpm check:generated`)
@@ -53,6 +53,7 @@ PHPStan runs from `phpstan.neon.dist` at level 4 with a 512 MB memory limit and 
 - `pnpm test:browser` runs opt-in Playwright checks when fixture URLs are provided.
 - `pnpm release:verify` verifies a built ZIP under `dist/` against the runtime allowlist and version sources.
 - `pnpm release:plugin-check` runs WordPress Plugin Check against a built ZIP in an environment where Plugin Check is installed.
+- CI runs Plugin Check on the release ZIP through the shared [Plugin Check workflow](https://github.com/RocketsAreNostalgic/.github/blob/main/docs/quality/QUALITY_WORKFLOWS.md#plugin-check), and fails on errors and warnings.
 
 ## Where next
 
