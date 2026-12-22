@@ -25,6 +25,9 @@
 	<!-- Shared RAN WordPress/WPCS/PHPCompatibility ancestry. -->
 	<rule ref="RANWordPressPlugin"/>
 
+	<!-- Require a complete docblock on every file, class, function, and property. -->
+	<rule ref="WordPress-Docs"/>
+
 	<!-- Repository identity remains local. -->
 	<rule ref="WordPress.WP.I18n">
 		<properties>

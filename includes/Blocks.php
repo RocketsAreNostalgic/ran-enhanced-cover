@@ -30,7 +30,7 @@ final class Blocks {
 	 * Source files are intentionally not a production fallback: they contain
 	 * unbundled imports and do not include the generated stylesheet assets.
 	 *
-	 * @var string[]
+	 * @var list<string>
 	 */
 	private const REQUIRED_BUILD_FILES = array(
 		'block.json',
@@ -48,7 +48,7 @@ final class Blocks {
 	 *
 	 * @return void
 	 */
-	public static function register() {
+	public static function register(): void {
 		if ( ! function_exists( 'register_block_type' ) ) {
 			return;
 		}
@@ -75,7 +75,7 @@ final class Blocks {
 	 *
 	 * @return void
 	 */
-	private static function register_view_script() {
+	private static function register_view_script(): void {
 		$asset = require self::block_directory() . '/view.asset.php';
 
 		wp_register_script(
@@ -92,7 +92,7 @@ final class Blocks {
 	 *
 	 * @return void
 	 */
-	public static function display_build_notice() {
+	public static function display_build_notice(): void {
 		if ( ! is_admin() || ! current_user_can( 'activate_plugins' ) || self::build_is_complete() ) {
 			return;
 		}
@@ -112,16 +112,16 @@ final class Blocks {
 	 *
 	 * @return bool
 	 */
-	private static function build_is_complete() {
+	private static function build_is_complete(): bool {
 		return array() === self::missing_build_files();
 	}
 
 	/**
 	 * Return the generated files that are missing from the release.
 	 *
-	 * @return string[]
+	 * @return list<string>
 	 */
-	private static function missing_build_files() {
+	private static function missing_build_files(): array {
 		$block_directory = self::block_directory();
 		$missing_files   = array();
 
@@ -139,7 +139,7 @@ final class Blocks {
 	 *
 	 * @return string
 	 */
-	private static function block_directory() {
+	private static function block_directory(): string {
 		return RAN_VIDEO_COVER_PLUGIN_DIR . 'build/blocks/media/video-cover';
 	}
 }

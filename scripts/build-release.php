@@ -438,6 +438,8 @@ function ran_enhanced_cover_release_validate_archive( string $archive_path, arra
  *
  * @param array<int,string> $arguments Command arguments, including the script path.
  * @return int Process exit status.
+ *
+ * phpcs:ignore Squiz.Commenting.FunctionCommentThrowTag.Missing -- Caught below and returned as an exit status.
  */
 function ran_enhanced_cover_release_main( array $arguments ): int {
 	$root        = dirname( __DIR__ );

@@ -1,3 +1,10 @@
+/**
+ * Editor script for the RAN Enhanced Cover block.
+ *
+ * Registers `ran/enhanced-cover` and owns its toolbar, settings, and preview.
+ * WordPress saves only the inner blocks, and `render.php` builds the public page,
+ * so changes to classes or CSS variables here need the same change there.
+ */
 import {
 	BlockControls,
 	InnerBlocks,
@@ -33,6 +40,30 @@ import { __ } from '@wordpress/i18n';
 
 import './editor.css';
 import './style.css';
+
+/**
+ * Block attributes, as declared in `block.json`.
+ *
+ * @typedef {Object<string, any>} BlockAttributes
+ */
+
+/**
+ * One spacing preset from the active theme.
+ *
+ * @typedef {{name: string, slug: string, size: string}} SpacingSize
+ */
+
+/**
+ * One theme color.
+ *
+ * @typedef {{name: string, slug: string, color: string}} PaletteColor
+ */
+
+/**
+ * One background video file.
+ *
+ * @typedef {{id: number, url: string}} VideoSource
+ */
 
 const ICON = el(
 	'svg',
@@ -93,6 +124,12 @@ const MIN_HEIGHT_UNITS = [
 	{ value: 'vh', label: 'vh', default: 50 },
 ];
 
+/**
+ * Build the class name for a content position.
+ *
+ * @param {string} [contentPosition] Position such as `center left`.
+ * @return {string} Position class name.
+ */
 function positionClass(contentPosition) {
 	return (
 		'is-position-' +
@@ -100,6 +137,12 @@ function positionClass(contentPosition) {
 	);
 }
 
+/**
+ * Get the CSS color for the wash over the media.
+ *
+ * @param {BlockAttributes} attributes Block attributes.
+ * @return {string} CSS color.
+ */
 function overlayValue(attributes) {
 	if (attributes.customOverlayColor) {
 		return attributes.customOverlayColor;
@@ -112,6 +155,12 @@ function overlayValue(attributes) {
 	return '#121212';
 }
 
+/**
+ * Get the CSS color behind the media.
+ *
+ * @param {BlockAttributes} attributes Block attributes.
+ * @return {string} CSS color, or `transparent` when none is set.
+ */
 function backgroundValue(attributes) {
 	if (attributes.customBackgroundColor) {
 		return attributes.customBackgroundColor;
@@ -128,10 +177,22 @@ function backgroundValue(attributes) {
 	return 'transparent';
 }
 
+/**
+ * Fall back to the default corner when a saved button position is not allowed.
+ *
+ * @param {string} value Saved position.
+ * @return {string} One of `CONTROL_POSITIONS`.
+ */
 function controlPosition(value) {
 	return CONTROL_POSITIONS.includes(value) ? value : 'bottom right';
 }
 
+/**
+ * Join the saved minimum height and unit for the unit control.
+ *
+ * @param {BlockAttributes} attributes Block attributes.
+ * @return {string} CSS length such as `80vh`.
+ */
 function minHeightValue(attributes) {
 	const value = Number.isFinite(Number(attributes.minHeight))
 		? attributes.minHeight
@@ -145,6 +206,12 @@ function minHeightValue(attributes) {
 	return value + unit;
 }
 
+/**
+ * Split a CSS length into its number and unit.
+ *
+ * @param {string} [value] CSS length.
+ * @return {{value: number, unit: string}|null} Parts, or null when the length is not supported.
+ */
 function minHeightParts(value) {
 	const match = String(value || '')
 		.trim()
@@ -157,6 +224,12 @@ function minHeightParts(value) {
 	return { value: Number(match[1]), unit: match[2] };
 }
 
+/**
+ * Copy a block style without its aspect ratio, which would override a minimum height.
+ *
+ * @param {Object} [style] Block style attribute.
+ * @return {Object|undefined} Style without an aspect ratio.
+ */
 function styleWithoutAspectRatio(style) {
 	if (!style || !style.dimensions || !style.dimensions.aspectRatio) {
 		return style;
@@ -171,6 +244,12 @@ function styleWithoutAspectRatio(style) {
 	};
 }
 
+/**
+ * Read the preset slug from a saved spacing value.
+ *
+ * @param {string} [value] Preset token, CSS variable, or CSS length.
+ * @return {string} Preset slug, or an empty string when the value is not a preset.
+ */
 function spacingPresetSlug(value) {
 	const presetToken = String(value || '').match(
 		/^var:preset\|spacing\|([a-z0-9-]+)$/
@@ -187,6 +266,13 @@ function spacingPresetSlug(value) {
 	return match ? match[1] : '';
 }
 
+/**
+ * Split a button inset into its number and unit, resolving a preset to its size.
+ *
+ * @param {string}        [value]        Preset token, CSS variable, or CSS length.
+ * @param {SpacingSize[]} [spacingSizes] Spacing presets from the active theme.
+ * @return {{value: string, unit: string}} Parts, or `1rem` when the value is not supported.
+ */
 function insetParts(value, spacingSizes) {
 	const preset = spacingPresetSlug(value);
 
@@ -217,6 +303,13 @@ function insetParts(value, spacingSizes) {
 	return { value: '1', unit: 'rem' };
 }
 
+/**
+ * Get the CSS value for a button inset, matching what `render.php` accepts.
+ *
+ * @param {string}        [value]        Preset token, CSS variable, or CSS length.
+ * @param {SpacingSize[]} [spacingSizes] Spacing presets from the active theme.
+ * @return {string} CSS length or preset variable.
+ */
 function insetValue(value, spacingSizes) {
 	const preset = spacingPresetSlug(value);
 
@@ -237,6 +330,12 @@ function insetValue(value, spacingSizes) {
 	return parts.value + parts.unit;
 }
 
+/**
+ * Get slider limits that suit a unit.
+ *
+ * @param {string} unit CSS unit.
+ * @return {{max: number, step: number}} Slider limits.
+ */
 function insetRangeConfig(unit) {
 	if ('rem' === unit || 'em' === unit) {
 		return { max: 8, step: 0.1 };
@@ -249,6 +348,17 @@ function insetRangeConfig(unit) {
 	return { max: 128, step: 1 };
 }
 
+/**
+ * Control for one button inset: a theme spacing preset or a custom length.
+ *
+ * @param {Object}                          props               Component props.
+ * @param {string}                          props.attribute     Name of the attribute to save.
+ * @param {string}                          props.label         Visible label.
+ * @param {function(BlockAttributes): void} props.setAttributes Saves changed attributes.
+ * @param {SpacingSize[]}                   props.spacingSizes  Spacing presets from the active theme.
+ * @param {string}                          props.value         Saved inset.
+ * @return {Element} Inset control.
+ */
 function InsetControl({
 	attribute,
 	label,
@@ -337,10 +447,22 @@ function InsetControl({
 	);
 }
 
+/**
+ * Get the focal point, defaulting to the center.
+ *
+ * @param {BlockAttributes} attributes Block attributes.
+ * @return {{x: number, y: number}} Focal point, from 0 to 1 on each axis.
+ */
 function focalPoint(attributes) {
 	return attributes.focalPoint || { x: 0.5, y: 0.5 };
 }
 
+/**
+ * Build the inline style that keeps the focal point in view.
+ *
+ * @param {BlockAttributes} attributes Block attributes.
+ * @return {{objectPosition: string}} Inline style.
+ */
 function mediaPositionStyle(attributes) {
 	const point = focalPoint(attributes);
 
@@ -349,6 +471,13 @@ function mediaPositionStyle(attributes) {
 	};
 }
 
+/**
+ * Build the CSS variables for the editor preview, matching `render.php`.
+ *
+ * @param {BlockAttributes} attributes     Block attributes.
+ * @param {SpacingSize[]}   [spacingSizes] Spacing presets from the active theme.
+ * @return {Object<string, string|number|undefined>} Inline CSS variables.
+ */
 function wrapperStyle(attributes, spacingSizes) {
 	const point = focalPoint(attributes);
 	const minHeight = attributes.minHeight || 80;
@@ -402,6 +531,12 @@ function wrapperStyle(attributes, spacingSizes) {
 	return style;
 }
 
+/**
+ * Build the class names for the block wrapper.
+ *
+ * @param {BlockAttributes} attributes Block attributes.
+ * @return {string} Space-separated class names.
+ */
 function wrapperClassName(attributes) {
 	return [
 		'ran-enhanced-cover',
@@ -410,12 +545,27 @@ function wrapperClassName(attributes) {
 	].join(' ');
 }
 
+/**
+ * Find the theme color that matches a CSS color.
+ *
+ * @param {PaletteColor[]} palette Theme colors.
+ * @param {string}         [color] CSS color.
+ * @return {PaletteColor|undefined} Matching color, if any.
+ */
 function matchingPaletteColor(palette, color) {
 	return palette.find(function (paletteColor) {
 		return paletteColor.color === color;
 	});
 }
 
+/**
+ * Get the CSS color to show as selected in a color control.
+ *
+ * @param {PaletteColor[]} palette       Theme colors.
+ * @param {string}         [colorSlug]   Saved theme color slug.
+ * @param {string}         [customColor] Saved custom color, which takes priority.
+ * @return {string} CSS color, or an empty string when none is selected.
+ */
 function selectedColor(palette, colorSlug, customColor) {
 	if (customColor) {
 		return customColor;
@@ -428,6 +578,12 @@ function selectedColor(palette, colorSlug, customColor) {
 	return match ? match.color : '';
 }
 
+/**
+ * Get a readable file name from a media URL.
+ *
+ * @param {string} [url] Media URL.
+ * @return {string} File name, or an empty string when the URL has none.
+ */
 function fileNameFromUrl(url) {
 	if (!url) {
 		return '';
@@ -447,6 +603,12 @@ function fileNameFromUrl(url) {
 	}
 }
 
+/**
+ * Keep only the ID and URL of a media library item.
+ *
+ * @param {Object|null} media Media library item.
+ * @return {VideoSource} Video source to save.
+ */
 function sourceFromMedia(media) {
 	return {
 		id: media && media.id ? media.id : 0,
@@ -454,6 +616,12 @@ function sourceFromMedia(media) {
 	};
 }
 
+/**
+ * Clean up a saved video source.
+ *
+ * @param {Object} [source] Saved source.
+ * @return {VideoSource|null} Video source, or null when it has no URL.
+ */
 function normaliseVideoSource(source) {
 	if (!source || !source.url) {
 		return null;
@@ -465,6 +633,12 @@ function normaliseVideoSource(source) {
 	};
 }
 
+/**
+ * Get the ordered video sources, including the single video saved by older blocks.
+ *
+ * @param {BlockAttributes} attributes Block attributes.
+ * @return {VideoSource[]} Video sources, in the order browsers try them.
+ */
 function videoSources(attributes) {
 	const sources = Array.isArray(attributes.videoSources)
 		? attributes.videoSources.map(normaliseVideoSource).filter(Boolean)
@@ -484,6 +658,18 @@ function videoSources(attributes) {
 		: [];
 }
 
+/**
+ * Popover for adding, replacing, reordering, and removing video sources.
+ *
+ * @param {Object}                         props           Component props.
+ * @param {function(Object): void}         props.onAdd     Adds a media library item.
+ * @param {function(): void}               props.onClose   Closes the popover.
+ * @param {function(number, number): void} props.onMove    Moves the source at an index up (-1) or down (1).
+ * @param {function(number): void}         props.onRemove  Removes the source at an index.
+ * @param {function(number, Object): void} props.onReplace Replaces the source at an index with a media library item.
+ * @param {VideoSource[]}                  props.sources   Video sources, in order.
+ * @return {Element} Popover content.
+ */
 function VideoSourcesPanel({
 	onAdd,
 	onClose,
@@ -492,6 +678,11 @@ function VideoSourcesPanel({
 	onReplace,
 	sources,
 }) {
+	/**
+	 * Close the popover before opening the media library, so the two do not overlap.
+	 *
+	 * @param {{open: function(): void}} mediaUpload Media library opener.
+	 */
 	function openMediaLibrary(mediaUpload) {
 		onClose();
 
@@ -633,6 +824,20 @@ function VideoSourcesPanel({
 	);
 }
 
+/**
+ * Control for choosing or clearing one media file.
+ *
+ * @param {Object}                 props              Component props.
+ * @param {string[]}               props.allowedTypes Media types to offer.
+ * @param {string}                 props.buttonLabel  Label for the select button.
+ * @param {string}                 props.clearLabel   Label for the clear button.
+ * @param {string}                 props.label        Visible label.
+ * @param {function(): void}       props.onClear      Clears the file.
+ * @param {function(Object): void} props.onSelect     Saves a media library item.
+ * @param {string}                 [props.url]        Current file URL.
+ * @param {number}                 [props.value]      Current media ID.
+ * @return {Element} Media control.
+ */
 function MediaSelector({
 	allowedTypes,
 	buttonLabel,
@@ -693,6 +898,16 @@ function MediaSelector({
 	);
 }
 
+/**
+ * Editor view of the block: its toolbar, settings, and preview.
+ *
+ * @param {Object}                          props               Block edit props from WordPress.
+ * @param {BlockAttributes}                 props.attributes    Block attributes.
+ * @param {string}                          props.clientId      Editor ID of this block.
+ * @param {boolean}                         props.isSelected    Whether this block is selected.
+ * @param {function(BlockAttributes): void} props.setAttributes Saves changed attributes.
+ * @return {Element} Editor view.
+ */
 function VideoBannerEdit(props) {
 	const attributes = props.attributes;
 	const setAttributes = props.setAttributes;
@@ -728,6 +943,11 @@ function VideoBannerEdit(props) {
 	const hasMedia = !!(hasVideo || attributes.posterUrl);
 	const showGenericPreview = !hasMedia && !props.isSelected;
 
+	/**
+	 * Save the video sources, and copy the first to the older single-video attributes.
+	 *
+	 * @param {VideoSource[]} nextSources Video sources, in order.
+	 */
 	function setVideoSources(nextSources) {
 		const firstSource = nextSources[0] || null;
 
@@ -738,16 +958,32 @@ function VideoBannerEdit(props) {
 		});
 	}
 
+	/**
+	 * Replace every video source with one file, or remove them all.
+	 *
+	 * @param {Object|null} media Media library item.
+	 */
 	function setVideo(media) {
 		setVideoSources(media ? [sourceFromMedia(media)] : []);
 	}
 
+	/**
+	 * Add a video source to the end of the list.
+	 *
+	 * @param {Object} [media] Media library item.
+	 */
 	function addVideoSource(media) {
 		if (media) {
 			setVideoSources(sources.concat(sourceFromMedia(media)));
 		}
 	}
 
+	/**
+	 * Replace one video source.
+	 *
+	 * @param {number} index   Position in the list.
+	 * @param {Object} [media] Media library item.
+	 */
 	function replaceVideoSource(index, media) {
 		if (!media) {
 			return;
@@ -758,6 +994,11 @@ function VideoBannerEdit(props) {
 		setVideoSources(nextSources);
 	}
 
+	/**
+	 * Remove one video source.
+	 *
+	 * @param {number} index Position in the list.
+	 */
 	function removeVideoSource(index) {
 		setVideoSources(
 			sources.filter(function (source, sourceIndex) {
@@ -766,6 +1007,12 @@ function VideoBannerEdit(props) {
 		);
 	}
 
+	/**
+	 * Swap a video source with its neighbor.
+	 *
+	 * @param {number} index     Position in the list.
+	 * @param {number} direction -1 to move up, or 1 to move down.
+	 */
 	function moveVideoSource(index, direction) {
 		const nextIndex = index + direction;
 
@@ -780,6 +1027,11 @@ function VideoBannerEdit(props) {
 		setVideoSources(nextSources);
 	}
 
+	/**
+	 * Save or clear the poster image.
+	 *
+	 * @param {Object|null} media Media library item.
+	 */
 	function setPoster(media) {
 		setAttributes({
 			posterId: media && media.id ? media.id : 0,
@@ -787,6 +1039,11 @@ function VideoBannerEdit(props) {
 		});
 	}
 
+	/**
+	 * Save the minimum height, ignoring unsupported lengths.
+	 *
+	 * @param {string} [value] CSS length.
+	 */
 	function setMinimumHeight(value) {
 		const parts = minHeightParts(value);
 
@@ -801,6 +1058,9 @@ function VideoBannerEdit(props) {
 		});
 	}
 
+	/**
+	 * Switch between full height and the previous minimum height.
+	 */
 	function toggleFullHeight() {
 		const isFullHeight =
 			'vh' === attributes.minHeightUnit &&
@@ -830,6 +1090,11 @@ function VideoBannerEdit(props) {
 		});
 	}
 
+	/**
+	 * Save the wash as a theme color when it matches one, or as a custom color.
+	 *
+	 * @param {string} [color] CSS color.
+	 */
 	function setOverlayColor(color) {
 		const match = matchingPaletteColor(colors, color);
 
@@ -847,6 +1112,11 @@ function VideoBannerEdit(props) {
 		});
 	}
 
+	/**
+	 * Save the background as a theme color when it matches one, or as a custom color.
+	 *
+	 * @param {string} [color] CSS color.
+	 */
 	function setBackgroundColor(color) {
 		const match = matchingPaletteColor(colors, color);
 
@@ -864,6 +1134,11 @@ function VideoBannerEdit(props) {
 		});
 	}
 
+	/**
+	 * Play or pause the preview without changing the saved block.
+	 *
+	 * @param {Event} event Click event.
+	 */
 	function toggleEditorVideo(event) {
 		event.preventDefault();
 		event.stopPropagation();

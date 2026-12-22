@@ -33,6 +33,7 @@ composer check
 php scripts/build-release.php --check
 ```
 
+- `composer check` and `pnpm check` also fail when a PHP or JavaScript function has no typed docblock.
 - `pnpm check` lints both `package.json` files, the block, build-configuration, and browser-test JavaScript, and the block CSS, then checks formatting.
 - `pnpm check:generated` runs `pnpm build` and `pnpm i18n:pot`, then fails if `build/blocks/` or `languages/ran-enhanced-cover.pot` differs from Git.
 - `composer check` runs PHP syntax linting (`lint:syntax`) and PHPCS (`standards`) across source code, scripts, and tests, contract tests (`test:quality`), and PHPStan level 4 (`analyze`) targeting PHP 8.0 across the entrypoint, `includes/`, source and generated block templates, and scripts.

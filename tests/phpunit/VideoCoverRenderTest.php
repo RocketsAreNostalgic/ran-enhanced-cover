@@ -25,7 +25,7 @@ class VideoCoverRenderTest extends \WP_UnitTestCase {
 	 *
 	 * @return void
 	 */
-	public function set_up() {
+	public function set_up(): void {
 		parent::set_up();
 		Blocks::register();
 		wp_dequeue_script( self::RUNTIME_HANDLE );
@@ -36,7 +36,7 @@ class VideoCoverRenderTest extends \WP_UnitTestCase {
 	 *
 	 * @return void
 	 */
-	public function tear_down() {
+	public function tear_down(): void {
 		wp_dequeue_script( self::RUNTIME_HANDLE );
 		parent::tear_down();
 	}
@@ -46,7 +46,7 @@ class VideoCoverRenderTest extends \WP_UnitTestCase {
 	 *
 	 * @return void
 	 */
-	public function test_video_markup_starts_paused_without_autoplay() {
+	public function test_video_markup_starts_paused_without_autoplay(): void {
 		$rendered = do_blocks(
 			'<!-- wp:ran/enhanced-cover {"videoUrl":"https://example.com/video.mp4"} --><p>Example content</p><!-- /wp:ran/enhanced-cover -->'
 		);
@@ -63,7 +63,7 @@ class VideoCoverRenderTest extends \WP_UnitTestCase {
 	 *
 	 * @return void
 	 */
-	public function test_legacy_video_url_renders_a_single_video_source() {
+	public function test_legacy_video_url_renders_a_single_video_source(): void {
 		$rendered = do_blocks(
 			'<!-- wp:ran/enhanced-cover {"videoUrl":"https://example.com/legacy-video.mp4"} --><p>Example content</p><!-- /wp:ran/enhanced-cover -->'
 		);
@@ -79,7 +79,7 @@ class VideoCoverRenderTest extends \WP_UnitTestCase {
 	 *
 	 * @return void
 	 */
-	public function test_video_sources_render_ordered_source_tags_with_inferred_types() {
+	public function test_video_sources_render_ordered_source_tags_with_inferred_types(): void {
 		$rendered = do_blocks(
 			'<!-- wp:ran/enhanced-cover {"videoSources":[{"id":101,"url":"https://example.com/animation-alpha.mp4"},{"id":102,"url":"https://example.com/animation-alpha.webm"},{"id":103,"url":"https://example.com/animation-fallback.mp4"}]} --><p>Example content</p><!-- /wp:ran/enhanced-cover -->'
 		);
@@ -102,7 +102,7 @@ class VideoCoverRenderTest extends \WP_UnitTestCase {
 	 *
 	 * @return void
 	 */
-	public function test_renderer_uses_safe_fallbacks_for_invalid_control_values() {
+	public function test_renderer_uses_safe_fallbacks_for_invalid_control_values(): void {
 		$rendered = do_blocks(
 			'<!-- wp:ran/enhanced-cover {"videoUrl":"https://example.com/video.mp4","pauseControlPosition":"middle middle","pauseControlInsetBlock":"expression(alert(1))","pauseControlInsetInline":"var:preset|spacing|missing-scale"} --><p>Example content</p><!-- /wp:ran/enhanced-cover -->'
 		);
@@ -117,7 +117,7 @@ class VideoCoverRenderTest extends \WP_UnitTestCase {
 	 *
 	 * @return void
 	 */
-	public function test_legacy_palette_overlay_is_not_overridden_by_the_default_custom_colour() {
+	public function test_legacy_palette_overlay_is_not_overridden_by_the_default_custom_colour(): void {
 		$rendered = do_blocks(
 			'<!-- wp:ran/enhanced-cover {"overlayColor":"brand-purple","overlayOpacity":80} --><p>Example content</p><!-- /wp:ran/enhanced-cover -->'
 		);
@@ -133,7 +133,7 @@ class VideoCoverRenderTest extends \WP_UnitTestCase {
 	 *
 	 * @return void
 	 */
-	public function test_renderer_exposes_named_surface_background_variable() {
+	public function test_renderer_exposes_named_surface_background_variable(): void {
 		$rendered = do_blocks(
 			'<!-- wp:ran/enhanced-cover {"backgroundColor":"brand-purple"} --><p>Example content</p><!-- /wp:ran/enhanced-cover -->'
 		);
@@ -149,7 +149,7 @@ class VideoCoverRenderTest extends \WP_UnitTestCase {
 	 *
 	 * @return void
 	 */
-	public function test_renderer_exposes_custom_surface_background_value() {
+	public function test_renderer_exposes_custom_surface_background_value(): void {
 		$rendered = do_blocks(
 			'<!-- wp:ran/enhanced-cover {"customBackgroundColor":"#123456"} --><p>Example content</p><!-- /wp:ran/enhanced-cover -->'
 		);
@@ -165,7 +165,7 @@ class VideoCoverRenderTest extends \WP_UnitTestCase {
 	 *
 	 * @return void
 	 */
-	public function test_renderer_uses_transparent_surface_background_fallback() {
+	public function test_renderer_uses_transparent_surface_background_fallback(): void {
 		$rendered = do_blocks(
 			'<!-- wp:ran/enhanced-cover --><p>Example content</p><!-- /wp:ran/enhanced-cover -->'
 		);
@@ -181,7 +181,7 @@ class VideoCoverRenderTest extends \WP_UnitTestCase {
 	 *
 	 * @return void
 	 */
-	public function test_no_media_block_omits_media_toggle_and_runtime_handle() {
+	public function test_no_media_block_omits_media_toggle_and_runtime_handle(): void {
 		$rendered = do_blocks(
 			'<!-- wp:ran/enhanced-cover {"videoSources":[],"pauseControl":true} --><p>Example content</p><!-- /wp:ran/enhanced-cover -->'
 		);
@@ -198,7 +198,7 @@ class VideoCoverRenderTest extends \WP_UnitTestCase {
 	 *
 	 * @return void
 	 */
-	public function test_poster_only_block_omits_toggle_and_runtime_handle() {
+	public function test_poster_only_block_omits_toggle_and_runtime_handle(): void {
 		$rendered = do_blocks(
 			'<!-- wp:ran/enhanced-cover {"posterUrl":"https://example.com/poster.jpg","pauseControl":true} --><p>Example content</p><!-- /wp:ran/enhanced-cover -->'
 		);
@@ -214,7 +214,7 @@ class VideoCoverRenderTest extends \WP_UnitTestCase {
 	 *
 	 * @return void
 	 */
-	public function test_video_block_enqueues_runtime_handle_and_renders_toggle() {
+	public function test_video_block_enqueues_runtime_handle_and_renders_toggle(): void {
 		$rendered = do_blocks(
 			'<!-- wp:ran/enhanced-cover {"videoUrl":"https://example.com/video.mp4","pauseControl":true} --><p>Example content</p><!-- /wp:ran/enhanced-cover -->'
 		);
