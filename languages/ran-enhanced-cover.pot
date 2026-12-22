@@ -1,4 +1,4 @@
-# Copyright (C) 2026 RAN
+# Copyright (C) 2026 Rockets Are Nostalgic
 # This file is distributed under the GPL-2.0-or-later.
 # x-release-please-start-version
 msgid ""
@@ -31,7 +31,7 @@ msgstr ""
 
 #. Author of the plugin
 #: ran-enhanced-cover.php
-msgid "RAN"
+msgid "Rockets Are Nostalgic"
 msgstr ""
 
 #. Author URI of the plugin
@@ -187,11 +187,11 @@ msgid "Minimum height"
 msgstr ""
 
 #: blocks/media/video-cover/index.js:1116
-msgid "Background colour"
+msgid "Background color"
 msgstr ""
 
 #: blocks/media/video-cover/index.js:1133
-msgid "Colour wash"
+msgid "Color wash"
 msgstr ""
 
 #: blocks/media/video-cover/index.js:1152
@@ -205,10 +205,10 @@ msgstr ""
 
 #: blocks/media/video-cover/block.json
 msgctxt "block title"
-msgid "Ran Enhanced Cover"
+msgid "RAN Enhanced Cover"
 msgstr ""
 
 #: blocks/media/video-cover/block.json
 msgctxt "block description"
-msgid "Cover-style background video with a poster fallback, colour wash, reduced-motion handling, and a pause/play control."
+msgid "Cover-style background video with a poster fallback, color wash, reduced-motion handling, and a pause/play control."
 msgstr ""

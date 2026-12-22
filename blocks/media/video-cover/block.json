@@ -3,9 +3,9 @@
 	"version": "1.3.4",
 	"apiVersion": 3,
 	"name": "ran/enhanced-cover",
-	"title": "Ran Enhanced Cover",
+	"title": "RAN Enhanced Cover",
 	"category": "media",
-	"description": "Cover-style background video with a poster fallback, colour wash, reduced-motion handling, and a pause/play control.",
+	"description": "Cover-style background video with a poster fallback, color wash, reduced-motion handling, and a pause/play control.",
 	"textdomain": "ran-enhanced-cover",
 	"attributes": {
 		"videoId": {

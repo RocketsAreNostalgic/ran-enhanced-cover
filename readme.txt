@@ -14,9 +14,9 @@ An accessible Cover-style block with background video, a poster fallback, and vi
 
 == Description ==
 
-RAN Enhanced Cover adds the `ran/enhanced-cover` block to the Media category. It combines a background video or poster image with nested WordPress blocks, focal-point controls, a background surface colour, an independent colour wash, and a native pause/play button.
+RAN Enhanced Cover adds the `ran/enhanced-cover` block to the Media category. It combines a background video or poster image with nested WordPress blocks, focal-point controls, a background surface color, an independent color wash, and a native pause/play button.
 
-The block deliberately starts without autoplay in its HTML. Its small frontend script is loaded only for blocks with a selected video, and starts playback only when the visitor has not requested reduced motion. A visitor can pause every Video Cover block on the site; that preference is stored only in browser local storage when available. The plugin does not set or read cookies and does not send data to a third-party service.
+The block deliberately starts without autoplay in its HTML. Its small frontend script is loaded only for blocks with a selected video, and starts playback only when the visitor has not requested reduced motion. A visitor can pause every RAN Enhanced Cover block on the site; that preference is stored only in browser local storage when available. The plugin does not set or read cookies and does not send data to a third-party service.
 
 == Installation ==
 
@@ -28,7 +28,7 @@ The block deliberately starts without autoplay in its HTML. Its small frontend s
 
 = Does the block need a particular theme? =
 
-No. It uses scoped styles and WordPress block/theme APIs. If a theme does not define the selected colour or spacing preset, RAN Enhanced Cover uses a dark wash and safe inset fallback.
+No. It uses scoped styles and WordPress block/theme APIs. If a theme does not define the selected color or spacing preset, RAN Enhanced Cover uses a dark wash and safe inset fallback.
 
 = Does it collect personal data or use a third-party service? =
 
@@ -38,7 +38,13 @@ No. The plugin has no external service integration. It optionally writes the non
 
 The video remains paused. The poster image, or the first available video frame, remains visible behind the content.
 
+= Does it support multisite? =
+
+Yes. You can activate it for one site or the whole network. If the sites share a domain, such as `example.com/a` and `example.com/b`, a visitor who pauses video on one pauses it on all of them.
+
 == Changelog ==
+
+<!-- generated-from: CHANGELOG.md -->
 
 = 1.0.0 =
 * First public release.
