@@ -17,7 +17,7 @@ permissions:
 jobs:
     baseline:
         if: ${{ github.event_name == 'pull_request' || github.event_name == 'workflow_dispatch' }}
-        uses: RocketsAreNostalgic/.github/.github/workflows/quality-wordpress-plugin.yml@678172c25ac4e5ab54ce824018cae55c489b506e # accepted quality-v1 provider
+        uses: RocketsAreNostalgic/.github/.github/workflows/quality-wordpress-plugin.yml@2f91a8042d57030ccbd7cae8747f80ab623c0dd2 # accepted quality-v1 provider
         with:
             php-version: '8.3'
             node-version-file: .node-version
@@ -285,7 +285,7 @@ jobs:
 
     plugin-check:
         needs: quality
-        uses: RocketsAreNostalgic/.github/.github/workflows/plugin-check.yml@eab5bd2e007b7a37cabd4d496fa54a91aa6ea9f0
+        uses: RocketsAreNostalgic/.github/.github/workflows/plugin-check.yml@2f91a8042d57030ccbd7cae8747f80ab623c0dd2
         with:
             artifact-name: ${{ needs.quality.outputs.artifact-name }}
             plugin-slug: ran-enhanced-cover
