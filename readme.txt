@@ -1,5 +1,5 @@
 === RAN Enhanced Cover ===
-Contributors: rocketsarenostalgic, bnjmnrsh
+Contributors: rocketsarenostalgic
 Tags: block, video, cover, accessibility, reduced-motion
 Requires at least: 6.5
 Tested up to: 7.2
@@ -37,6 +37,10 @@ No. The plugin has no external service integration. It optionally writes the non
 = What happens for reduced-motion visitors or without JavaScript? =
 
 The video remains paused. The poster image, or the first available video frame, remains visible behind the content.
+
+= Does it support multisite? =
+
+Not at this time. Use it on single-site WordPress installations.
 
 == Changelog ==
 

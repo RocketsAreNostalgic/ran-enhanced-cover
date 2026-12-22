@@ -1,14 +1,22 @@
-# Browser and accessibility smoke tests
+# Browser and accessibility tests
 
-Publish one fixture post containing a Video Cover block with a playable MP4 and
-poster image, then run the suite against it in each target theme:
+**RAN Enhanced Cover technical documentation** · Rockets Are Nostalgic
+
+---
+
+These tests check the public page, not the editor. Publish a page containing a RAN Enhanced Cover block with a playable MP4 and a poster image, then run:
 
 ```sh
-RAN_ENHANCED_COVER_E2E_URL=http://example.test/video-cover-fixture/ pnpm test:browser
+RAN_ENHANCED_COVER_E2E_URL=https://example.test/video-cover-video/ pnpm test:browser
 ```
 
-Run the command once with a block theme and once with a classic theme. The
-smoke tests verify that the frontend has no `autoplay` markup, honours reduced
-motion, remains paused without JavaScript, exposes a correctly named native
-button, and preserves keyboard focus visibility. They deliberately use a
-published URL rather than theme-specific selectors.
+Run them once with a block theme and once with a classic theme. They confirm that the page:
+
+- has no `autoplay` in its HTML;
+- stays paused for visitors who prefer reduced motion, and when JavaScript is off;
+- has a native pause/play button with the correct accessible name, which can take keyboard focus.
+
+## Where next
+
+- [Integration and browser tests](../README.md): how to set up the PHP tests and the other browser fixtures.
+- [Quality checks](../../QUALITY.md): all local source, generated-asset, and archive checks.

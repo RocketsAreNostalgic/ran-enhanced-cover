@@ -6,7 +6,7 @@
  * x-release-please-start-version
  * Version: 1.3.4
  * x-release-please-end
- * Author: RAN
+ * Author: Rockets Are Nostalgic
  * Author URI: https://github.com/RocketsAreNostalgic/
  * Text Domain: ran-enhanced-cover
  * Domain Path: /languages

@@ -1,4 +1,8 @@
-# Protected WordPress.org deployment
+# WordPress.org deployment
+
+**RAN Enhanced Cover technical documentation** · Rockets Are Nostalgic
+
+---
 
 GitHub is the canonical release source. Profile B publishes only the exact
 Quality-tested plugin ZIP and its SHA-256 file, then makes the GitHub release
@@ -39,3 +43,8 @@ than a workflow-dispatch input. Leave it `false` when only plugin
 
 Listing artwork remains outside the installable plugin ZIP and is never copied
 to SVN `trunk` or release tags.
+
+## Where next
+
+- [Release process](../RELEASE.md): how releases are built, and what to check before submitting to WordPress.org.
+- [Plugin Directory artwork](assets/README.md): which images the directory page uses.

@@ -41,11 +41,12 @@ Until this plugin is listed in the WordPress.org Plugin Directory, updates arriv
 
 1. Insert **RAN Enhanced Cover** from the **Media** block category.
 2. Add one or more ordered background video sources, a poster image, or both. Browsers try video sources from top to bottom.
-3. Configure focal point, minimum height, content placement, **Background colour**, **Colour wash**, and pause/play control placement and insets.
+3. Configure focal point, minimum height, content placement, **Background color**, **Color wash**, and pause/play control placement and insets.
 4. Add headings, paragraphs, buttons, or other nested WordPress blocks inside the cover.
 
 ## Limits worth knowing first
 
+- **Multisite isn't supported:** Use the plugin on single-site WordPress installations only.
 - **Not a `core/cover` migration adapter:** RAN Enhanced Cover owns its own registration, assets, editor UI, styles, and `.ran-video-cover*` / `--ran-video-cover-*` markup and CSS variables. It does not convert serialized `core/cover` blocks.
 - **Provide a poster image:** When JavaScript is unavailable, fails to load, or reduced motion is requested, the video stays paused and visitors see the poster image or the first available video frame.
 - **Video-only script loading:** Empty and poster-only blocks load shared styles only; the frontend playback script and pause/play button load only when a video is selected.
@@ -64,4 +65,4 @@ Support for this standalone GPLv2 plugin is best effort and provided as-is, with
 
 ## License
 
-Licensed under [GPL-2.0-or-later](LICENSE), provided as-is without warranty. The license does not cover the Rockets Are Nostalgic™ and RAN Enhanced Cover™ names and logos; see [NOTICE.md](NOTICE.md) and [THIRD-PARTY-NOTICES.md](THIRD-PARTY-NOTICES.md). RAN Enhanced Cover is independent and is not affiliated with or endorsed by WordPress.
+Licensed under [GPL-2.0-or-later](LICENSE). The license doesn't cover the Rockets Are Nostalgic™ name and logos, which are our trademarks. This project is independent, and isn't affiliated with or endorsed by WordPress.

@@ -42,6 +42,14 @@ python3 tests/phpstan-archive-coverage.py dist/ran-enhanced-cover-<version>.zip
 pnpm release:plugin-check
 ```
 
-## WordPress.org submission
+## Before submitting to WordPress.org
 
-Initial submission to the WordPress.org Plugin Directory is manual using the exact immutable GitHub release ZIP and checksum. See [PRE-RELEASE-CHECKLIST.md](PRE-RELEASE-CHECKLIST.md) for pre-submission checks and [wordpress-org/DEPLOYMENT.md](wordpress-org/DEPLOYMENT.md) for post-approval automation.
+The first submission is manual, and uses the exact ZIP from an immutable GitHub release. Before uploading it:
+
+1. Confirm that CI passed for that release, including Plugin Check and the fresh ZIP installs.
+2. Check `readme.txt` with the [WordPress.org readme validator](https://wordpress.org/plugins/developers/readme-validator/).
+3. Install the ZIP on a clean single site with a current default theme. Check that you can insert the block, that the saved page plays the video, that the pause choice survives a reload, and that the poster shows with reduced motion on and with JavaScript off.
+4. Run the [browser tests](tests/browser/README.md) against that site.
+5. Confirm that the [directory artwork](wordpress-org/assets/README.md) is approved for public use.
+
+After approval, follow [WordPress.org deployment](wordpress-org/DEPLOYMENT.md) to turn on automatic publishing.

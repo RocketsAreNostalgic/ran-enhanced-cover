@@ -1113,7 +1113,7 @@ function VideoBannerEdit(props) {
 							attributes.customBackgroundColor
 						),
 						onColorChange: setBackgroundColor,
-						label: __('Background colour', 'ran-enhanced-cover'),
+						label: __('Background color', 'ran-enhanced-cover'),
 						isShownByDefault: true,
 						resetAllFilter() {
 							return {
@@ -1130,7 +1130,7 @@ function VideoBannerEdit(props) {
 							attributes.customOverlayColor
 						),
 						onColorChange: setOverlayColor,
-						label: __('Colour wash', 'ran-enhanced-cover'),
+						label: __('Color wash', 'ran-enhanced-cover'),
 						isShownByDefault: true,
 						resetAllFilter() {
 							return {

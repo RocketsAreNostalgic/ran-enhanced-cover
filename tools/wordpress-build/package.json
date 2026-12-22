@@ -3,7 +3,7 @@
 	"version": "1.0.0",
 	"private": true,
 	"description": "Isolated existing WordPress build toolchain; repository lint runs at the root.",
-	"author": "bnjmnrsh",
+	"author": "Rockets Are Nostalgic",
 	"license": "GPL-2.0-or-later",
 	"keywords": [
 		"wordpress",

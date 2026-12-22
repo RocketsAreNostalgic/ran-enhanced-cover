@@ -36,5 +36,5 @@ Each fixture test is skipped unless its corresponding URL is provided.
 ## Where next
 
 - [Quality checks](../QUALITY.md): all local source, generated-asset, and archive checks.
-- [Release process](../RELEASE.md): how CI-verified archives are promoted and packaged.
-- [Pre-release checklist](../PRE-RELEASE-CHECKLIST.md): manual QA and WordPress.org submission checks.
+- [Release process](../RELEASE.md): how tested archives are released, and what to check before submitting to WordPress.org.
+- [Browser and accessibility tests](browser/README.md): what the browser tests check, and which themes to run them in.

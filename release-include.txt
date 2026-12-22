@@ -1,8 +1,6 @@
 # Files and directories shipped in the WordPress.org upload archive.
 LICENSE
-NOTICE.md
 README.md
-THIRD-PARTY-NOTICES.md
 readme.txt
 ran-enhanced-cover.php
 blocks
