@@ -17,10 +17,11 @@ permissions:
 jobs:
     baseline:
         if: ${{ github.event_name == 'pull_request' || github.event_name == 'workflow_dispatch' }}
-        uses: RocketsAreNostalgic/.github/.github/workflows/quality-wordpress-plugin.yml@72a90b5826db37d1e94cdcdcf3374ccf58c0aa7d # accepted quality-v1 provider
+        uses: RocketsAreNostalgic/.github/.github/workflows/quality-wordpress-plugin.yml@678172c25ac4e5ab54ce824018cae55c489b506e # accepted quality-v1 provider
         with:
             php-version: '8.3'
-            pnpm-version: '11.5.2'
+            node-version-file: .node-version
+            pnpm-version: '11.13.1'
 
     quality:
         name: Quality and release artifact
@@ -45,11 +46,11 @@ jobs:
 
             - uses: pnpm/action-setup@fc06bc1257f339d1d5d8b3a19a8cae5388b55320 # v5.0.0
               with:
-                  version: 11.5.2
+                  version: 11.13.1
 
             - uses: actions/setup-node@48b55a011bda9f5d6aeb4c2d9c7362e8dae4041e # v6.4.0
               with:
-                  node-version: '24.21.0'
+                  node-version-file: .node-version
                   cache: pnpm
 
             - uses: shivammathur/setup-php@f3e473d116dcccaddc5834248c87452386958240 # 2.37.2
@@ -283,31 +284,12 @@ jobs:
               run: bash scripts/check-multisite-install.sh /tmp/ran-enhanced-cover-release-wordpress
 
     plugin-check:
-        name: Plugin Check
         needs: quality
-        runs-on: ubuntu-24.04
-        steps:
-            - uses: actions/checkout@de0fac2e4500dabe0009e67214ff5f5447ce83dd # v6.0.2
-              with:
-                  persist-credentials: false
-                  ref: ${{ needs.quality.outputs.source-sha }}
-
-            - name: Verify exact source checkout
-              shell: bash
-              run: test "$(git rev-parse HEAD)" = '${{ needs.quality.outputs.source-sha }}'
-
-            - name: Download the canonical release assets
-              uses: actions/download-artifact@3e5f45b2cfb9172054b4087a40e8e0b5a5461e7c # v8.0.1
-              with:
-                  name: ${{ needs.quality.outputs.artifact-name }}
-                  path: dist
-
-            - name: Extract the tested archive
-              run: mkdir plugin-check-build && unzip -q "dist/ran-enhanced-cover-${{ needs.quality.outputs.version }}.zip" -d plugin-check-build
-
-            - uses: wordpress/plugin-check-action@98a1788320d0add90df2d8183934ecccbc4e05d2 # v1
-              with:
-                  build-dir: ./plugin-check-build/ran-enhanced-cover
+        uses: RocketsAreNostalgic/.github/.github/workflows/plugin-check.yml@eab5bd2e007b7a37cabd4d496fa54a91aa6ea9f0
+        with:
+            artifact-name: ${{ needs.quality.outputs.artifact-name }}
+            plugin-slug: ran-enhanced-cover
+            level: directory
 
     quality-gate:
         name: quality
@@ -317,7 +299,7 @@ jobs:
             - quality
             - wordpress-integration
             - plugin-check
-        runs-on: ubuntu-latest
+        runs-on: ubuntu-24.04
         steps:
             - name: Require all ordinary quality lanes
               env:

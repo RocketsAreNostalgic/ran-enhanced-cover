@@ -109,8 +109,9 @@ This repository uses the RAN `wordpress-plugin` quality profile.
 - `pnpm check` remains the deterministic package-level quality contract.
 - Canonical release-archive creation and verification, generated block/POT
   drift, the WordPress compatibility matrix, fresh-ZIP install/activation,
-  release-workflow contract checks, and Plugin Check remain repository-owned
-  specialist gates. Shared quality adoption must not remove or weaken them.
+  and release-workflow contract checks remain repository-owned specialist
+  gates. Shared quality adoption must not remove or weaken them. Plugin Check
+  runs through the shared `plugin-check.yml` at its `directory` level.
 
 ## Git and commits
 
