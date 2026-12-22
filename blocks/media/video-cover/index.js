@@ -189,7 +189,7 @@ function controlPosition(value) {
 }
 
 /**
- * Join the saved minimum height and unit for the unit control.
+ * Join the saved minimum height and unit, using 80vh when none is saved.
  *
  * @param {BlockAttributes} attributes Block attributes.
  * @return {string} CSS length such as `80vh`.
@@ -223,6 +223,23 @@ function minHeightParts(value) {
 	}
 
 	return { value: Number(match[1]), unit: match[2] };
+}
+
+/**
+ * Check whether the block fills the screen height.
+ *
+ * @param {BlockAttributes} attributes Block attributes.
+ * @return {boolean} Whether it is 100vh with no aspect ratio overriding it.
+ */
+function isFullHeight(attributes) {
+	return (
+		'100vh' === minHeightValue(attributes) &&
+		!(
+			attributes.style &&
+			attributes.style.dimensions &&
+			attributes.style.dimensions.aspectRatio
+		)
+	);
 }
 
 /**
@@ -483,8 +500,6 @@ function mediaPositionStyle(attributes) {
  */
 function wrapperStyle(attributes, spacingSizes) {
 	const point = focalPoint(attributes);
-	const minHeight = attributes.minHeight || 80;
-	const minHeightUnit = attributes.minHeightUnit || 'vh';
 	const blockInset = insetValue(
 		attributes.pauseControlInsetBlock,
 		spacingSizes
@@ -502,7 +517,7 @@ function wrapperStyle(attributes, spacingSizes) {
 	const style = {
 		'--ran-video-cover-min-height': hasAspectRatio
 			? undefined
-			: minHeight + minHeightUnit,
+			: minHeightValue(attributes),
 		'--ran-video-cover-focal-x': point.x * 100 + '%',
 		'--ran-video-cover-focal-y': point.y * 100 + '%',
 		'--ran-video-cover-background': backgroundValue(attributes),
@@ -922,10 +937,7 @@ function VideoBannerEdit(props) {
 	const colors = settings[0] || [];
 	const spacingSettings = useSettings('spacing.spacingSizes');
 	const spacingSizes = spacingSettings[0] || [];
-	const previousHeightState = useState({
-		value: attributes.minHeight,
-		unit: attributes.minHeightUnit,
-	});
+	const previousHeightState = useState(minHeightValue(attributes));
 	const previousHeight = previousHeightState[0];
 	const setPreviousHeight = previousHeightState[1];
 	const hasInnerBlocks = useSelect(
@@ -1063,29 +1075,18 @@ function VideoBannerEdit(props) {
 
 	/**
 	 * Switch between full height and the previous minimum height.
+	 *
+	 * A block saved at full height has no other height to return to, so it gets 80vh.
 	 */
 	function toggleFullHeight() {
-		const isFullHeight =
-			'vh' === attributes.minHeightUnit &&
-			100 === attributes.minHeight &&
-			!(
-				attributes.style &&
-				attributes.style.dimensions &&
-				attributes.style.dimensions.aspectRatio
+		if (isFullHeight(attributes)) {
+			setMinimumHeight(
+				'100vh' === previousHeight ? '80vh' : previousHeight
 			);
-
-		if (isFullHeight) {
-			setAttributes({
-				minHeight: previousHeight.value || 80,
-				minHeightUnit: previousHeight.unit || 'vh',
-			});
 			return;
 		}
 
-		setPreviousHeight({
-			value: attributes.minHeight,
-			unit: attributes.minHeightUnit,
-		});
+		setPreviousHeight(minHeightValue(attributes));
 		setAttributes({
 			minHeight: 100,
 			minHeightUnit: 'vh',
@@ -1183,14 +1184,7 @@ function VideoBannerEdit(props) {
 				isDisabled: !hasInnerBlocks,
 			}),
 			el(BlockFullHeightAlignmentControl, {
-				isActive:
-					'vh' === attributes.minHeightUnit &&
-					100 === attributes.minHeight &&
-					!(
-						attributes.style &&
-						attributes.style.dimensions &&
-						attributes.style.dimensions.aspectRatio
-					),
+				isActive: isFullHeight(attributes),
 				onToggle: toggleFullHeight,
 				isDisabled: !hasInnerBlocks,
 			})

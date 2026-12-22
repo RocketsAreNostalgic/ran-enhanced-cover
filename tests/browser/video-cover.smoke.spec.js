@@ -28,6 +28,66 @@ test('a reduced-motion visitor receives a paused, labelled video control', async
 	expect(await video.evaluate((element) => element.paused)).toBe(true);
 });
 
+test('play in one tab leaves reduced-motion tabs paused', async ({
+	context,
+}) => {
+	test.skip(
+		!fixtureUrl,
+		'Set RAN_ENHANCED_COVER_E2E_URL to a published post containing a video Video Cover block.'
+	);
+
+	/**
+	 * Open the video fixture in a new tab.
+	 *
+	 * @param {'reduce'|'no-preference'} reducedMotion Motion preference to emulate.
+	 * @return {Promise<import('@playwright/test').Page>} Loaded tab.
+	 */
+	async function openTab(reducedMotion) {
+		const tab = await context.newPage();
+
+		await tab.emulateMedia({ reducedMotion });
+		await tab.goto(fixtureUrl);
+
+		return tab;
+	}
+
+	/**
+	 * Find the first cover in a tab.
+	 *
+	 * @param {import('@playwright/test').Page} tab Loaded tab.
+	 * @return {import('@playwright/test').Locator} Block wrapper.
+	 */
+	function coverIn(tab) {
+		return tab.locator('.wp-block-ran-enhanced-cover').first();
+	}
+
+	const pressed = await openTab('no-preference');
+	const following = await openTab('no-preference');
+	const reduced = await openTab('reduce');
+
+	await expect(coverIn(following)).not.toHaveClass(/is-paused/);
+	await expect(coverIn(reduced)).toHaveClass(/is-paused/);
+
+	// Pressing play in the reduced-motion tab is a choice, so it plays there.
+	await coverIn(reduced).getByRole('button', { name: 'Play' }).click();
+	await expect(coverIn(reduced)).not.toHaveClass(/is-paused/);
+
+	// Pause reaches every tab.
+	await coverIn(pressed).getByRole('button', { name: 'Pause' }).click();
+	await expect(coverIn(following)).toHaveClass(/is-paused/);
+	await expect(coverIn(reduced)).toHaveClass(/is-paused/);
+
+	// Play reaches only tabs without reduced motion.
+	await coverIn(pressed).getByRole('button', { name: 'Play' }).click();
+	await expect(coverIn(following)).not.toHaveClass(/is-paused/);
+	await expect(coverIn(reduced)).toHaveClass(/is-paused/);
+	expect(
+		await coverIn(reduced)
+			.locator('video.ran-video-cover__media')
+			.evaluate((element) => element.paused)
+	).toBe(true);
+});
+
 test('the no-JavaScript response remains understandable and paused', async ({
 	browser,
 }) => {
