@@ -43,9 +43,8 @@ site "$main_url" site create --slug=second
 
 site "$second_url" plugin activate "$plugin"
 assert_renders "$second_url"
-if site "$main_url" plugin is-active "$plugin"; then
-	fail 'Activating the plugin on one site also activated it on the main site.'
-fi
+main_status="$(site "$main_url" plugin get "$plugin" --field=status)"
+[ "$main_status" = 'inactive' ] || fail "Expected the plugin to be inactive on the main site, but it is ${main_status}."
 
 site "$second_url" plugin deactivate "$plugin"
 site "$main_url" plugin activate "$plugin" --network

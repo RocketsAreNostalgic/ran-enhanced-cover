@@ -253,10 +253,13 @@ jobs:
                   WP_TESTS_DIR: /tmp/wordpress-tests-lib
 
             - name: Run the integration tests on a network
-              run: composer test:integration
+              shell: bash
+              run: |
+                  composer test:integration 2>&1 | tee /tmp/multisite-tests.log
+                  grep -q 'Running as multisite' /tmp/multisite-tests.log
               env:
                   WP_TESTS_DIR: /tmp/wordpress-tests-lib
-                  WP_TESTS_MULTISITE: '1'
+                  WP_MULTISITE: '1'
 
             - name: Install and activate the shared release ZIP in fresh WordPress
               run: |

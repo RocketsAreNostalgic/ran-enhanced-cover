@@ -12,7 +12,7 @@ composer install --no-interaction
 composer test:integration
 ```
 
-To run the same tests on a multisite network, set `WP_TESTS_MULTISITE=1`.
+To run the same tests on a multisite network, set `WP_MULTISITE=1`.
 
 The test library must contain `includes/functions.php` and a WordPress test database configured by the standard WordPress test bootstrap.
 
