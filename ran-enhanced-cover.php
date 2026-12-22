@@ -32,3 +32,4 @@ require_once RAN_VIDEO_COVER_PLUGIN_DIR . 'includes/Blocks.php';
 
 add_action( 'init', array( \RAN\VideoCover\Blocks::class, 'register' ) );
 add_action( 'admin_notices', array( \RAN\VideoCover\Blocks::class, 'display_build_notice' ) );
+add_action( 'network_admin_notices', array( \RAN\VideoCover\Blocks::class, 'display_build_notice' ) );

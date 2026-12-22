@@ -12,9 +12,11 @@ composer install --no-interaction
 composer test:integration
 ```
 
+To run the same tests on a multisite network, set `WP_TESTS_MULTISITE=1`.
+
 The test library must contain `includes/functions.php` and a WordPress test database configured by the standard WordPress test bootstrap.
 
-The GitHub Actions Quality workflow provisions the database and test library for WordPress 6.5 on PHP 8.0 and WordPress 7.2 on PHP 8.5, and installs and activates the canonical release ZIP in a fresh WordPress instance for each lane. Release Please candidate pull requests run the WordPress 7.2 / PHP 8.5 lane; ordinary pull requests and `main` pushes run both endpoints. PHP 8.1–8.4 remain within the declared support range but are not individually tested in CI.
+The GitHub Actions Quality workflow provisions the database and test library for WordPress 6.5 on PHP 8.0 and WordPress 7.2 on PHP 8.5, and installs and activates the canonical release ZIP in a fresh WordPress instance for each lane. It then turns that instance into a multisite network, and checks the block with the plugin active on one site and on the whole network. Release Please candidate pull requests run the WordPress 7.2 / PHP 8.5 lane; ordinary pull requests and `main` pushes run both endpoints. PHP 8.1–8.4 remain within the declared support range but are not individually tested in CI.
 
 ## Browser fixtures
 
