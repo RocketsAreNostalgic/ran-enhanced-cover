@@ -88,6 +88,52 @@ test('play in one tab leaves reduced-motion tabs paused', async ({
 	).toBe(true);
 });
 
+test('turning on reduced motion pauses a playing video', async ({ page }) => {
+	test.skip(
+		!fixtureUrl,
+		'Set RAN_ENHANCED_COVER_E2E_URL to a published post containing a video Video Cover block.'
+	);
+
+	await page.emulateMedia({ reducedMotion: 'no-preference' });
+	await page.goto(fixtureUrl);
+
+	const cover = page.locator('.wp-block-ran-enhanced-cover').first();
+	const video = cover.locator('video.ran-video-cover__media');
+
+	/**
+	 * Read whether the video itself is paused.
+	 *
+	 * @return {Promise<boolean>} Whether playback is paused.
+	 */
+	function isVideoPaused() {
+		return video.evaluate((element) => element.paused);
+	}
+
+	await expect(cover.getByRole('button', { name: 'Pause' })).toBeVisible();
+	await expect.poll(isVideoPaused).toBe(false);
+
+	await page.emulateMedia({ reducedMotion: 'reduce' });
+	await expect(cover.getByRole('button', { name: 'Play' })).toBeVisible();
+	expect(await isVideoPaused()).toBe(true);
+
+	// The browser setting is not the visitor's saved choice for this site.
+	expect(
+		await page.evaluate(() =>
+			window.localStorage.getItem('ranVideoCoverPaused')
+		)
+	).toBeNull();
+
+	// Turning it off again does not start the video, but the button still does.
+	await page.emulateMedia({ reducedMotion: 'no-preference' });
+	await page.waitForFunction(
+		() => !window.matchMedia('(prefers-reduced-motion: reduce)').matches
+	);
+	await expect(cover).toHaveClass(/is-paused/);
+	expect(await isVideoPaused()).toBe(true);
+	await cover.getByRole('button', { name: 'Play' }).click();
+	await expect.poll(isVideoPaused).toBe(false);
+});
+
 test('the no-JavaScript response remains understandable and paused', async ({
 	browser,
 }) => {
