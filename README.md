@@ -57,8 +57,8 @@ Until this plugin is listed in the WordPress.org Plugin Directory, updates arriv
 
 Support for this standalone GPLv2 plugin is best effort and provided as-is, with no service-level agreement. Report security vulnerabilities privately through the organization security policy rather than opening a public issue.
 
-- [Quality checks](QUALITY.md): local source checks, generated-asset checks, and archive verification commands.
-- [Release process](RELEASE.md): how versions, release archives, and WordPress.org handoffs work.
+- [Quality checks](https://github.com/RocketsAreNostalgic/ran-enhanced-cover/blob/main/QUALITY.md): local source checks, generated-asset checks, and archive verification commands.
+- [Release process](https://github.com/RocketsAreNostalgic/ran-enhanced-cover/blob/main/RELEASE.md): how versions, release archives, and WordPress.org handoffs work.
 - [Support](https://github.com/RocketsAreNostalgic/.github/blob/main/SUPPORT.md): what to include in a question or bug report, and what to leave out.
 - [Contributing](https://github.com/RocketsAreNostalgic/.github/blob/main/CONTRIBUTING.md): how to report issues and suggest changes.
 - [Security](https://github.com/RocketsAreNostalgic/.github/blob/main/SECURITY.md): how to report security vulnerabilities privately.

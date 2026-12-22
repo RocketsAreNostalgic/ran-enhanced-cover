@@ -130,6 +130,9 @@ function ran_enhanced_cover_release_files( string $root, array $allowlist ): arr
 /**
  * Convert Release Please CHANGELOG.md entries into WordPress.org changelog text.
  *
+ * Leaves out maintenance chores, repeated entries, and GitHub links, and labels
+ * breaking changes, because site owners read the result on the directory page.
+ *
  * @param string $root Plugin root.
  * @return string
  * @throws RuntimeException When CHANGELOG.md cannot be read or contains no releases.
@@ -144,6 +147,7 @@ function ran_enhanced_cover_release_changelog_from_markdown( string $root ): str
 	$lines           = preg_split( '/\r\n|\n|\r/', $markdown );
 	$sections        = array();
 	$current_heading = null;
+	$current_section = '';
 	$current_bullets = array();
 
 	if ( false === $lines ) {
@@ -159,11 +163,17 @@ function ran_enhanced_cover_release_changelog_from_markdown( string $root ): str
 			$version         = '' !== $matches[1] ? $matches[1] : $matches[2];
 			$date            = $matches[3] ?? '';
 			$current_heading = '' !== $date ? '= ' . $version . ' - ' . $date . ' =' : '= ' . $version . ' =';
+			$current_section = '';
 			$current_bullets = array();
 			continue;
 		}
 
-		if ( null === $current_heading || str_starts_with( $line, '### ' ) ) {
+		if ( str_starts_with( $line, '### ' ) ) {
+			$current_section = trim( substr( $line, 4 ) );
+			continue;
+		}
+
+		if ( null === $current_heading || 'Miscellaneous Chores' === $current_section ) {
 			continue;
 		}
 
@@ -172,10 +182,15 @@ function ran_enhanced_cover_release_changelog_from_markdown( string $root ): str
 		}
 
 		$entry = preg_replace( '/\s*\(\[(?:#\d+|[0-9a-f]{7,40})\]\([^)]+\)\)/', '', $matches[1] );
+		$entry = null === $entry ? '' : preg_replace( '/(?:,\s*(?:refs|closes)(?:\s+\[[^\]]+\]\([^)]+\))+)+\s*$/i', '', $entry );
 		$entry = null === $entry ? '' : preg_replace( '/^\*\*([^*]+):\*\*\s*/', '$1: ', $entry );
 		$entry = null === $entry ? '' : trim( $entry );
 
-		if ( '' !== $entry ) {
+		if ( '' !== $entry && str_ends_with( $current_section, 'BREAKING CHANGES' ) ) {
+			$entry = 'Breaking: ' . $entry;
+		}
+
+		if ( '' !== $entry && ! in_array( '* ' . $entry, $current_bullets, true ) ) {
 			$current_bullets[] = '* ' . $entry;
 		}
 	}
