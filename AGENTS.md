@@ -92,7 +92,7 @@ changes must not cause an unnecessary rebuild.
 
 This repository uses the RAN `wordpress-plugin` quality profile.
 
-- `ran/coding-standards` owns the organisation-wide PHP, WordPress Coding
+- `rocketsarenostalgic/coding-standards` owns the organisation-wide PHP, WordPress Coding
   Standards, and PHPCompatibility ancestry. This repository continues to own
   its WordPress 6.5+ / PHP 8.0+ support range, source paths, text domain, and
   justified PHPCS exceptions.
@@ -102,7 +102,7 @@ This repository uses the RAN `wordpress-plugin` quality profile.
   module declarations, and product-specific exceptions including
   `@wordpress/no-unsafe-wp-apis` and the block metadata Prettier override.
 - `composer check` is the host-independent PHP source-quality aggregate:
-  `lint:syntax`, `standards`, `test:quality` and `analyze`. `standards:fix` is the matching PHPCBF
+  `lint:syntax`, `standards`, `test` and `analyze`. `standards:fix` is the matching PHPCBF
   fixer. Python 3 is required for the ordinary quality controls.
   WordPress/database PHPUnit remains the required
   `test:integration` specialist gate.

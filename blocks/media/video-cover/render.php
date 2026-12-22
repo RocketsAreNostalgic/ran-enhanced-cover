@@ -186,10 +186,10 @@ if ( str_contains( $control_position, 'left' ) ) {
 }
 
 $style_parts = array(
-	'--ran-video-cover-focal-x:' . esc_attr( $focal_x * 100 ) . '%;',
-	'--ran-video-cover-focal-y:' . esc_attr( $focal_y * 100 ) . '%;',
+	'--ran-video-cover-focal-x:' . esc_attr( (string) ( $focal_x * 100 ) ) . '%;',
+	'--ran-video-cover-focal-y:' . esc_attr( (string) ( $focal_y * 100 ) ) . '%;',
 	'--ran-video-cover-wash:' . esc_attr( $overlay_value ) . ';',
-	'--ran-video-cover-wash-opacity:' . esc_attr( $overlay_opacity / 100 ) . ';',
+	'--ran-video-cover-wash-opacity:' . esc_attr( (string) ( $overlay_opacity / 100 ) ) . ';',
 	'--ran-video-cover-toggle-block-start:' . esc_attr( $toggle_block_start ) . ';',
 	'--ran-video-cover-toggle-block-end:' . esc_attr( $toggle_block_end ) . ';',
 	'--ran-video-cover-toggle-inline-start:' . esc_attr( $toggle_inline_start ) . ';',
@@ -201,7 +201,7 @@ $style_parts = array(
 if ( ! $has_aspect_ratio ) {
 	array_unshift(
 		$style_parts,
-		'--ran-video-cover-min-height:' . esc_attr( $min_height ) . esc_attr( $min_height_unit ) . ';'
+		'--ran-video-cover-min-height:' . esc_attr( (string) $min_height ) . esc_attr( $min_height_unit ) . ';'
 	);
 }
 
