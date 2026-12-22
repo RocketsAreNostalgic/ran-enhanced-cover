@@ -6,7 +6,8 @@
  * `.ran-video-cover__toggle`. Video starts paused, and plays by itself only when
  * the visitor has not asked for reduced motion or paused it before. The button plays
  * it either way. The choice is kept in local storage, and open tabs follow it
- * through the `storage` event.
+ * through the `storage` event, except that play never starts video in another tab
+ * where the visitor has asked for reduced motion.
  */
 (function () {
 	const STORAGE_KEY = 'ranVideoCoverPaused';
@@ -210,7 +211,13 @@
 				return;
 			}
 
-			setSiteMotionState(getStoredPausePreference(), false);
+			const isPausedElsewhere = getStoredPausePreference();
+
+			if (!isPausedElsewhere && mediaQuery && mediaQuery.matches) {
+				return;
+			}
+
+			setSiteMotionState(isPausedElsewhere, false);
 		});
 	}
 

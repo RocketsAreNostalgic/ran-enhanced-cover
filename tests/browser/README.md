@@ -14,6 +14,7 @@ Run them once with a block theme and once with a classic theme. They confirm tha
 
 - has no `autoplay` in its HTML;
 - stays paused for visitors who prefer reduced motion, and when JavaScript is off;
+- follows pause and play from other tabs, but doesn't start playing that way for visitors who prefer reduced motion;
 - has a native pause/play button with the correct accessible name, which can take keyboard focus.
 
 ## Where next
