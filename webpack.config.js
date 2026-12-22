@@ -8,7 +8,7 @@ const path = require('path');
 const defaultConfig = require('./tools/wordpress-build/node_modules/@wordpress/scripts/config/webpack.config');
 
 /**
- * Add the public page script to a webpack configuration.
+ * Add the public page script to a webpack configuration, and turn off source maps.
  *
  * @param {Object} config WordPress webpack configuration.
  * @return {Object} Configuration that also builds `view.js`.

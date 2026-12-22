@@ -2,9 +2,10 @@
 /**
  * Render the public markup for the ran/enhanced-cover block.
  *
- * `view.js` and the editor preview in `index.js` depend on the class names and
- * CSS variables built here. Saved values are checked against fixed lists before
- * they reach the page, because the block markup can be edited by hand.
+ * `view.js` finds the block by the class names used here, and `style.css` reads the
+ * CSS variables. The editor preview in `index.js` sets the same variables, so keep
+ * them in step. Saved values are validated or sanitized before they reach the
+ * page, because the block markup can be edited by hand.
  *
  * @package RAN_Video_Cover
  */

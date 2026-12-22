@@ -3,9 +3,10 @@
  *
  * Loads only when a block has a video. Expects the markup from `render.php`:
  * `.wp-block-ran-enhanced-cover`, `.ran-video-cover__media`, and an optional
- * `.ran-video-cover__toggle`. Video starts paused, and plays only when the visitor
- * has not asked for reduced motion or paused it before. The choice is kept in local
- * storage and followed across tabs through the `storage` event.
+ * `.ran-video-cover__toggle`. Video starts paused, and plays by itself only when
+ * the visitor has not asked for reduced motion or paused it before. The button plays
+ * it either way. The choice is kept in local storage, and open tabs follow it
+ * through the `storage` event.
  */
 (function () {
 	const STORAGE_KEY = 'ranVideoCoverPaused';

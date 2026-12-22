@@ -2,8 +2,9 @@
  * Editor script for the RAN Enhanced Cover block.
  *
  * Registers `ran/enhanced-cover` and owns its toolbar, settings, and preview.
- * WordPress saves only the inner blocks, and `render.php` builds the public page,
- * so changes to classes or CSS variables here need the same change there.
+ * Settings are saved as block attributes, and only the inner blocks as HTML.
+ * `render.php` builds the public page, so changes to classes or CSS variables here
+ * need the same change there and in `style.css`.
  */
 import {
 	BlockControls,
@@ -48,13 +49,13 @@ import './style.css';
  */
 
 /**
- * One spacing preset from the active theme.
+ * One spacing preset available to this site.
  *
  * @typedef {{name: string, slug: string, size: string}} SpacingSize
  */
 
 /**
- * One theme color.
+ * One palette color available to this site.
  *
  * @typedef {{name: string, slug: string, color: string}} PaletteColor
  */
@@ -270,7 +271,7 @@ function spacingPresetSlug(value) {
  * Split a button inset into its number and unit, resolving a preset to its size.
  *
  * @param {string}        [value]        Preset token, CSS variable, or CSS length.
- * @param {SpacingSize[]} [spacingSizes] Spacing presets from the active theme.
+ * @param {SpacingSize[]} [spacingSizes] Spacing presets available to this site.
  * @return {{value: string, unit: string}} Parts, or `1rem` when the value is not supported.
  */
 function insetParts(value, spacingSizes) {
@@ -304,10 +305,10 @@ function insetParts(value, spacingSizes) {
 }
 
 /**
- * Get the CSS value for a button inset, matching what `render.php` accepts.
+ * Get the CSS value for a button inset in the editor preview.
  *
  * @param {string}        [value]        Preset token, CSS variable, or CSS length.
- * @param {SpacingSize[]} [spacingSizes] Spacing presets from the active theme.
+ * @param {SpacingSize[]} [spacingSizes] Spacing presets available to this site.
  * @return {string} CSS length or preset variable.
  */
 function insetValue(value, spacingSizes) {
@@ -349,13 +350,13 @@ function insetRangeConfig(unit) {
 }
 
 /**
- * Control for one button inset: a theme spacing preset or a custom length.
+ * Control for one button inset: a spacing preset or a custom length.
  *
  * @param {Object}                          props               Component props.
  * @param {string}                          props.attribute     Name of the attribute to save.
  * @param {string}                          props.label         Visible label.
  * @param {function(BlockAttributes): void} props.setAttributes Saves changed attributes.
- * @param {SpacingSize[]}                   props.spacingSizes  Spacing presets from the active theme.
+ * @param {SpacingSize[]}                   props.spacingSizes  Spacing presets available to this site.
  * @param {string}                          props.value         Saved inset.
  * @return {Element} Inset control.
  */
@@ -472,10 +473,12 @@ function mediaPositionStyle(attributes) {
 }
 
 /**
- * Build the CSS variables for the editor preview, matching `render.php`.
+ * Build the CSS variables for the editor preview.
+ *
+ * `render.php` sets the same variables for the public page, with stricter checks.
  *
  * @param {BlockAttributes} attributes     Block attributes.
- * @param {SpacingSize[]}   [spacingSizes] Spacing presets from the active theme.
+ * @param {SpacingSize[]}   [spacingSizes] Spacing presets available to this site.
  * @return {Object<string, string|number|undefined>} Inline CSS variables.
  */
 function wrapperStyle(attributes, spacingSizes) {
@@ -546,9 +549,9 @@ function wrapperClassName(attributes) {
 }
 
 /**
- * Find the theme color that matches a CSS color.
+ * Find the palette color that matches a CSS color.
  *
- * @param {PaletteColor[]} palette Theme colors.
+ * @param {PaletteColor[]} palette Colors available to this site.
  * @param {string}         [color] CSS color.
  * @return {PaletteColor|undefined} Matching color, if any.
  */
@@ -561,8 +564,8 @@ function matchingPaletteColor(palette, color) {
 /**
  * Get the CSS color to show as selected in a color control.
  *
- * @param {PaletteColor[]} palette       Theme colors.
- * @param {string}         [colorSlug]   Saved theme color slug.
+ * @param {PaletteColor[]} palette       Colors available to this site.
+ * @param {string}         [colorSlug]   Saved palette color slug.
  * @param {string}         [customColor] Saved custom color, which takes priority.
  * @return {string} CSS color, or an empty string when none is selected.
  */
@@ -1091,7 +1094,7 @@ function VideoBannerEdit(props) {
 	}
 
 	/**
-	 * Save the wash as a theme color when it matches one, or as a custom color.
+	 * Save the wash as a palette color when it matches one, or as a custom color.
 	 *
 	 * @param {string} [color] CSS color.
 	 */
@@ -1113,7 +1116,7 @@ function VideoBannerEdit(props) {
 	}
 
 	/**
-	 * Save the background as a theme color when it matches one, or as a custom color.
+	 * Save the background as a palette color when it matches one, or as a custom color.
 	 *
 	 * @param {string} [color] CSS color.
 	 */

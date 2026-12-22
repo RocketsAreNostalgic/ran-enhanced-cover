@@ -18,7 +18,11 @@ export default [
 				'error',
 				{
 					enableFixer: false,
-					contexts: ['VariableDeclarator > ArrowFunctionExpression'],
+					contexts: [
+						'VariableDeclarator > ArrowFunctionExpression',
+						'VariableDeclarator > FunctionExpression',
+						'ExportDefaultDeclaration > ArrowFunctionExpression',
+					],
 					require: { FunctionDeclaration: true },
 				},
 			],
