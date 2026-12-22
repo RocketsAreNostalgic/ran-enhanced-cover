@@ -7,7 +7,8 @@
  * the visitor has not asked for reduced motion or paused it before. The button plays
  * it either way. The choice is kept in local storage, and open tabs follow it
  * through the `storage` event, except that play never starts video in another tab
- * where the visitor has asked for reduced motion.
+ * where the visitor has asked for reduced motion. Turning on reduced motion pauses
+ * video that is already playing, without saving that as the visitor's choice.
  */
 (function () {
 	const STORAGE_KEY = 'ranVideoCoverPaused';
@@ -190,7 +191,7 @@
 	}
 
 	/**
-	 * Set up every block, and follow pause choices made in other tabs.
+	 * Set up every block, then follow choices in other tabs and the motion setting.
 	 */
 	function init() {
 		const mediaQuery =
@@ -219,6 +220,14 @@
 
 			setSiteMotionState(isPausedElsewhere, false);
 		});
+
+		if (mediaQuery) {
+			mediaQuery.addEventListener('change', function (event) {
+				if (event.matches) {
+					setSiteMotionState(true, false);
+				}
+			});
+		}
 	}
 
 	if ('loading' === document.readyState) {
