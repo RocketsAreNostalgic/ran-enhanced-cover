@@ -5,27 +5,28 @@
  * @package RAN_Video_Cover
  */
 
-$_tests_dir = getenv( 'WP_TESTS_DIR' );
-$autoload   = dirname( __DIR__ ) . '/vendor/autoload.php';
+$ran_video_cover_tests_dir = getenv( 'WP_TESTS_DIR' );
+$ran_video_cover_autoload  = dirname( __DIR__ ) . '/vendor/autoload.php';
 
-if ( ! $_tests_dir ) {
-	$_tests_dir = '/tmp/wordpress-tests-lib';
+if ( ! $ran_video_cover_tests_dir ) {
+	$ran_video_cover_tests_dir = '/tmp/wordpress-tests-lib';
 }
 
-if ( ! file_exists( $_tests_dir . '/includes/functions.php' ) ) {
+if ( ! file_exists( $ran_video_cover_tests_dir . '/includes/functions.php' ) ) {
 	echo 'Missing WordPress test library. Set WP_TESTS_DIR before running composer test:integration.' . PHP_EOL;
 	exit( 1 );
 }
 
-if ( file_exists( $autoload ) ) {
-	require_once $autoload;
+if ( file_exists( $ran_video_cover_autoload ) ) {
+	require_once $ran_video_cover_autoload;
 }
 
 if ( ! defined( 'WP_TESTS_PHPUNIT_POLYFILLS_PATH' ) ) {
+	// phpcs:ignore WordPress.NamingConventions.PrefixAllGlobals.NonPrefixedConstantFound -- WordPress's test suite reads this constant.
 	define( 'WP_TESTS_PHPUNIT_POLYFILLS_PATH', dirname( __DIR__ ) . '/vendor/yoast/phpunit-polyfills' );
 }
 
-require_once $_tests_dir . '/includes/functions.php';
+require_once $ran_video_cover_tests_dir . '/includes/functions.php';
 
 tests_add_filter(
 	'muplugins_loaded',
@@ -34,4 +35,4 @@ tests_add_filter(
 	}
 );
 
-require $_tests_dir . '/includes/bootstrap.php';
+require $ran_video_cover_tests_dir . '/includes/bootstrap.php';
