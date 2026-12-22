@@ -1,6 +1,21 @@
+/**
+ * Pause/play behavior for RAN Enhanced Cover on the public page.
+ *
+ * Loads only when a block has a video. Expects the markup from `render.php`:
+ * `.wp-block-ran-enhanced-cover`, `.ran-video-cover__media`, and an optional
+ * `.ran-video-cover__toggle`. Video starts paused, and plays by itself only when
+ * the visitor has not asked for reduced motion or paused it before. The button plays
+ * it either way. The choice is kept in local storage, and open tabs follow it
+ * through the `storage` event.
+ */
 (function () {
 	const STORAGE_KEY = 'ranVideoCoverPaused';
 
+	/**
+	 * Read whether the visitor has paused video on this site.
+	 *
+	 * @return {boolean} Whether video is paused. False when storage is unavailable.
+	 */
 	function getStoredPausePreference() {
 		try {
 			return 'true' === window.localStorage.getItem(STORAGE_KEY);
@@ -10,6 +25,11 @@
 		}
 	}
 
+	/**
+	 * Remember or forget that the visitor has paused video.
+	 *
+	 * @param {boolean} isPaused Whether video is paused.
+	 */
 	function setStoredPausePreference(isPaused) {
 		try {
 			if (isPaused) {
@@ -22,6 +42,12 @@
 		}
 	}
 
+	/**
+	 * Update the label and state of the pause/play button.
+	 *
+	 * @param {HTMLElement} root     Block wrapper.
+	 * @param {boolean}     isPaused Whether the video is paused.
+	 */
 	function setButtonState(root, isPaused) {
 		const button = root.querySelector('.ran-video-cover__toggle');
 
@@ -42,6 +68,13 @@
 		}
 	}
 
+	/**
+	 * Pause one video.
+	 *
+	 * @param {HTMLElement}      root  Block wrapper.
+	 * @param {HTMLVideoElement} video Video to pause.
+	 * @param {boolean}          reset Whether to return to the first frame.
+	 */
 	function pauseVideo(root, video, reset) {
 		video.pause();
 
@@ -57,6 +90,12 @@
 		setButtonState(root, true);
 	}
 
+	/**
+	 * Play one video, returning to paused if the browser blocks playback.
+	 *
+	 * @param {HTMLElement}      root  Block wrapper.
+	 * @param {HTMLVideoElement} video Video to play.
+	 */
 	function playVideo(root, video) {
 		const playAttempt = video.play();
 
@@ -70,6 +109,12 @@
 		}
 	}
 
+	/**
+	 * Pause or play every block on the page.
+	 *
+	 * @param {boolean} isPaused Whether to pause.
+	 * @param {boolean} persist  Whether to remember the choice for this site.
+	 */
 	function setSiteMotionState(isPaused, persist) {
 		const banners = document.querySelectorAll(
 			'.wp-block-ran-enhanced-cover'
@@ -95,6 +140,11 @@
 		}
 	}
 
+	/**
+	 * Switch every block when the visitor uses one pause/play button.
+	 *
+	 * @param {MouseEvent} event Click event.
+	 */
 	function toggleBanner(event) {
 		const button = event.currentTarget;
 		const root = button.closest('.wp-block-ran-enhanced-cover');
@@ -106,6 +156,12 @@
 		setSiteMotionState(!root.classList.contains('is-paused'), true);
 	}
 
+	/**
+	 * Set up one block once, even if the script runs again.
+	 *
+	 * @param {HTMLElement} root     Block wrapper.
+	 * @param {boolean}     isPaused Whether the video should start paused.
+	 */
 	function initBanner(root, isPaused) {
 		if (root.dataset.ranVideoCoverReady) {
 			return;
@@ -132,6 +188,9 @@
 		}
 	}
 
+	/**
+	 * Set up every block, and follow pause choices made in other tabs.
+	 */
 	function init() {
 		const mediaQuery =
 			window.matchMedia &&

@@ -1,6 +1,11 @@
 <?php
 /**
- * Render callback for ran/enhanced-cover.
+ * Render the public markup for the ran/enhanced-cover block.
+ *
+ * `view.js` finds the block by the class names used here, and `style.css` reads the
+ * CSS variables. The editor preview in `index.js` sets the same variables, so keep
+ * them in step. Saved values are validated or sanitized before they reach the
+ * page, because the block markup can be edited by hand.
  *
  * @package RAN_Video_Cover
  */
@@ -9,8 +14,12 @@ if ( ! defined( 'ABSPATH' ) ) {
 	exit;
 }
 
-/** @var array<string, mixed> $attributes Block attributes supplied by WordPress. */
-/** @var string $content Inner block content supplied by WordPress. */
+/**
+ * Values that WordPress supplies to this file.
+ *
+ * @var array<string, mixed> $attributes Block attributes.
+ * @var string               $content    Rendered inner blocks.
+ */
 
 $defaults   = array(
 	'videoUrl'                => '',
@@ -61,7 +70,7 @@ if ( is_array( $spacing_size_groups ) ) {
  * @param mixed $value Candidate inset value.
  * @return string
  */
-$sanitize_inset = static function ( $value ) use ( $spacing_size_slugs ) {
+$sanitize_inset = static function ( mixed $value ) use ( $spacing_size_slugs ): string {
 	if ( ! is_string( $value ) && ! is_numeric( $value ) ) {
 		return '1rem';
 	}

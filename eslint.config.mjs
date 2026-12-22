@@ -12,6 +12,23 @@ export default [
 	},
 	...ranWordPress,
 	{
+		files: ['blocks/**/*.js', 'webpack.config.js', 'tests/browser/**/*.js'],
+		rules: {
+			'jsdoc/require-jsdoc': [
+				'error',
+				{
+					enableFixer: false,
+					contexts: [
+						'VariableDeclarator > ArrowFunctionExpression',
+						'VariableDeclarator > FunctionExpression',
+						'ExportDefaultDeclaration > ArrowFunctionExpression',
+					],
+					require: { FunctionDeclaration: true },
+				},
+			],
+		},
+	},
+	{
 		files: ['blocks/**/*.js'],
 		settings: {
 			'import/core-modules': [
