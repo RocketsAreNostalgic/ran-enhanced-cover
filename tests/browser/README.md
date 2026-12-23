@@ -13,7 +13,8 @@ RAN_ENHANCED_COVER_E2E_URL=https://example.test/video-cover-video/ pnpm test:bro
 Run them once with a block theme and once with a classic theme. They confirm that the page:
 
 - has no `autoplay` in its HTML;
-- stays paused for visitors who prefer reduced motion, and when JavaScript is off;
+- stays paused for visitors who prefer reduced motion;
+- stays paused when JavaScript is off, and hides the button, which wouldn't work;
 - pauses a playing video when the visitor turns on reduced motion;
 - follows pause and play from other tabs, but doesn't start playing that way for visitors who prefer reduced motion;
 - has a native pause/play button with the correct accessible name, which can take keyboard focus.

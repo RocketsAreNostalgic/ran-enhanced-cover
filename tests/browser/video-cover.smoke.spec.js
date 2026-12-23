@@ -152,7 +152,7 @@ test('the no-JavaScript response remains understandable and paused', async ({
 
 	await expect(cover).toHaveClass(/is-paused/);
 	await expect(video).not.toHaveAttribute('autoplay', '');
-	await expect(cover.getByRole('button', { name: 'Play' })).toBeVisible();
+	await expect(cover.locator('.ran-video-cover__toggle')).toBeHidden();
 
 	await context.close();
 });
