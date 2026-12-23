@@ -220,7 +220,7 @@ class VideoCoverRenderTest extends \WP_UnitTestCase {
 		);
 
 		$this->assertStringContainsString( '<video class="ran-video-cover__media"', $rendered );
-		$this->assertStringContainsString( 'ran-video-cover__toggle', $rendered );
+		$this->assertStringContainsString( 'class="ran-video-cover__toggle" type="button" hidden ', $rendered );
 		$this->assertStringContainsString( '>Play<', $rendered );
 		$this->assertTrue( wp_script_is( self::RUNTIME_HANDLE, 'enqueued' ) );
 	}

@@ -119,6 +119,11 @@
 	z-index: 3;
 }
 
+/* A theme that sets `display` on buttons would otherwise show it without JavaScript. */
+.ran-video-cover__toggle[hidden] {
+	display: none;
+}
+
 .ran-video-cover__toggle:is(:hover, :focus-visible) {
 	background: rgb(0 0 0 / 0.88);
 	background: color-mix(

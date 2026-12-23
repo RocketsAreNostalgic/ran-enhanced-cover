@@ -48,7 +48,7 @@ Until this plugin is listed in the WordPress.org Plugin Directory, updates arriv
 
 - **On multisite:** You can activate the plugin for one site or the whole network. If the sites share a domain, such as `example.com/a` and `example.com/b`, a visitor who pauses video on one pauses it on all of them.
 - **Not a `core/cover` migration adapter:** RAN Enhanced Cover owns its own registration, assets, editor UI, styles, and `.ran-video-cover*` / `--ran-video-cover-*` markup and CSS variables. It does not convert serialized `core/cover` blocks.
-- **Provide a poster image:** When JavaScript is unavailable, fails to load, or reduced motion is requested, the video stays paused and visitors see the poster image or the first available video frame.
+- **Provide a poster image:** When JavaScript is unavailable, fails to load, or reduced motion is requested, the video stays paused and visitors see the poster image or the first available video frame. Without JavaScript, the pause/play button is hidden, because it wouldn't work.
 - **Video-only script loading:** Empty and poster-only blocks load shared styles only; the frontend playback script and pause/play button load only when a video is selected.
 - **Privacy and storage:** The plugin does not set or read cookies and makes no external service requests. When a visitor pauses a video, it optionally writes the non-identifying value `ranVideoCoverPaused` to browser local storage.
 - **Media permissions:** Use only media URLs suitable for public delivery. The block keeps the background video out of the accessibility tree and preserves WordPress media-library permissions.

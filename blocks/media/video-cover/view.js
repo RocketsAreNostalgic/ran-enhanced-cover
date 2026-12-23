@@ -187,6 +187,7 @@
 
 		if (button) {
 			button.addEventListener('click', toggleBanner);
+			button.hidden = false;
 		}
 	}
 
