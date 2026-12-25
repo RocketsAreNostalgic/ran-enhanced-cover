@@ -22,7 +22,7 @@ If you've used the WordPress Cover block, it will feel familiar. You add your me
 
 Suppose your home page opens with a slow film of a theater filling up. Someone who finds it hard to read over can press **Pause**. It stays paused as they move around your site, and every other RAN Enhanced Cover video stops too. They can press **Play** whenever they like.
 
-If someone has asked their device for less motion, the video doesn't start by itself. They see your poster image or the video's first frame, and can still choose to play it.
+If someone has asked their device for less motion, the video doesn't start by itself. They see your poster image, if you've added one, and can still choose to play the video.
 
 The WordPress Cover block can show a video too, and since version 7.2 it also stops for people who have asked for less motion. It doesn't have a pause button, so it can't help the people who don't know that setting is there.
 

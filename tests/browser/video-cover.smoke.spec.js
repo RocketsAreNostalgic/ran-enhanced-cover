@@ -28,6 +28,41 @@ test('a reduced-motion visitor receives a paused, labelled video control', async
 	expect(await video.evaluate((element) => element.paused)).toBe(true);
 });
 
+test('a reduced-motion visitor keeps the poster when the script runs late', async ({
+	page,
+}) => {
+	test.skip(
+		!fixtureUrl,
+		'Set RAN_ENHANCED_COVER_E2E_URL to a published post containing a video Video Cover block.'
+	);
+
+	// Seeking a video that has loaded replaces its poster with the first frame.
+	await page.addInitScript(() => {
+		window.ranVideoSeeks = 0;
+		document.addEventListener(
+			'seeking',
+			() => {
+				window.ranVideoSeeks++;
+			},
+			true
+		);
+	});
+	await page.route(
+		/\/build\/blocks\/media\/video-cover\/view\.js(?:\?|$)/,
+		async (route) => {
+			await new Promise((resolve) => setTimeout(resolve, 1000));
+			await route.continue();
+		}
+	);
+	await page.emulateMedia({ reducedMotion: 'reduce' });
+	await page.goto(fixtureUrl);
+
+	const cover = page.locator('.wp-block-ran-enhanced-cover').first();
+
+	await expect(cover).toHaveClass(/is-paused/);
+	expect(await page.evaluate(() => window.ranVideoSeeks)).toBe(0);
+});
+
 test('play in one tab leaves reduced-motion tabs paused', async ({
 	context,
 }) => {
