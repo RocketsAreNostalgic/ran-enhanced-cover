@@ -80,7 +80,8 @@
 	function pauseVideo(root, video, reset) {
 		video.pause();
 
-		if (reset) {
+		// Rewinding a video that hasn't started would replace its poster image.
+		if (reset && video.currentTime > 0) {
 			try {
 				video.currentTime = 0;
 			} catch {
