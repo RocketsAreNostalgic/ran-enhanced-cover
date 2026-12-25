@@ -42,6 +42,12 @@ The video remains paused. The poster image, or the first available video frame, 
 
 Yes. You can activate it for one site or the whole network. If the sites share a domain, such as `example.com/a` and `example.com/b`, a visitor who pauses video on one pauses it on all of them.
 
+== Screenshots ==
+
+1. A theater's opening banner, with the pause button in the corner.
+2. The same banner for someone who has asked for less motion, showing the poster image and a play button.
+3. The block in the editor, with its poster image and focal point settings.
+
 == Changelog ==
 
 <!-- generated-from: CHANGELOG.md -->
