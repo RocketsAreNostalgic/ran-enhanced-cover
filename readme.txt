@@ -1,6 +1,6 @@
 === RAN Enhanced Cover ===
 Contributors: rocketsarenostalgic
-Tags: block, video, cover, accessibility, reduced-motion
+Tags: cover block, background video, video, accessibility, reduced motion
 Requires at least: 6.5
 Tested up to: 7.2
 Requires PHP: 8.0
@@ -10,37 +10,78 @@ Stable tag: 1.3.4
 License: GPLv2 or later
 License URI: https://www.gnu.org/licenses/gpl-2.0.html
 
-An accessible Cover-style block with background video, a poster fallback, and visitor-controlled motion.
+A Cover-style block for background video, with a pause button for every visitor and care for anyone sensitive to motion.
 
 == Description ==
 
-RAN Enhanced Cover adds the `ran/enhanced-cover` block to the Media category. It combines a background video or poster image with nested WordPress blocks, focal-point controls, a background surface color, an independent color wash, and a native pause/play button.
+RAN Enhanced Cover puts a video or an image behind your words, and gives every visitor a button to pause the video.
 
-The block deliberately starts without autoplay in its HTML. Its small frontend script is loaded only for blocks with a selected video, and starts playback only when the visitor has not requested reduced motion. A visitor can pause every RAN Enhanced Cover block on the site; that preference is stored only in browser local storage when available. The plugin does not set or read cookies and does not send data to a third-party service.
+If you've used the WordPress Cover block, it will feel familiar. You add your media, choose a focal point, lay a color over it, and put headings, text and buttons on top. We built this one for video, because movement that sets the mood for one person can distract another, or make them feel ill.
+
+= For your visitors =
+
+Suppose your home page opens with a slow film of a theater filling up. Someone who finds it hard to read over can press **Pause**. It stays paused as they move around your site, and every other RAN Enhanced Cover video stops too. They can press **Play** whenever they like.
+
+If someone has asked their device for less motion, the video doesn't start by itself. They see your poster image or the video's first frame, and can still choose to play it.
+
+The WordPress Cover block can show a video too, and since version 7.2 it also stops for people who have asked for less motion. It doesn't have a pause button, so it can't help the people who don't know that setting is there.
+
+= For your design =
+
+This suits the opening banner of a theater, festival, hotel or portfolio site, or any section where you want video behind the words. You can:
+
+* add the same video in more than one format, and browsers use the first one they can play.
+* choose a poster image, which shows before the video plays and whenever it can't.
+* set a background color to show through a transparent video, and a separate color wash to keep your words readable.
+* put the pause button in the corner that suits your layout, or at the top or bottom center.
+
+Height, alignment, spacing, borders, shadows and duotone work much as they do in the Cover block.
+
+= Speed =
+
+The block's script only loads on pages where it has a video. With only an image, there's nothing to play, so there's no script and no button.
+
+= Privacy =
+
+The plugin sets no cookies and contacts no other service. If a visitor pauses a video, that choice is saved in their own browser.
+
+This plugin is made by [Rockets Are Nostalgic](https://rocketsarenostalgic.com/). We also make [other WordPress plugins](https://wordpress.org/plugins/author/rocketsarenostalgic/).
 
 == Installation ==
 
-1. Upload the `ran-enhanced-cover` folder to `/wp-content/plugins/`, or install the plugin through the WordPress Plugins screen.
-2. Activate RAN Enhanced Cover through the Plugins screen.
-3. Insert RAN Enhanced Cover from the Media block category and select a video or poster image.
+1. In **Plugins → Add Plugin**, search for "RAN Enhanced Cover", then install and activate it.
+2. In the block editor, add the **RAN Enhanced Cover** block from the Media section.
+3. Choose **Add video**, then add a poster image in the block's settings. Without one, visitors who don't play the video see its first frame, which may be blank. Use a still image for the poster, because visitors can't pause an animated one.
 
 == Frequently Asked Questions ==
 
-= Does the block need a particular theme? =
+= Can I use a YouTube or Vimeo video? =
 
-No. It uses scoped styles and WordPress block/theme APIs. If a theme does not define the selected color or spacing preset, RAN Enhanced Cover uses a dark wash and safe inset fallback.
+No. It plays video files from your media library. The WordPress Cover block can use YouTube and Vimeo.
 
-= Does it collect personal data or use a third-party service? =
+= Does the video have sound? =
 
-No. The plugin has no external service integration. It optionally writes the non-identifying value `ranVideoCoverPaused` to the visitor's local storage after they pause a video.
+No. It's always muted and it loops.
 
-= What happens for reduced-motion visitors or without JavaScript? =
+= Can I hide the pause button? =
 
-The video remains paused. The poster image, or the first available video frame, remains visible behind the content.
+Yes, but we'd leave it on. Without it, visitors can't stop the video, and the accessibility guidelines (WCAG 2.2.2) ask for a way to pause movement that starts by itself and lasts more than five seconds.
 
-= Does it support multisite? =
+= Will it change my existing Cover blocks? =
 
-Yes. You can activate it for one site or the whole network. If the sites share a domain, such as `example.com/a` and `example.com/b`, a visitor who pauses video on one pauses it on all of them.
+No. It's a separate block, so both can be on the same page. It doesn't convert a Cover block for you.
+
+= What happens if JavaScript is off? =
+
+The video stays paused, and visitors see the poster image or the first frame. The pause button is hidden, because it wouldn't work.
+
+= Does it work with my theme? =
+
+It should. It works in the block editor and uses your theme's colors and spacing.
+
+= Does it work on multisite? =
+
+Yes, on one site or the whole network. If your sites share a domain, such as `example.com/a` and `example.com/b`, pausing a video on one pauses it on the others.
 
 == Screenshots ==
 
