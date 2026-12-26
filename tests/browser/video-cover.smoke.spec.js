@@ -286,7 +286,7 @@ test('long text stays readable and clear of the button', async ({ page }) => {
 		const content = root.querySelector('.ran-video-cover__content');
 		const button = root.querySelector('.ran-video-cover__toggle');
 
-		content.innerHTML = `<h2>Heading</h2><p>${'Long words '.repeat(60)}<a href="#x">Link</a></p><a class="wp-block-button__link" href="#y" style="background: #fff">Old button</a>`;
+		content.innerHTML = `<h2>Heading</h2><a class="wp-block-button__link" href="#y" style="background: #fff">Old button</a><p>${'Long words '.repeat(60)}<a href="#x">Link</a></p>`;
 
 		const textBottom = content
 			.querySelector('p')
