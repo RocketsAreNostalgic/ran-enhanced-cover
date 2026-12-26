@@ -223,13 +223,68 @@ test('nested covers each keep their own button, and play starts only one', async
 			.evaluate((element) => element.paused)
 	).toBe(true);
 
+	/**
+	 * Read whether the site remembers that the visitor paused video.
+	 *
+	 * @return {Promise<string|null>} Saved value.
+	 */
+	function savedPause() {
+		return page.evaluate(() =>
+			window.localStorage.getItem('ranVideoCoverPaused')
+		);
+	}
+
+	// A saved pause lasts until no video is left waiting.
+	await outerControl.click();
+	expect(await savedPause()).toBe('true');
+	await outerControl.click();
+	await expect(outerControl).toHaveAccessibleName('Pause');
+	expect(await savedPause()).toBe('true');
+
 	await innerControl.click();
 	await expect(innerControl).toHaveAccessibleName('Pause');
+	expect(await savedPause()).toBeNull();
 
 	// Pause stops both.
 	await outerControl.click();
 	await expect(outerControl).toHaveAccessibleName('Play');
 	await expect(innerControl).toHaveAccessibleName('Play');
+});
+
+test('long text stays readable and clear of the button', async ({ page }) => {
+	test.skip(
+		!fixtureUrl,
+		'Set RAN_ENHANCED_COVER_E2E_URL to a published post containing a video Video Cover block.'
+	);
+
+	await page.setViewportSize({ width: 320, height: 256 });
+	await page.goto(fixtureUrl);
+
+	const cover = page.locator('.wp-block-ran-enhanced-cover').first();
+
+	await expect(cover.locator('> .ran-video-cover__toggle')).toBeVisible();
+
+	const result = await cover.evaluate((root) => {
+		const content = root.querySelector('.ran-video-cover__content');
+		const button = root.querySelector('.ran-video-cover__toggle');
+
+		content.innerHTML = `<h2>Heading</h2><p>${'Long words '.repeat(60)}<a href="#x">Link</a></p>`;
+
+		const textBottom = content
+			.querySelector('p')
+			.getBoundingClientRect().bottom;
+
+		return {
+			colors: ['h2', 'p', 'a']
+				.map((name) => content.querySelector(name))
+				.concat(button)
+				.map((element) => window.getComputedStyle(element).color),
+			gap: button.getBoundingClientRect().top - textBottom,
+		};
+	});
+
+	expect(new Set(result.colors)).toEqual(new Set(['rgb(255, 255, 255)']));
+	expect(result.gap).toBeGreaterThanOrEqual(0);
 });
 
 test('a video cover requests the player runtime', async ({ page }) => {

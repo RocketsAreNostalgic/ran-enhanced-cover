@@ -6,8 +6,8 @@
  * `.ran-video-cover__toggle`. Video starts paused, and plays by itself only when
  * the visitor has not asked for reduced motion or paused it before. The button plays
  * it either way. Pause stops every block, here and in other open tabs, and is kept in
- * local storage for the visitor's next page. Play starts only the video beside it, and
- * forgets a saved pause. Turning on reduced motion pauses video that is already
+ * local storage for the visitor's next page. Play starts only the video beside it. The
+ * saved pause is forgotten once no other video on the page is waiting to play. Turning on reduced motion pauses video that is already
  * playing, without saving that as the visitor's choice.
  */
 (function () {
@@ -147,14 +147,22 @@
 		const root = event.currentTarget.closest(
 			'.wp-block-ran-enhanced-cover'
 		);
-		const shouldPause = !root.classList.contains('is-paused');
 
-		setStoredPausePreference(shouldPause);
-
-		if (shouldPause) {
+		if (!root.classList.contains('is-paused')) {
+			setStoredPausePreference(true);
 			pauseAll();
-		} else {
-			playVideo(root, findPart(root, 'video.ran-video-cover__media'));
+			return;
+		}
+
+		playVideo(root, findPart(root, 'video.ran-video-cover__media'));
+
+		// Playing one of several videos isn't a wish for the rest to start again.
+		if (
+			!document.querySelector(
+				'.wp-block-ran-enhanced-cover.is-paused > .ran-video-cover__toggle'
+			)
+		) {
+			setStoredPausePreference(false);
 		}
 	}
 

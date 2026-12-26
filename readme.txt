@@ -20,7 +20,7 @@ If you've used the WordPress Cover block, it will feel familiar. You add your me
 
 = For your visitors =
 
-Suppose your home page opens with a slow film of a theater filling up. Someone who finds it hard to read over can press **Pause**. It stays paused as they move around your site, and every other RAN Enhanced Cover video stops too. If they press **Play**, only that video starts.
+Suppose your home page opens with a slow film of a theater filling up. Someone who finds it hard to read over can press **Pause**. It stays paused as they move around your site, and every other RAN Enhanced Cover video stops too. If they press **Play**, only that video starts, and any others on the page stay paused.
 
 If someone has asked their device for less motion, the video doesn't start by itself. They see your poster image, if you've added one, and can still choose to play the video.
 
@@ -77,7 +77,7 @@ The video stays paused, and visitors see the poster image or the first frame. Th
 
 = Does it work with my theme? =
 
-It should. It works in the block editor and uses your theme's colors and spacing.
+It should. It works in the block editor, where you can choose from your theme's colors and spacing. Until you choose, the words are white on a dark color wash, so they're readable in any theme.
 
 = Does it work on multisite? =
 

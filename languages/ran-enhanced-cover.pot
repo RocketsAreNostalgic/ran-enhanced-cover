@@ -40,12 +40,12 @@ msgid "https://github.com/RocketsAreNostalgic/"
 msgstr ""
 
 #: blocks/media/video-cover/render.php:304
-#: blocks/media/video-cover/index.js:1610
+#: blocks/media/video-cover/index.js:1657
 msgid "Play"
 msgstr ""
 
 #: blocks/media/video-cover/render.php:305
-#: blocks/media/video-cover/index.js:1611
+#: blocks/media/video-cover/index.js:1658
 msgid "Pause"
 msgstr ""
 
@@ -71,143 +71,147 @@ msgstr ""
 msgid "Spacing preset"
 msgstr ""
 
-#: blocks/media/video-cover/index.js:754
-#: blocks/media/video-cover/index.js:1283
+#: blocks/media/video-cover/index.js:776
+#: blocks/media/video-cover/index.js:1325
 msgid "Video sources"
 msgstr ""
 
-#: blocks/media/video-cover/index.js:758
+#: blocks/media/video-cover/index.js:780
 msgid "Browsers try these files from top to bottom."
 msgstr ""
 
-#: blocks/media/video-cover/index.js:789
+#: blocks/media/video-cover/index.js:811
 msgid "Move up"
 msgstr ""
 
-#: blocks/media/video-cover/index.js:805
+#: blocks/media/video-cover/index.js:827
 msgid "Move down"
 msgstr ""
 
-#: blocks/media/video-cover/index.js:837
-#: blocks/media/video-cover/index.js:1269
+#: blocks/media/video-cover/index.js:859
+#: blocks/media/video-cover/index.js:1311
 msgid "Replace video"
 msgstr ""
 
-#: blocks/media/video-cover/index.js:855
+#: blocks/media/video-cover/index.js:877
 msgid "Remove video"
 msgstr ""
 
-#: blocks/media/video-cover/index.js:893
+#: blocks/media/video-cover/index.js:915
 msgid "Add sources"
 msgstr ""
 
-#: blocks/media/video-cover/index.js:936
+#: blocks/media/video-cover/index.js:958
 msgid "No file selected"
 msgstr ""
 
-#: blocks/media/video-cover/index.js:1248
+#: blocks/media/video-cover/index.js:1290
 msgid "Change content position"
 msgstr ""
 
-#: blocks/media/video-cover/index.js:1270
+#: blocks/media/video-cover/index.js:1312
 msgid "Add video"
 msgstr ""
 
-#: blocks/media/video-cover/index.js:1305
+#: blocks/media/video-cover/index.js:1347
 msgid "Media"
 msgstr ""
 
-#: blocks/media/video-cover/index.js:1311
+#: blocks/media/video-cover/index.js:1353
 msgid "Replace"
 msgstr ""
 
-#: blocks/media/video-cover/index.js:1312
+#: blocks/media/video-cover/index.js:1354
 msgid "Select"
 msgstr ""
 
-#: blocks/media/video-cover/index.js:1313
+#: blocks/media/video-cover/index.js:1355
 msgid "Clear"
 msgstr ""
 
-#: blocks/media/video-cover/index.js:1314
+#: blocks/media/video-cover/index.js:1356
 msgid "Poster image"
 msgstr ""
 
-#: blocks/media/video-cover/index.js:1330
+#: blocks/media/video-cover/index.js:1368
 msgid "If this GIF is animated, visitors have no way to pause it. Use a still image instead."
 msgstr ""
 
-#: blocks/media/video-cover/index.js:1338
+#: blocks/media/video-cover/index.js:1376
 msgid "Focal point"
 msgstr ""
 
-#: blocks/media/video-cover/index.js:1351
+#: blocks/media/video-cover/index.js:1389
 msgid "Pause/play control"
 msgstr ""
 
-#: blocks/media/video-cover/index.js:1355
+#: blocks/media/video-cover/index.js:1393
 msgid "Show pause/play control"
 msgstr ""
 
-#: blocks/media/video-cover/index.js:1370
+#: blocks/media/video-cover/index.js:1404
 msgid "Visitors will have no way to stop this video."
 msgstr ""
 
-#: blocks/media/video-cover/index.js:1377
+#: blocks/media/video-cover/index.js:1411
 msgid "Control position"
 msgstr ""
 
-#: blocks/media/video-cover/index.js:1381
+#: blocks/media/video-cover/index.js:1415
 msgid "Bottom right"
 msgstr ""
 
-#: blocks/media/video-cover/index.js:1385
+#: blocks/media/video-cover/index.js:1419
 msgid "Bottom left"
 msgstr ""
 
-#: blocks/media/video-cover/index.js:1389
+#: blocks/media/video-cover/index.js:1423
 msgid "Top right"
 msgstr ""
 
-#: blocks/media/video-cover/index.js:1393
+#: blocks/media/video-cover/index.js:1427
 msgid "Top left"
 msgstr ""
 
-#: blocks/media/video-cover/index.js:1397
+#: blocks/media/video-cover/index.js:1431
 msgid "Bottom center"
 msgstr ""
 
-#: blocks/media/video-cover/index.js:1404
+#: blocks/media/video-cover/index.js:1438
 msgid "Top center"
 msgstr ""
 
-#: blocks/media/video-cover/index.js:1415
+#: blocks/media/video-cover/index.js:1449
 msgid "Block-axis inset"
 msgstr ""
 
-#: blocks/media/video-cover/index.js:1423
+#: blocks/media/video-cover/index.js:1457
 msgid "Inline-axis inset"
 msgstr ""
 
-#: blocks/media/video-cover/index.js:1443
-#: blocks/media/video-cover/index.js:1461
+#: blocks/media/video-cover/index.js:1477
+#: blocks/media/video-cover/index.js:1495
 msgid "Minimum height"
 msgstr ""
 
-#: blocks/media/video-cover/index.js:1486
+#: blocks/media/video-cover/index.js:1520
 msgid "Background color"
 msgstr ""
 
-#: blocks/media/video-cover/index.js:1503
+#: blocks/media/video-cover/index.js:1537
 msgid "Color wash"
 msgstr ""
 
-#: blocks/media/video-cover/index.js:1522
-#: blocks/media/video-cover/index.js:1533
+#: blocks/media/video-cover/index.js:1556
+#: blocks/media/video-cover/index.js:1567
 msgid "Wash opacity"
 msgstr ""
 
-#: blocks/media/video-cover/index.js:1587
+#: blocks/media/video-cover/index.js:1582
+msgid "With a thin wash, the words may be hard to read over parts of the video or image."
+msgstr ""
+
+#: blocks/media/video-cover/index.js:1634
 msgid "Select a video and poster image."
 msgstr ""
 

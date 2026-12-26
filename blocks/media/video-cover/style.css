@@ -84,7 +84,7 @@
 	z-index: 1;
 }
 
-/* Without JavaScript, Chromium and Safari add their own controls under the wash. */
+/* Without JavaScript, Chromium adds its own controls under the wash. */
 .ran-video-cover__media::-webkit-media-controls {
 	display: none !important;
 }
@@ -106,9 +106,14 @@
 	position: relative;
 }
 
-/* Themes often color headings directly, which can hide them on a dark cover. */
+/*
+ * Themes often color headings and links directly, which can hide them on a dark cover.
+ * This stays weak enough for colors chosen for this block in Styles to win.
+ */
 .wp-block-ran-enhanced-cover
-	:is(h1, h2, h3, h4, h5, h6, p):where(:not(.has-text-color)) {
+	:where(h1, h2, h3, h4, h5, h6, p, a):where(
+		:not(.has-text-color, .wp-element-button)
+	) {
 	color: inherit;
 }
 
@@ -120,7 +125,7 @@
 	--ran-video-cover-toggle-room-block: calc(
 		max(13px, 0.8125rem) * 2.4 + 0.5rem
 	);
-	--ran-video-cover-toggle-room-inline: max(7rem, 112px);
+	--ran-video-cover-toggle-room-inline: max(8.5rem, 136px);
 }
 
 .wp-block-ran-enhanced-cover[class*="has-toggle-bottom"]
@@ -155,10 +160,10 @@
 	);
 }
 
-/* On wide screens, content in the opposite corner makes room beside it instead. */
+/* A wide cover has space beside the button, so content in the opposite corner stays put. */
 @media (min-width: 782px) {
 	/* stylelint-disable-next-line rule-empty-line-before -- Prettier removes the empty line. */
-	.wp-block-ran-enhanced-cover:is(
+	.wp-block-ran-enhanced-cover:is(.alignwide, .alignfull):is(
 			.is-position-top-left.has-toggle-top-right,
 			.is-position-bottom-left.has-toggle-bottom-right
 		)
@@ -170,7 +175,7 @@
 		);
 	}
 
-	.wp-block-ran-enhanced-cover:is(
+	.wp-block-ran-enhanced-cover:is(.alignwide, .alignfull):is(
 			.is-position-top-right.has-toggle-top-left,
 			.is-position-bottom-right.has-toggle-bottom-left
 		)
@@ -191,8 +196,6 @@
 	cursor: pointer;
 	font: inherit;
 	font-size: max(13px, 0.8125rem);
-	inset-block-end: var(--ran-video-cover-toggle-block-end, 1rem);
-	inset-block-start: var(--ran-video-cover-toggle-block-start, auto);
 	inset-inline-end: var(--ran-video-cover-toggle-inline-end, 1rem);
 	inset-inline-start: var(--ran-video-cover-toggle-inline-start, auto);
 	line-height: 1;
@@ -215,4 +218,17 @@
 
 	/* Inside the button, so it shows on light media and at the edge of the block. */
 	outline-offset: -4px;
+}
+
+/* Margins, because a percentage then follows the block's width, as the room above does. */
+.wp-block-ran-enhanced-cover[class*="has-toggle-bottom"]
+	> .ran-video-cover__toggle {
+	inset-block-end: 0;
+	margin-block: 0 var(--ran-video-cover-toggle-block-end);
+}
+
+.wp-block-ran-enhanced-cover[class*="has-toggle-top"]
+	> .ran-video-cover__toggle {
+	inset-block-start: 0;
+	margin-block: var(--ran-video-cover-toggle-block-start) 0;
 }

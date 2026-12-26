@@ -613,6 +613,28 @@ function selectedColor(palette, colorSlug, customColor) {
 }
 
 /**
+ * Get the text and heading colors to compare with the wash.
+ *
+ * @param {BlockAttributes} attributes Block attributes.
+ * @param {PaletteColor[]}  palette    Colors available to this site.
+ * @return {string[]} CSS colors, without repeats.
+ */
+function textColorsOnWash(attributes, palette) {
+	const style = attributes.style || {};
+	const text =
+		selectedColor(
+			palette,
+			attributes.textColor,
+			style.color && style.color.text
+		) || '#ffffff';
+	const heading = String(style.elements?.heading?.color?.text || '');
+	const preset = heading.match(/^var:preset\|color\|(.+)$/);
+	const headingColor = preset ? selectedColor(palette, preset[1]) : heading;
+
+	return [...new Set([text, headingColor || text])];
+}
+
+/**
  * Get a readable file name from a media URL.
  *
  * @param {string} [url] Media URL.
@@ -973,6 +995,25 @@ function MediaSelector({
 }
 
 /**
+ * Warning beside a setting that can make the block harder to use.
+ *
+ * @param {Object} props          Component props.
+ * @param {string} props.children Warning text.
+ * @return {Element} Warning, which screen readers also announce.
+ */
+function EditorWarning({ children }) {
+	return el(
+		Notice,
+		{
+			className: 'ran-video-cover-notice',
+			isDismissible: false,
+			status: 'warning',
+		},
+		children
+	);
+}
+
+/**
  * Editor view of the block: its toolbar, settings, and preview.
  *
  * @param {Object}                          props               Block edit props from WordPress.
@@ -1014,18 +1055,19 @@ function VideoBannerEdit(props) {
 		className: wrapperClassName(attributes, hasToggle),
 		style: wrapperStyle(attributes, spacingSizes),
 	});
+	const allColors = useSettings(
+		'color.palette.custom',
+		'color.palette.theme',
+		'color.palette.default'
+	)
+		.filter(Boolean)
+		.flat();
 	const washColor = selectedColor(
-		colors,
+		allColors,
 		attributes.overlayColor,
 		attributes.customOverlayColor
 	);
-	const textColor = selectedColor(
-		colors,
-		attributes.textColor,
-		attributes.style &&
-			attributes.style.color &&
-			attributes.style.color.text
-	);
+	const textColors = textColorsOnWash(attributes, allColors);
 
 	/**
 	 * Save the video sources, and copy the first to the older single-video attributes.
@@ -1321,12 +1363,8 @@ function VideoBannerEdit(props) {
 				}),
 				/\.gif$/i.test(fileNameFromUrl(attributes.posterUrl)) &&
 					el(
-						Notice,
-						{
-							className: 'ran-video-cover-notice',
-							isDismissible: false,
-							status: 'warning',
-						},
+						EditorWarning,
+						null,
 						__(
 							'If this GIF is animated, visitors have no way to pause it. Use a still image instead.',
 							'ran-enhanced-cover'
@@ -1361,12 +1399,8 @@ function VideoBannerEdit(props) {
 				hasVideo &&
 					!attributes.pauseControl &&
 					el(
-						Notice,
-						{
-							className: 'ran-video-cover-notice',
-							isDismissible: false,
-							status: 'warning',
-						},
+						EditorWarning,
+						null,
 						__(
 							'Visitors will have no way to stop this video.',
 							'ran-enhanced-cover'
@@ -1539,11 +1573,24 @@ function VideoBannerEdit(props) {
 					max: 100,
 				})
 			),
-			// A thinner wash lets the media decide the contrast, which can't be checked here.
-			attributes.overlayOpacity >= 50 &&
-				el(ContrastChecker, {
-					backgroundColor: washColor || '#121212',
-					textColor: textColor || '#ffffff',
+			// The default colors stay readable over any media from 60%.
+			hasMedia &&
+				attributes.overlayOpacity < 60 &&
+				el(
+					EditorWarning,
+					null,
+					__(
+						'With a thin wash, the words may be hard to read over parts of the video or image.',
+						'ran-enhanced-cover'
+					)
+				),
+			attributes.overlayOpacity >= 60 &&
+				textColors.map(function (textColor) {
+					return el(ContrastChecker, {
+						backgroundColor: washColor || '#121212',
+						key: textColor,
+						textColor,
+					});
 				})
 		),
 		hasVideo &&
