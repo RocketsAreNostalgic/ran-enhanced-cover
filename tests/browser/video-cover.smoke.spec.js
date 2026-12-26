@@ -286,7 +286,7 @@ test('long text stays readable and clear of the button', async ({ page }) => {
 		const content = root.querySelector('.ran-video-cover__content');
 		const button = root.querySelector('.ran-video-cover__toggle');
 
-		content.innerHTML = `<h2>Heading</h2><p>${'Long words '.repeat(60)}<a href="#x">Link</a></p>`;
+		content.innerHTML = `<h2>Heading</h2><p>${'Long words '.repeat(60)}<a href="#x">Link</a></p><a class="wp-block-button__link" href="#y" style="background: #fff">Old button</a>`;
 
 		const textBottom = content
 			.querySelector('p')
@@ -318,6 +318,12 @@ test('long text stays readable and clear of the button', async ({ page }) => {
 	await expect(link).toHaveCSS('background-color', 'rgba(0, 0, 0, 0)');
 	await link.hover();
 	await expect(link).toHaveCSS('color', 'rgb(255, 255, 255)');
+
+	// Buttons from older content keep the background that suits their text.
+	const oldButton = cover.getByRole('link', { name: 'Old button' });
+
+	await oldButton.focus();
+	await expect(oldButton).toHaveCSS('background-color', 'rgb(255, 255, 255)');
 });
 
 test('a video cover requests the player runtime', async ({ page }) => {

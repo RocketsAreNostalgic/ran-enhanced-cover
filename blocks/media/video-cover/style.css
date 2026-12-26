@@ -116,21 +116,27 @@
 }
 
 /* Some themes put a light background behind a focused link, which would hide its text. */
-.wp-block-ran-enhanced-cover a:where(:not(.wp-element-button)):focus {
+.wp-block-ran-enhanced-cover
+	a:where(:not(.wp-element-button, .wp-block-button__link)):focus {
 	background: none !important;
 }
 
-.wp-block-ran-enhanced-cover a:where(:not(.wp-element-button)):focus-visible {
+.wp-block-ran-enhanced-cover
+	a:where(:not(.wp-element-button, .wp-block-button__link)):focus-visible {
 	outline: 2px solid currentcolor !important;
 	outline-offset: 2px !important;
 }
 
-/* Links need more weight, because themes color them again on hover and focus. */
+/*
+ * Links need more weight, because themes color them again on hover and focus.
+ * Buttons saved by older WordPress versions only have the .wp-block-button__link class.
+ */
 .wp-block-ran-enhanced-cover.wp-block-ran-enhanced-cover.wp-block-ran-enhanced-cover
 	a:where(
 		:not(
 			.has-text-color,
 			.wp-element-button,
+			.wp-block-button__link,
 			.wp-block-ran-enhanced-cover .has-link-color a
 		)
 	) {
