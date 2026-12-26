@@ -155,7 +155,7 @@
 			"contentPosition": "center left",
 			"backgroundColor": "",
 			"customBackgroundColor": "",
-			"overlayColor": "background",
+			"overlayColor": "",
 			"customOverlayColor": "",
 			"overlayOpacity": 70,
 			"pauseControl": true,
@@ -165,7 +165,7 @@
 			{
 				"name": "core/heading",
 				"attributes": {
-					"level": 1,
+					"level": 2,
 					"content": "Video cover"
 				}
 			},

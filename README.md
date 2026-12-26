@@ -6,7 +6,7 @@
 
 RAN Enhanced Cover is a standalone Cover-style WordPress block (`ran/enhanced-cover`) for background video, poster fallbacks, and visitor-controlled motion. It starts without autoplay in its HTML and only begins playback when JavaScript confirms the visitor has not requested reduced motion. It sets no cookies and sends no data to third-party services.
 
-Visitors can pause every RAN Enhanced Cover block on a site with one native pause/play button. That non-identifying preference is stored in browser local storage (`ranVideoCoverPaused`) when available.
+Visitors can pause every RAN Enhanced Cover block on a site with one native pause/play button. Play starts only the video beside the button. That non-identifying preference is stored in browser local storage (`ranVideoCoverPaused`) when available.
 
 The block stacks four layers in order:
 

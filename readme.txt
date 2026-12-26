@@ -20,7 +20,7 @@ If you've used the WordPress Cover block, it will feel familiar. You add your me
 
 = For your visitors =
 
-Suppose your home page opens with a slow film of a theater filling up. Someone who finds it hard to read over can press **Pause**. It stays paused as they move around your site, and every other RAN Enhanced Cover video stops too. They can press **Play** whenever they like.
+Suppose your home page opens with a slow film of a theater filling up. Someone who finds it hard to read over can press **Pause**. It stays paused as they move around your site, and every other RAN Enhanced Cover video stops too. If they press **Play**, only that video starts.
 
 If someone has asked their device for less motion, the video doesn't start by itself. They see your poster image, if you've added one, and can still choose to play the video.
 
@@ -39,7 +39,7 @@ Height, alignment, spacing, borders, shadows and duotone work much as they do in
 
 = Speed =
 
-The block's script only loads on pages where it has a video. With only an image, there's nothing to play, so there's no script and no button.
+The block's script only loads on pages where it has a video. With only an image, there's no script and no button.
 
 = Privacy =
 
@@ -51,7 +51,7 @@ This plugin is made by [Rockets Are Nostalgic](https://rocketsarenostalgic.com/)
 
 1. In **Plugins → Add Plugin**, search for "RAN Enhanced Cover", then install and activate it.
 2. In the block editor, add the **RAN Enhanced Cover** block from the Media section.
-3. Choose **Add video**, then add a poster image in the block's settings. Without one, visitors who don't play the video see its first frame, which may be blank. Use a still image for the poster, because visitors can't pause an animated one.
+3. Choose **Add video**, then add a poster image in the block's settings. Without one, visitors who don't play the video see its first frame, which may be blank. Use still images, because visitors can't pause an animated one.
 
 == Frequently Asked Questions ==
 

@@ -26,12 +26,14 @@ The Playwright checks are opt-in because this standalone plugin does not own a p
 export RAN_ENHANCED_COVER_E2E_URL=https://example.test/video-cover-video/
 export RAN_ENHANCED_COVER_STATIC_E2E_URL=https://example.test/video-cover-poster-only/
 export RAN_ENHANCED_COVER_SURFACE_E2E_URL=https://example.test/video-cover-transparent-surface/
+export RAN_ENHANCED_COVER_NESTED_E2E_URL=https://example.test/video-cover-nested/
 pnpm test:browser
 ```
 
 - The video fixture must contain a RAN Enhanced Cover block with a selected video.
 - The static fixture must contain an empty or poster-only RAN Enhanced Cover block.
 - The surface fixture must contain a RAN Enhanced Cover block with `backgroundColor` set to `brand-purple`, verifying that the configured surface remains beneath the media and wash.
+- The nested fixture must contain one RAN Enhanced Cover block inside another, each with a video.
 
 Each fixture test is skipped unless its corresponding URL is provided.
 

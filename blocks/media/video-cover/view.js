@@ -5,10 +5,10 @@
  * `.wp-block-ran-enhanced-cover`, `.ran-video-cover__media`, and an optional
  * `.ran-video-cover__toggle`. Video starts paused, and plays by itself only when
  * the visitor has not asked for reduced motion or paused it before. The button plays
- * it either way. The choice is kept in local storage, and open tabs follow it
- * through the `storage` event, except that play never starts video in another tab
- * where the visitor has asked for reduced motion. Turning on reduced motion pauses
- * video that is already playing, without saving that as the visitor's choice.
+ * it either way. Pause stops every block, here and in other open tabs, and is kept in
+ * local storage for the visitor's next page. Play starts only the video beside it, and
+ * forgets a saved pause. Turning on reduced motion pauses video that is already
+ * playing, without saving that as the visitor's choice.
  */
 (function () {
 	const STORAGE_KEY = 'ranVideoCoverPaused';
@@ -51,7 +51,7 @@
 	 * @param {boolean}     isPaused Whether the video is paused.
 	 */
 	function setButtonState(root, isPaused) {
-		const button = root.querySelector('.ran-video-cover__toggle');
+		const button = findPart(root, '.ran-video-cover__toggle');
 
 		if (!button) {
 			return;
@@ -113,50 +113,49 @@
 	}
 
 	/**
-	 * Pause or play every block on the page.
+	 * Find part of a block, ignoring any other cover nested in its content.
 	 *
-	 * @param {boolean} isPaused Whether to pause.
-	 * @param {boolean} persist  Whether to remember the choice for this site.
+	 * @param {HTMLElement} root     Block wrapper.
+	 * @param {string}      selector Selector for a direct child of the wrapper.
+	 * @return {HTMLElement|null} Matching child, if any.
 	 */
-	function setSiteMotionState(isPaused, persist) {
-		const banners = document.querySelectorAll(
-			'.wp-block-ran-enhanced-cover'
-		);
-
-		if (persist) {
-			setStoredPausePreference(isPaused);
-		}
-
-		for (let index = 0; index < banners.length; index++) {
-			const root = banners[index];
-			const video = root.querySelector('.ran-video-cover__media');
-
-			if (!video || 'VIDEO' !== video.tagName) {
-				continue;
-			}
-
-			if (isPaused) {
-				pauseVideo(root, video, true);
-			} else {
-				playVideo(root, video);
-			}
-		}
+	function findPart(root, selector) {
+		return root.querySelector(':scope > ' + selector);
 	}
 
 	/**
-	 * Switch every block when the visitor uses one pause/play button.
+	 * Pause every block on the page.
+	 */
+	function pauseAll() {
+		document
+			.querySelectorAll('.wp-block-ran-enhanced-cover')
+			.forEach(function (root) {
+				const video = findPart(root, 'video.ran-video-cover__media');
+
+				if (video) {
+					pauseVideo(root, video, true);
+				}
+			});
+	}
+
+	/**
+	 * Pause every block, or play only the one whose button the visitor used.
 	 *
 	 * @param {MouseEvent} event Click event.
 	 */
 	function toggleBanner(event) {
-		const button = event.currentTarget;
-		const root = button.closest('.wp-block-ran-enhanced-cover');
+		const root = event.currentTarget.closest(
+			'.wp-block-ran-enhanced-cover'
+		);
+		const shouldPause = !root.classList.contains('is-paused');
 
-		if (!root) {
-			return;
+		setStoredPausePreference(shouldPause);
+
+		if (shouldPause) {
+			pauseAll();
+		} else {
+			playVideo(root, findPart(root, 'video.ran-video-cover__media'));
 		}
-
-		setSiteMotionState(!root.classList.contains('is-paused'), true);
 	}
 
 	/**
@@ -172,13 +171,13 @@
 
 		root.dataset.ranVideoCoverReady = 'true';
 
-		const video = root.querySelector('.ran-video-cover__media');
+		const video = findPart(root, 'video.ran-video-cover__media');
 
-		if (!video || 'VIDEO' !== video.tagName) {
+		if (!video) {
 			return;
 		}
 
-		const button = root.querySelector('.ran-video-cover__toggle');
+		const button = findPart(root, '.ran-video-cover__toggle');
 
 		if (isPaused) {
 			pauseVideo(root, video, true);
@@ -193,7 +192,7 @@
 	}
 
 	/**
-	 * Set up every block, then follow choices in other tabs and the motion setting.
+	 * Set up every block, then follow a pause in other tabs and the motion setting.
 	 */
 	function init() {
 		const mediaQuery =
@@ -210,23 +209,15 @@
 		}
 
 		window.addEventListener('storage', function (event) {
-			if (STORAGE_KEY !== event.key) {
-				return;
+			if (STORAGE_KEY === event.key && getStoredPausePreference()) {
+				pauseAll();
 			}
-
-			const isPausedElsewhere = getStoredPausePreference();
-
-			if (!isPausedElsewhere && mediaQuery && mediaQuery.matches) {
-				return;
-			}
-
-			setSiteMotionState(isPausedElsewhere, false);
 		});
 
 		if (mediaQuery) {
 			mediaQuery.addEventListener('change', function (event) {
 				if (event.matches) {
-					setSiteMotionState(true, false);
+					pauseAll();
 				}
 			});
 		}

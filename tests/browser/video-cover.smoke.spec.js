@@ -3,6 +3,7 @@ const { expect, test } = require('@playwright/test');
 const fixtureUrl = process.env.RAN_ENHANCED_COVER_E2E_URL;
 const staticFixtureUrl = process.env.RAN_ENHANCED_COVER_STATIC_E2E_URL;
 const surfaceFixtureUrl = process.env.RAN_ENHANCED_COVER_SURFACE_E2E_URL;
+const nestedFixtureUrl = process.env.RAN_ENHANCED_COVER_NESTED_E2E_URL;
 
 test('a reduced-motion visitor receives a paused, labelled video control', async ({
 	page,
@@ -63,7 +64,7 @@ test('a reduced-motion visitor keeps the poster when the script runs late', asyn
 	expect(await page.evaluate(() => window.ranVideoSeeks)).toBe(0);
 });
 
-test('play in one tab leaves reduced-motion tabs paused', async ({
+test('pause reaches every tab, but play stays in its own', async ({
 	context,
 }) => {
 	test.skip(
@@ -112,9 +113,10 @@ test('play in one tab leaves reduced-motion tabs paused', async ({
 	await expect(coverIn(following)).toHaveClass(/is-paused/);
 	await expect(coverIn(reduced)).toHaveClass(/is-paused/);
 
-	// Play reaches only tabs without reduced motion.
+	// Play starts only the video the visitor chose.
 	await coverIn(pressed).getByRole('button', { name: 'Play' }).click();
-	await expect(coverIn(following)).not.toHaveClass(/is-paused/);
+	await expect(coverIn(pressed)).not.toHaveClass(/is-paused/);
+	await expect(coverIn(following)).toHaveClass(/is-paused/);
 	await expect(coverIn(reduced)).toHaveClass(/is-paused/);
 	expect(
 		await coverIn(reduced)
@@ -188,8 +190,46 @@ test('the no-JavaScript response remains understandable and paused', async ({
 	await expect(cover).toHaveClass(/is-paused/);
 	await expect(video).not.toHaveAttribute('autoplay', '');
 	await expect(cover.locator('.ran-video-cover__toggle')).toBeHidden();
+	await expect(video).toHaveAttribute('tabindex', '-1');
 
 	await context.close();
+});
+
+test('nested covers each keep their own button, and play starts only one', async ({
+	page,
+}) => {
+	test.skip(
+		!nestedFixtureUrl,
+		'Set RAN_ENHANCED_COVER_NESTED_E2E_URL to a published post with one video Video Cover inside another.'
+	);
+
+	await page.emulateMedia({ reducedMotion: 'reduce' });
+	await page.goto(nestedFixtureUrl);
+
+	const outer = page.locator('.wp-block-ran-enhanced-cover').first();
+	const inner = outer.locator('.wp-block-ran-enhanced-cover').first();
+	const outerControl = outer.locator('> .ran-video-cover__toggle');
+	const innerControl = inner.locator('> .ran-video-cover__toggle');
+
+	await expect(outerControl).toBeVisible();
+	await expect(innerControl).toBeVisible();
+
+	await outerControl.click();
+	await expect(outerControl).toHaveAccessibleName('Pause');
+	await expect(innerControl).toHaveAccessibleName('Play');
+	expect(
+		await inner
+			.locator('> video.ran-video-cover__media')
+			.evaluate((element) => element.paused)
+	).toBe(true);
+
+	await innerControl.click();
+	await expect(innerControl).toHaveAccessibleName('Pause');
+
+	// Pause stops both.
+	await outerControl.click();
+	await expect(outerControl).toHaveAccessibleName('Play');
+	await expect(innerControl).toHaveAccessibleName('Play');
 });
 
 test('a video cover requests the player runtime', async ({ page }) => {
@@ -262,7 +302,7 @@ test('a transparent-media cover retains its independent brand-purple surface', a
 	const style = await cover.getAttribute('style');
 
 	expect(style).toContain(
-		'--ran-video-cover-background:var(--wp--preset--color--brand-purple, transparent);'
+		'--ran-video-cover-background:var(--wp--preset--color--brand-purple, transparent)'
 	);
 	await expect(cover.locator('.ran-video-cover__wash')).toHaveCount(1);
 });

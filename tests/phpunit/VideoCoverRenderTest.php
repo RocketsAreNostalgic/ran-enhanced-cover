@@ -113,6 +113,41 @@ class VideoCoverRenderTest extends \WP_UnitTestCase {
 	}
 
 	/**
+	 * The styles add to an inset with calc(), which rejects a zero without a unit.
+	 *
+	 * @return void
+	 */
+	public function test_zero_inset_keeps_a_unit(): void {
+		$rendered = do_blocks(
+			'<!-- wp:ran/enhanced-cover {"videoUrl":"https://example.com/video.mp4","pauseControlInsetBlock":"0","pauseControlInsetInline":"0"} --><p>Example content</p><!-- /wp:ran/enhanced-cover -->'
+		);
+
+		$this->assertStringContainsString( '--ran-video-cover-toggle-block-end:0px;', $rendered );
+		$this->assertStringContainsString( '--ran-video-cover-toggle-inline-end:0px;', $rendered );
+	}
+
+	/**
+	 * The styles make room for the button only when there is one.
+	 *
+	 * @return void
+	 */
+	public function test_button_position_class_requires_a_button(): void {
+		$with_button    = do_blocks(
+			'<!-- wp:ran/enhanced-cover {"videoUrl":"https://example.com/video.mp4","pauseControlPosition":"top left"} --><p>Example content</p><!-- /wp:ran/enhanced-cover -->'
+		);
+		$without_button = do_blocks(
+			'<!-- wp:ran/enhanced-cover {"videoUrl":"https://example.com/video.mp4","pauseControl":false} --><p>Example content</p><!-- /wp:ran/enhanced-cover -->'
+		);
+		$without_video  = do_blocks(
+			'<!-- wp:ran/enhanced-cover {"posterUrl":"https://example.com/poster.jpg"} --><p>Example content</p><!-- /wp:ran/enhanced-cover -->'
+		);
+
+		$this->assertStringContainsString( ' has-toggle-top-left', $with_button );
+		$this->assertStringNotContainsString( 'has-toggle-', $without_button );
+		$this->assertStringNotContainsString( 'has-toggle-', $without_video );
+	}
+
+	/**
 	 * Saved blocks using the legacy palette slug must retain that explicit wash.
 	 *
 	 * @return void

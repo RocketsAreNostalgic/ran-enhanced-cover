@@ -16,7 +16,7 @@ Run them once with a block theme and once with a classic theme. They confirm tha
 - stays paused for visitors who prefer reduced motion;
 - stays paused when JavaScript is off, and hides the button, which wouldn't work;
 - pauses a playing video when the visitor turns on reduced motion;
-- follows pause and play from other tabs, but doesn't start playing that way for visitors who prefer reduced motion;
+- pauses when the visitor pauses in another tab, but doesn't play when they press play there;
 - has a native pause/play button with the correct accessible name, which can take keyboard focus.
 
 ## Where next
