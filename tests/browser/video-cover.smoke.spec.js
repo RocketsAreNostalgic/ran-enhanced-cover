@@ -3,6 +3,7 @@ const { expect, test } = require('@playwright/test');
 const fixtureUrl = process.env.RAN_ENHANCED_COVER_E2E_URL;
 const staticFixtureUrl = process.env.RAN_ENHANCED_COVER_STATIC_E2E_URL;
 const surfaceFixtureUrl = process.env.RAN_ENHANCED_COVER_SURFACE_E2E_URL;
+const nestedFixtureUrl = process.env.RAN_ENHANCED_COVER_NESTED_E2E_URL;
 
 test('a reduced-motion visitor receives a paused, labelled video control', async ({
 	page,
@@ -63,7 +64,7 @@ test('a reduced-motion visitor keeps the poster when the script runs late', asyn
 	expect(await page.evaluate(() => window.ranVideoSeeks)).toBe(0);
 });
 
-test('play in one tab leaves reduced-motion tabs paused', async ({
+test('pause reaches every tab, but play stays in its own', async ({
 	context,
 }) => {
 	test.skip(
@@ -112,9 +113,10 @@ test('play in one tab leaves reduced-motion tabs paused', async ({
 	await expect(coverIn(following)).toHaveClass(/is-paused/);
 	await expect(coverIn(reduced)).toHaveClass(/is-paused/);
 
-	// Play reaches only tabs without reduced motion.
+	// Play starts only the video the visitor chose.
 	await coverIn(pressed).getByRole('button', { name: 'Play' }).click();
-	await expect(coverIn(following)).not.toHaveClass(/is-paused/);
+	await expect(coverIn(pressed)).not.toHaveClass(/is-paused/);
+	await expect(coverIn(following)).toHaveClass(/is-paused/);
 	await expect(coverIn(reduced)).toHaveClass(/is-paused/);
 	expect(
 		await coverIn(reduced)
@@ -188,8 +190,140 @@ test('the no-JavaScript response remains understandable and paused', async ({
 	await expect(cover).toHaveClass(/is-paused/);
 	await expect(video).not.toHaveAttribute('autoplay', '');
 	await expect(cover.locator('.ran-video-cover__toggle')).toBeHidden();
+	await expect(video).toHaveAttribute('tabindex', '-1');
 
 	await context.close();
+});
+
+test('nested covers each keep their own button, and play starts only one', async ({
+	page,
+}) => {
+	test.skip(
+		!nestedFixtureUrl,
+		'Set RAN_ENHANCED_COVER_NESTED_E2E_URL to a published post with one video Video Cover inside another.'
+	);
+
+	await page.emulateMedia({ reducedMotion: 'reduce' });
+	await page.goto(nestedFixtureUrl);
+
+	const outer = page.locator('.wp-block-ran-enhanced-cover').first();
+	const inner = outer.locator('.wp-block-ran-enhanced-cover').first();
+	const outerControl = outer.locator('> .ran-video-cover__toggle');
+	const innerControl = inner.locator('> .ran-video-cover__toggle');
+
+	await expect(outerControl).toBeVisible();
+	await expect(innerControl).toBeVisible();
+
+	await outerControl.click();
+	await expect(outerControl).toHaveAccessibleName('Pause');
+	await expect(innerControl).toHaveAccessibleName('Play');
+	expect(
+		await inner
+			.locator('> video.ran-video-cover__media')
+			.evaluate((element) => element.paused)
+	).toBe(true);
+
+	/**
+	 * Read whether the site remembers that the visitor paused video.
+	 *
+	 * @return {Promise<string|null>} Saved value.
+	 */
+	function savedPause() {
+		return page.evaluate(() =>
+			window.localStorage.getItem('ranVideoCoverPaused')
+		);
+	}
+
+	// A saved pause lasts until no video is left waiting.
+	await outerControl.click();
+	expect(await savedPause()).toBe('true');
+	await outerControl.click();
+	await expect(outerControl).toHaveAccessibleName('Pause');
+	expect(await savedPause()).toBe('true');
+
+	await innerControl.click();
+	await expect(innerControl).toHaveAccessibleName('Pause');
+	expect(await savedPause()).toBeNull();
+
+	// Pause stops both.
+	await outerControl.click();
+	await expect(outerControl).toHaveAccessibleName('Play');
+	await expect(innerControl).toHaveAccessibleName('Play');
+
+	// It also reaches another tab when an earlier pause is still saved.
+	const otherTab = await page.context().newPage();
+
+	await otherTab.emulateMedia({ reducedMotion: 'reduce' });
+	await otherTab.goto(nestedFixtureUrl);
+
+	const otherControl = otherTab
+		.locator('.wp-block-ran-enhanced-cover')
+		.first()
+		.locator('> .ran-video-cover__toggle');
+
+	await otherControl.click();
+	await outerControl.click();
+	await expect(otherControl).toHaveAccessibleName('Pause');
+	expect(await savedPause()).toBe('true');
+	await outerControl.click();
+	await expect(otherControl).toHaveAccessibleName('Play');
+});
+
+test('long text stays readable and clear of the button', async ({ page }) => {
+	test.skip(
+		!fixtureUrl,
+		'Set RAN_ENHANCED_COVER_E2E_URL to a published post containing a video Video Cover block.'
+	);
+
+	await page.setViewportSize({ width: 320, height: 256 });
+	await page.goto(fixtureUrl);
+
+	const cover = page.locator('.wp-block-ran-enhanced-cover').first();
+
+	await expect(cover.locator('> .ran-video-cover__toggle')).toBeVisible();
+
+	const result = await cover.evaluate((root) => {
+		const content = root.querySelector('.ran-video-cover__content');
+		const button = root.querySelector('.ran-video-cover__toggle');
+
+		content.innerHTML = `<h2>Heading</h2><p>${'Long words '.repeat(60)}<a href="#x">Link</a></p><a class="wp-block-button__link" href="#y" style="background: #fff">Old button</a>`;
+
+		const textBottom = content
+			.querySelector('p')
+			.getBoundingClientRect().bottom;
+
+		return {
+			colors: ['h2', 'p', 'a'].map(
+				(name) =>
+					window.getComputedStyle(content.querySelector(name)).color
+			),
+			buttonColor: window.getComputedStyle(button).color,
+			gap: button.getBoundingClientRect().top - textBottom,
+		};
+	});
+
+	expect(new Set(result.colors)).toEqual(new Set(['rgb(255, 255, 255)']));
+	expect(result.gap).toBeGreaterThanOrEqual(0);
+
+	// Some themes give buttons their own light color, which is as easy to read.
+	expect(
+		Math.min(...result.buttonColor.match(/\d+/g).slice(0, 3).map(Number))
+	).toBeGreaterThanOrEqual(200);
+
+	// Themes often change a link again when it's pointed at or focused.
+	const link = cover.getByRole('link', { name: 'Link' });
+
+	await link.focus();
+	await expect(link).toHaveCSS('color', 'rgb(255, 255, 255)');
+	await expect(link).toHaveCSS('background-color', 'rgba(0, 0, 0, 0)');
+	await link.hover();
+	await expect(link).toHaveCSS('color', 'rgb(255, 255, 255)');
+
+	// Buttons from older content keep the background that suits their text.
+	const oldButton = cover.getByRole('link', { name: 'Old button' });
+
+	await oldButton.focus();
+	await expect(oldButton).toHaveCSS('background-color', 'rgb(255, 255, 255)');
 });
 
 test('a video cover requests the player runtime', async ({ page }) => {
@@ -262,7 +396,7 @@ test('a transparent-media cover retains its independent brand-purple surface', a
 	const style = await cover.getAttribute('style');
 
 	expect(style).toContain(
-		'--ran-video-cover-background:var(--wp--preset--color--brand-purple, transparent);'
+		'--ran-video-cover-background:var(--wp--preset--color--brand-purple, transparent)'
 	);
 	await expect(cover.locator('.ran-video-cover__wash')).toHaveCount(1);
 });

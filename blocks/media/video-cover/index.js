@@ -8,6 +8,7 @@
  */
 import {
 	BlockControls,
+	ContrastChecker,
 	InnerBlocks,
 	InspectorControls,
 	MediaUpload,
@@ -27,6 +28,7 @@ import {
 	Button,
 	Dropdown,
 	FocalPointPicker,
+	Notice,
 	PanelBody,
 	RangeControl,
 	SelectControl,
@@ -35,7 +37,12 @@ import {
 	__experimentalToolsPanelItem as ToolsPanelItem,
 	__experimentalUnitControl as ComponentsUnitControl,
 } from '@wordpress/components';
-import { createElement as el, useRef, useState } from '@wordpress/element';
+import {
+	createElement as el,
+	useEffect,
+	useRef,
+	useState,
+} from '@wordpress/element';
 import { useSelect } from '@wordpress/data';
 import { __ } from '@wordpress/i18n';
 
@@ -84,7 +91,7 @@ const TEMPLATE = [
 	[
 		'core/heading',
 		{
-			level: 1,
+			level: 2,
 			placeholder: __('Banner heading', 'ran-enhanced-cover'),
 		},
 	],
@@ -553,14 +560,23 @@ function wrapperStyle(attributes, spacingSizes) {
  * Build the class names for the block wrapper.
  *
  * @param {BlockAttributes} attributes Block attributes.
+ * @param {boolean}         hasToggle  Whether the block shows a pause/play button.
  * @return {string} Space-separated class names.
  */
-function wrapperClassName(attributes) {
+function wrapperClassName(attributes, hasToggle) {
 	return [
 		'ran-enhanced-cover',
 		'has-custom-content-position',
 		positionClass(attributes.contentPosition),
-	].join(' ');
+		hasToggle &&
+			'has-toggle-' +
+				controlPosition(attributes.pauseControlPosition).replace(
+					' ',
+					'-'
+				),
+	]
+		.filter(Boolean)
+		.join(' ');
 }
 
 /**
@@ -594,6 +610,33 @@ function selectedColor(palette, colorSlug, customColor) {
 	});
 
 	return match ? match.color : '';
+}
+
+/**
+ * Get the text and heading colors to compare with the wash.
+ *
+ * @param {BlockAttributes} attributes Block attributes.
+ * @param {PaletteColor[]}  palette    Colors available to this site.
+ * @return {string[]} CSS colors, without repeats.
+ */
+function textColorsOnWash(attributes, palette) {
+	const style = attributes.style || {};
+	const text =
+		selectedColor(
+			palette,
+			attributes.textColor,
+			style.color && style.color.text
+		) || '#ffffff';
+	const headings = ['heading', 'h1', 'h2', 'h3', 'h4', 'h5', 'h6'].map(
+		function (name) {
+			const color = String(style.elements?.[name]?.color?.text || '');
+			const preset = color.match(/^var:preset\|color\|(.+)$/);
+
+			return preset ? selectedColor(palette, preset[1]) : color;
+		}
+	);
+
+	return [...new Set([text, ...headings.filter(Boolean)])];
 }
 
 /**
@@ -696,6 +739,29 @@ function VideoSourcesPanel({
 	onReplace,
 	sources,
 }) {
+	const panelRef = useRef();
+	const nextFocus = useRef(null);
+
+	// Moving or removing a source redraws its buttons, which would lose keyboard focus.
+	useEffect(
+		function () {
+			const selectors = nextFocus.current;
+
+			nextFocus.current = null;
+
+			(selectors || []).some(function (selector) {
+				const button = panelRef.current.querySelector(selector);
+
+				if (button) {
+					button.focus();
+				}
+
+				return !!button;
+			});
+		},
+		[sources]
+	);
+
 	/**
 	 * Close the popover before opening the media library, so the two do not overlap.
 	 *
@@ -711,7 +777,7 @@ function VideoSourcesPanel({
 
 	return el(
 		'div',
-		{ className: 'ran-video-cover-video-sources-popover' },
+		{ className: 'ran-video-cover-video-sources-popover', ref: panelRef },
 		el('h2', null, __('Video sources', 'ran-enhanced-cover')),
 		el(
 			'p',
@@ -726,6 +792,7 @@ function VideoSourcesPanel({
 				'div',
 				{
 					className: 'ran-video-cover-video-source',
+					'data-source': index,
 					key: source.url + index,
 				},
 				el(
@@ -743,10 +810,15 @@ function VideoSourcesPanel({
 								'ran-video-cover-video-source__order-actions',
 						},
 						el(Button, {
+							className: 'is-move-up',
 							disabled: 0 === index,
 							icon: 'arrow-up-alt2',
 							label: __('Move up', 'ran-enhanced-cover'),
 							onClick() {
+								nextFocus.current = [
+									`[data-source="${index - 1}"] .is-move-up:not(:disabled)`,
+									`[data-source="${index - 1}"] .is-move-down`,
+								];
 								onMove(index, -1);
 							},
 							showTooltip: true,
@@ -754,10 +826,15 @@ function VideoSourcesPanel({
 							variant: 'tertiary',
 						}),
 						el(Button, {
+							className: 'is-move-down',
 							disabled: index === sources.length - 1,
 							icon: 'arrow-down-alt2',
 							label: __('Move down', 'ran-enhanced-cover'),
 							onClick() {
+								nextFocus.current = [
+									`[data-source="${index + 1}"] .is-move-down:not(:disabled)`,
+									`[data-source="${index + 1}"] .is-move-up`,
+								];
 								onMove(index, 1);
 							},
 							showTooltip: true,
@@ -799,10 +876,16 @@ function VideoSourcesPanel({
 							})
 						),
 						el(Button, {
+							className: 'is-remove',
 							icon: 'trash',
 							isDestructive: true,
 							label: __('Remove video', 'ran-enhanced-cover'),
 							onClick() {
+								nextFocus.current = [
+									`[data-source="${index}"] .is-remove`,
+									`[data-source="${index - 1}"] .is-remove`,
+									'.ran-video-cover-video-sources-popover__add',
+								];
 								onRemove(index);
 							},
 							showTooltip: true,
@@ -917,6 +1000,25 @@ function MediaSelector({
 }
 
 /**
+ * Warning beside a setting that can make the block harder to use.
+ *
+ * @param {Object} props          Component props.
+ * @param {string} props.children Warning text.
+ * @return {Element} Warning, which screen readers also announce.
+ */
+function EditorWarning({ children }) {
+	return el(
+		Notice,
+		{
+			className: 'ran-video-cover-notice',
+			isDismissible: false,
+			status: 'warning',
+		},
+		children
+	);
+}
+
+/**
  * Editor view of the block: its toolbar, settings, and preview.
  *
  * @param {Object}                          props               Block edit props from WordPress.
@@ -948,15 +1050,29 @@ function VideoBannerEdit(props) {
 		},
 		[props.clientId]
 	);
-	const blockProps = useBlockProps({
-		className: wrapperClassName(attributes),
-		style: wrapperStyle(attributes, spacingSizes),
-	});
 	const sources = videoSources(attributes);
 	const primaryVideo = sources[0] || null;
 	const hasVideo = !!primaryVideo;
 	const hasMedia = !!(hasVideo || attributes.posterUrl);
 	const showGenericPreview = !hasMedia && !props.isSelected;
+	const hasToggle = !!(hasVideo && attributes.pauseControl);
+	const blockProps = useBlockProps({
+		className: wrapperClassName(attributes, hasToggle),
+		style: wrapperStyle(attributes, spacingSizes),
+	});
+	const allColors = useSettings(
+		'color.palette.custom',
+		'color.palette.theme',
+		'color.palette.default'
+	)
+		.filter(Boolean)
+		.flat();
+	const washColor = selectedColor(
+		allColors,
+		attributes.overlayColor,
+		attributes.customOverlayColor
+	);
+	const textColors = textColorsOnWash(attributes, allColors);
 
 	/**
 	 * Save the video sources, and copy the first to the older single-video attributes.
@@ -1205,26 +1321,27 @@ function VideoBannerEdit(props) {
 				onSelect: setVideo,
 				variant: 'toolbar',
 			}),
-			hasVideo &&
-				el(Dropdown, {
-					renderToggle({ onToggle }) {
-						return el(ToolbarButton, {
-							icon: 'format-video',
-							label: __('Video sources', 'ran-enhanced-cover'),
-							onClick: onToggle,
-						});
-					},
-					renderContent({ onClose }) {
-						return el(VideoSourcesPanel, {
-							onAdd: addVideoSource,
-							onClose,
-							onMove: moveVideoSource,
-							onRemove: removeVideoSource,
-							onReplace: replaceVideoSource,
-							sources,
-						});
-					},
-				})
+			// Shown without a video too, so removing the last one keeps keyboard focus here.
+			el(Dropdown, {
+				renderToggle({ isOpen, onToggle }) {
+					return el(ToolbarButton, {
+						'aria-expanded': isOpen,
+						icon: 'format-video',
+						label: __('Video sources', 'ran-enhanced-cover'),
+						onClick: onToggle,
+					});
+				},
+				renderContent({ onClose }) {
+					return el(VideoSourcesPanel, {
+						onAdd: addVideoSource,
+						onClose,
+						onMove: moveVideoSource,
+						onRemove: removeVideoSource,
+						onReplace: replaceVideoSource,
+						sources,
+					});
+				},
+			})
 		),
 		el(
 			InspectorControls,
@@ -1249,8 +1366,18 @@ function VideoBannerEdit(props) {
 					url: attributes.posterUrl,
 					value: attributes.posterId,
 				}),
+				/\.gif$/i.test(fileNameFromUrl(attributes.posterUrl)) &&
+					el(
+						EditorWarning,
+						null,
+						__(
+							'If this GIF is animated, visitors have no way to pause it. Use a still image instead.',
+							'ran-enhanced-cover'
+						)
+					),
 				hasMedia &&
 					el(FocalPointPicker, {
+						autoPlay: false,
 						label: __('Focal point', 'ran-enhanced-cover'),
 						url:
 							attributes.posterUrl ||
@@ -1274,6 +1401,16 @@ function VideoBannerEdit(props) {
 						setAttributes({ pauseControl: value });
 					},
 				}),
+				hasVideo &&
+					!attributes.pauseControl &&
+					el(
+						EditorWarning,
+						null,
+						__(
+							'Visitors will have no way to stop this video.',
+							'ran-enhanced-cover'
+						)
+					),
 				attributes.pauseControl &&
 					el(SelectControl, {
 						label: __('Control position', 'ran-enhanced-cover'),
@@ -1440,7 +1577,26 @@ function VideoBannerEdit(props) {
 					min: 0,
 					max: 100,
 				})
-			)
+			),
+			// The default colors stay readable over any media from 60%.
+			hasMedia &&
+				attributes.overlayOpacity < 60 &&
+				el(
+					EditorWarning,
+					null,
+					__(
+						'With a thin wash, the words may be hard to read over parts of the video or image.',
+						'ran-enhanced-cover'
+					)
+				),
+			attributes.overlayOpacity >= 60 &&
+				textColors.map(function (textColor) {
+					return el(ContrastChecker, {
+						backgroundColor: washColor || '#121212',
+						key: textColor,
+						textColor,
+					});
+				})
 		),
 		hasVideo &&
 			el(
@@ -1494,14 +1650,12 @@ function VideoBannerEdit(props) {
 			{ className: 'ran-video-cover__content' },
 			el(InnerBlocks, { template: TEMPLATE })
 		),
-		attributes.pauseControl &&
-			hasVideo &&
+		hasToggle &&
 			el(
 				'button',
 				{
 					className: 'ran-video-cover__toggle',
 					type: 'button',
-					'aria-pressed': isEditorPaused ? 'true' : 'false',
 					onClick: toggleEditorVideo,
 				},
 				isEditorPaused

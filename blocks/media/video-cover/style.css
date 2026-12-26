@@ -1,8 +1,15 @@
+/*
+ * Styles for RAN Enhanced Cover, on the public page and in the editor preview.
+ *
+ * `render.php` and `index.js` set the CSS variables and position classes used here.
+ * Text and the pause/play button have fixed colors, because the default wash is dark
+ * and a theme's own colors may not be readable on it.
+ */
 .wp-block-ran-enhanced-cover {
 	align-items: center;
 	background-color: var(--ran-video-cover-background, transparent);
 	box-sizing: border-box;
-	color: var(--wp--preset--color--foreground, #fff);
+	color: #fff;
 	display: flex;
 	justify-content: flex-start;
 	min-block-size: var(--ran-video-cover-min-height, 0);
@@ -77,6 +84,11 @@
 	z-index: 1;
 }
 
+/* Without JavaScript, Chromium adds its own controls under the wash. */
+.ran-video-cover__media::-webkit-media-controls {
+	display: none !important;
+}
+
 /* Layout support adds a block gap to direct children; the wash must remain flush. */
 .wp-block-ran-enhanced-cover > .ran-video-cover__wash {
 	margin-block: 0;
@@ -94,25 +106,126 @@
 	position: relative;
 }
 
+/*
+ * Themes often color headings and links directly, which can hide them on a dark cover.
+ * This stays weak enough for colors chosen for this block in Styles to win.
+ */
+.wp-block-ran-enhanced-cover
+	:where(h1, h2, h3, h4, h5, h6, p):where(:not(.has-text-color)) {
+	color: inherit;
+}
+
+/* Some themes put a light background behind a focused link, which would hide its text. */
+.wp-block-ran-enhanced-cover
+	a:where(:not(.wp-element-button, .wp-block-button__link)):focus {
+	background: none !important;
+}
+
+.wp-block-ran-enhanced-cover
+	a:where(:not(.wp-element-button, .wp-block-button__link)):focus-visible {
+	outline: 2px solid currentcolor !important;
+	outline-offset: 2px !important;
+}
+
+/*
+ * Links need more weight, because themes color them again on hover and focus.
+ * Buttons saved by older WordPress versions only have the .wp-block-button__link class.
+ */
+.wp-block-ran-enhanced-cover.wp-block-ran-enhanced-cover.wp-block-ran-enhanced-cover
+	a:where(
+		:not(
+			.has-text-color,
+			.wp-element-button,
+			.wp-block-button__link,
+			.wp-block-ran-enhanced-cover .has-link-color a
+		)
+	) {
+	color: inherit;
+}
+
+/*
+ * Leave room for the button, so it can't cover the words when they fill the block.
+ * Centered content gets the same room on both edges, which keeps it in the middle.
+ */
+.wp-block-ran-enhanced-cover[class*="has-toggle-"] {
+	--ran-video-cover-toggle-room-block: calc(
+		max(13px, 0.8125rem) * 2.4 + 0.5rem
+	);
+	--ran-video-cover-toggle-room-inline: max(8.5rem, 136px);
+}
+
+.wp-block-ran-enhanced-cover[class*="has-toggle-bottom"]
+	> .ran-video-cover__content {
+	padding-block-end: calc(
+		var(--ran-video-cover-toggle-block-end) +
+			var(--ran-video-cover-toggle-room-block)
+	);
+}
+
+.wp-block-ran-enhanced-cover[class*="has-toggle-top"]
+	> .ran-video-cover__content {
+	padding-block-start: calc(
+		var(--ran-video-cover-toggle-block-start) +
+			var(--ran-video-cover-toggle-room-block)
+	);
+}
+
+.wp-block-ran-enhanced-cover[class*="is-position-center"][class*="has-toggle-bottom"]
+	> .ran-video-cover__content {
+	padding-block-start: calc(
+		var(--ran-video-cover-toggle-block-end) +
+			var(--ran-video-cover-toggle-room-block)
+	);
+}
+
+.wp-block-ran-enhanced-cover[class*="is-position-center"][class*="has-toggle-top"]
+	> .ran-video-cover__content {
+	padding-block-end: calc(
+		var(--ran-video-cover-toggle-block-start) +
+			var(--ran-video-cover-toggle-room-block)
+	);
+}
+
+/* A wide cover has space beside the button, so content in the opposite corner stays put. */
+@media (min-width: 782px) {
+	/* stylelint-disable-next-line rule-empty-line-before -- Prettier removes the empty line. */
+	.wp-block-ran-enhanced-cover:is(.alignwide, .alignfull):is(
+			.is-position-top-left.has-toggle-top-right,
+			.is-position-bottom-left.has-toggle-bottom-right
+		)
+		> .ran-video-cover__content {
+		padding-block: 0;
+		padding-inline-end: calc(
+			var(--ran-video-cover-toggle-inline-end) +
+				var(--ran-video-cover-toggle-room-inline)
+		);
+	}
+
+	.wp-block-ran-enhanced-cover:is(.alignwide, .alignfull):is(
+			.is-position-top-right.has-toggle-top-left,
+			.is-position-bottom-right.has-toggle-bottom-left
+		)
+		> .ran-video-cover__content {
+		padding-block: 0;
+		padding-inline-start: calc(
+			var(--ran-video-cover-toggle-inline-start) +
+				var(--ran-video-cover-toggle-room-inline)
+		);
+	}
+}
+
 .ran-video-cover__toggle {
 	background: rgb(0 0 0 / 0.72);
-	background: color-mix(
-		in srgb,
-		var(--wp--preset--color--background, #000) 72%,
-		transparent
-	);
-	border: 1px solid color-mix(in srgb, currentcolor 55%, transparent);
+	border: 1px solid rgb(255 255 255 / 0.55);
 	border-radius: 999px;
-	color: inherit;
+	color: #fff;
 	cursor: pointer;
 	font: inherit;
-	font-size: 0.8125rem;
-	inset-block-end: var(--ran-video-cover-toggle-block-end, 1rem);
-	inset-block-start: var(--ran-video-cover-toggle-block-start, auto);
+	font-size: max(13px, 0.8125rem);
 	inset-inline-end: var(--ran-video-cover-toggle-inline-end, 1rem);
 	inset-inline-start: var(--ran-video-cover-toggle-inline-start, auto);
 	line-height: 1;
-	padding: 0.55rem 0.75rem;
+	padding: 0.675em 0.925em;
 	pointer-events: auto;
 	position: absolute;
 	transform: var(--ran-video-cover-toggle-transform, none);
@@ -126,11 +239,25 @@
 
 .ran-video-cover__toggle:is(:hover, :focus-visible) {
 	background: rgb(0 0 0 / 0.88);
-	background: color-mix(
-		in srgb,
-		var(--wp--preset--color--background, #000) 88%,
-		transparent
-	);
-	outline: 2px solid currentcolor;
-	outline-offset: 2px;
+	color: #fff;
+	outline: 2px solid #fff;
+
+	/* Inside the button, so it shows on light media and at the edge of the block. */
+	outline-offset: -4px;
+}
+
+/*
+ * Margins, because a percentage then follows the block's width, as the room above does.
+ * `button` outweighs themes that remove the last item's bottom margin.
+ */
+.wp-block-ran-enhanced-cover[class*="has-toggle-bottom"]
+	> button.ran-video-cover__toggle {
+	inset-block-end: 0;
+	margin-block: 0 var(--ran-video-cover-toggle-block-end);
+}
+
+.wp-block-ran-enhanced-cover[class*="has-toggle-top"]
+	> button.ran-video-cover__toggle {
+	inset-block-start: 0;
+	margin-block: var(--ran-video-cover-toggle-block-start) 0;
 }

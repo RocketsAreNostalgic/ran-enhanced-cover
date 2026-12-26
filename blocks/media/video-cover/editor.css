@@ -73,6 +73,11 @@
 	gap: 0.5rem;
 }
 
+.ran-video-cover-notice {
+	grid-column: 1 / -1;
+	margin: 0 0 1rem;
+}
+
 .ran-video-cover-inset-control {
 	margin-block-end: 1rem;
 }
