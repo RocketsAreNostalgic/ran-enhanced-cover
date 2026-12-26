@@ -278,6 +278,12 @@ test('long text stays readable and clear of the button', async ({ page }) => {
 	await page.setViewportSize({ width: 320, height: 256 });
 	await page.goto(fixtureUrl);
 
+	// Stands in for a theme that gives buttons dark text.
+	await page.addStyleTag({
+		content:
+			'.wp-block-button__link.wp-block-button__link { color: rgb(0, 0, 0); }',
+	});
+
 	const cover = page.locator('.wp-block-ran-enhanced-cover').first();
 
 	await expect(cover.locator('> .ran-video-cover__toggle')).toBeVisible();
@@ -293,7 +299,7 @@ test('long text stays readable and clear of the button', async ({ page }) => {
 			.getBoundingClientRect().bottom;
 
 		return {
-			colors: ['h2', 'p', 'a'].map(
+			colors: ['h2', 'p', 'p a'].map(
 				(name) =>
 					window.getComputedStyle(content.querySelector(name)).color
 			),
@@ -319,8 +325,10 @@ test('long text stays readable and clear of the button', async ({ page }) => {
 	await link.hover();
 	await expect(link).toHaveCSS('color', 'rgb(255, 255, 255)');
 
-	// Buttons from older content keep the background that suits their text.
+	// Buttons from older content keep their own text color and background.
 	const oldButton = cover.getByRole('link', { name: 'Old button' });
+
+	await expect(oldButton).toHaveCSS('color', 'rgb(0, 0, 0)');
 
 	await oldButton.focus();
 	await expect(oldButton).toHaveCSS('background-color', 'rgb(255, 255, 255)');
