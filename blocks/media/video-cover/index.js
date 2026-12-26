@@ -627,11 +627,16 @@ function textColorsOnWash(attributes, palette) {
 			attributes.textColor,
 			style.color && style.color.text
 		) || '#ffffff';
-	const heading = String(style.elements?.heading?.color?.text || '');
-	const preset = heading.match(/^var:preset\|color\|(.+)$/);
-	const headingColor = preset ? selectedColor(palette, preset[1]) : heading;
+	const headings = ['heading', 'h1', 'h2', 'h3', 'h4', 'h5', 'h6'].map(
+		function (name) {
+			const color = String(style.elements?.[name]?.color?.text || '');
+			const preset = color.match(/^var:preset\|color\|(.+)$/);
 
-	return [...new Set([text, headingColor || text])];
+			return preset ? selectedColor(palette, preset[1]) : color;
+		}
+	);
+
+	return [...new Set([text, ...headings.filter(Boolean)])];
 }
 
 /**

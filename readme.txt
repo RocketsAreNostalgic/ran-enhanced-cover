@@ -77,7 +77,7 @@ The video stays paused, and visitors see the poster image or the first frame. Th
 
 = Does it work with my theme? =
 
-It should. It works in the block editor, where you can choose from your theme's colors and spacing. Until you choose, the words are white on a dark color wash, so they're readable in any theme.
+It should. It works in the block editor, where you can choose from your theme's colors and spacing. Until you choose, the words are white on a dark color wash, so they don't depend on your theme's colors.
 
 = Does it work on multisite? =
 

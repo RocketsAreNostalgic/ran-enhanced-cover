@@ -249,6 +249,24 @@ test('nested covers each keep their own button, and play starts only one', async
 	await outerControl.click();
 	await expect(outerControl).toHaveAccessibleName('Play');
 	await expect(innerControl).toHaveAccessibleName('Play');
+
+	// It also reaches another tab when an earlier pause is still saved.
+	const otherTab = await page.context().newPage();
+
+	await otherTab.emulateMedia({ reducedMotion: 'reduce' });
+	await otherTab.goto(nestedFixtureUrl);
+
+	const otherControl = otherTab
+		.locator('.wp-block-ran-enhanced-cover')
+		.first()
+		.locator('> .ran-video-cover__toggle');
+
+	await otherControl.click();
+	await outerControl.click();
+	await expect(otherControl).toHaveAccessibleName('Pause');
+	expect(await savedPause()).toBe('true');
+	await outerControl.click();
+	await expect(otherControl).toHaveAccessibleName('Play');
 });
 
 test('long text stays readable and clear of the button', async ({ page }) => {
@@ -275,16 +293,31 @@ test('long text stays readable and clear of the button', async ({ page }) => {
 			.getBoundingClientRect().bottom;
 
 		return {
-			colors: ['h2', 'p', 'a']
-				.map((name) => content.querySelector(name))
-				.concat(button)
-				.map((element) => window.getComputedStyle(element).color),
+			colors: ['h2', 'p', 'a'].map(
+				(name) =>
+					window.getComputedStyle(content.querySelector(name)).color
+			),
+			buttonColor: window.getComputedStyle(button).color,
 			gap: button.getBoundingClientRect().top - textBottom,
 		};
 	});
 
 	expect(new Set(result.colors)).toEqual(new Set(['rgb(255, 255, 255)']));
 	expect(result.gap).toBeGreaterThanOrEqual(0);
+
+	// Some themes give buttons their own light color, which is as easy to read.
+	expect(
+		Math.min(...result.buttonColor.match(/\d+/g).slice(0, 3).map(Number))
+	).toBeGreaterThanOrEqual(200);
+
+	// Themes often change a link again when it's pointed at or focused.
+	const link = cover.getByRole('link', { name: 'Link' });
+
+	await link.focus();
+	await expect(link).toHaveCSS('color', 'rgb(255, 255, 255)');
+	await expect(link).toHaveCSS('background-color', 'rgba(0, 0, 0, 0)');
+	await link.hover();
+	await expect(link).toHaveCSS('color', 'rgb(255, 255, 255)');
 });
 
 test('a video cover requests the player runtime', async ({ page }) => {

@@ -111,8 +111,28 @@
  * This stays weak enough for colors chosen for this block in Styles to win.
  */
 .wp-block-ran-enhanced-cover
-	:where(h1, h2, h3, h4, h5, h6, p, a):where(
-		:not(.has-text-color, .wp-element-button)
+	:where(h1, h2, h3, h4, h5, h6, p):where(:not(.has-text-color)) {
+	color: inherit;
+}
+
+/* Some themes put a light background behind a focused link, which would hide its text. */
+.wp-block-ran-enhanced-cover a:where(:not(.wp-element-button)):focus {
+	background: none !important;
+}
+
+.wp-block-ran-enhanced-cover a:where(:not(.wp-element-button)):focus-visible {
+	outline: 2px solid currentcolor !important;
+	outline-offset: 2px !important;
+}
+
+/* Links need more weight, because themes color them again on hover and focus. */
+.wp-block-ran-enhanced-cover.wp-block-ran-enhanced-cover.wp-block-ran-enhanced-cover
+	a:where(
+		:not(
+			.has-text-color,
+			.wp-element-button,
+			.wp-block-ran-enhanced-cover .has-link-color a
+		)
 	) {
 	color: inherit;
 }
@@ -220,15 +240,18 @@
 	outline-offset: -4px;
 }
 
-/* Margins, because a percentage then follows the block's width, as the room above does. */
+/*
+ * Margins, because a percentage then follows the block's width, as the room above does.
+ * `button` outweighs themes that remove the last item's bottom margin.
+ */
 .wp-block-ran-enhanced-cover[class*="has-toggle-bottom"]
-	> .ran-video-cover__toggle {
+	> button.ran-video-cover__toggle {
 	inset-block-end: 0;
 	margin-block: 0 var(--ran-video-cover-toggle-block-end);
 }
 
 .wp-block-ran-enhanced-cover[class*="has-toggle-top"]
-	> .ran-video-cover__toggle {
+	> button.ran-video-cover__toggle {
 	inset-block-start: 0;
 	margin-block: var(--ran-video-cover-toggle-block-start) 0;
 }

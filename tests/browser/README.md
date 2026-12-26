@@ -18,7 +18,7 @@ Run them once with a block theme and once with a classic theme. They confirm tha
 - pauses a playing video when the visitor turns on reduced motion;
 - pauses when the visitor pauses in another tab, but doesn't play when they press play there;
 - gives nested covers a button each, and plays only the chosen one;
-- keeps text, links and the button readable whatever the theme's colors, and keeps the button clear of long text;
+- shows text and links in white instead of the theme's colors, with light text on the button, and keeps the button clear of long text;
 - has a native pause/play button with the correct accessible name, which can take keyboard focus.
 
 ## Where next

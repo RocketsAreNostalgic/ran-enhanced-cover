@@ -7,8 +7,9 @@
  * the visitor has not asked for reduced motion or paused it before. The button plays
  * it either way. Pause stops every block, here and in other open tabs, and is kept in
  * local storage for the visitor's next page. Play starts only the video beside it. The
- * saved pause is forgotten once no other video on the page is waiting to play. Turning on reduced motion pauses video that is already
- * playing, without saving that as the visitor's choice.
+ * saved pause is forgotten once no other video on the page is waiting to play. Turning
+ * on reduced motion pauses video that is already playing, without saving that as the
+ * visitor's choice.
  */
 (function () {
 	const STORAGE_KEY = 'ranVideoCoverPaused';
@@ -34,10 +35,11 @@
 	 */
 	function setStoredPausePreference(isPaused) {
 		try {
+			// Other tabs only hear about a change, so clear an earlier pause first.
+			window.localStorage.removeItem(STORAGE_KEY);
+
 			if (isPaused) {
 				window.localStorage.setItem(STORAGE_KEY, 'true');
-			} else {
-				window.localStorage.removeItem(STORAGE_KEY);
 			}
 		} catch {
 			// The control continues to work for the current page without storage.
