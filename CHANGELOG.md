@@ -1,5 +1,22 @@
 # Changelog
 
+## [1.4.0](https://github.com/RocketsAreNostalgic/ran-enhanced-cover/compare/v1.3.4...v1.4.0) (2026-12-26)
+
+
+### Features
+
+* **branding:** use the new icon, banner and block mark ([#67](https://github.com/RocketsAreNostalgic/ran-enhanced-cover/issues/67)) ([932cf85](https://github.com/RocketsAreNostalgic/ran-enhanced-cover/commit/932cf85d9f2014e276b022962fc9af6da3662f7e))
+
+
+### Bug Fixes
+
+* **block:** hide the play button when JavaScript is off ([#60](https://github.com/RocketsAreNostalgic/ran-enhanced-cover/issues/60)) ([91cfbbc](https://github.com/RocketsAreNostalgic/ran-enhanced-cover/commit/91cfbbccf131a89a39d5d9bf031d882281ccdffd))
+* **block:** keep the poster when a video starts paused ([#64](https://github.com/RocketsAreNostalgic/ran-enhanced-cover/issues/64)) ([24a2f7d](https://github.com/RocketsAreNostalgic/ran-enhanced-cover/commit/24a2f7dc4169c75af14363a67f3d303e22baa1d6))
+* **block:** make the defaults accessible in every theme ([#66](https://github.com/RocketsAreNostalgic/ran-enhanced-cover/issues/66)) ([379d953](https://github.com/RocketsAreNostalgic/ran-enhanced-cover/commit/379d9530bc064d530a6d654bbfad2d3c2dfe00b1))
+* **block:** pause video when reduced motion is turned on ([#51](https://github.com/RocketsAreNostalgic/ran-enhanced-cover/issues/51)) ([8fe0495](https://github.com/RocketsAreNostalgic/ran-enhanced-cover/commit/8fe0495ae9a6925017ff89ed332c110efac5b4f1))
+* **block:** respect reduced motion and saved heights ([#49](https://github.com/RocketsAreNostalgic/ran-enhanced-cover/issues/49)) ([9984092](https://github.com/RocketsAreNostalgic/ran-enhanced-cover/commit/998409214ff251e66b34c6416a639f98a370aa8b))
+* **release:** prepare metadata and docs for WordPress.org ([#39](https://github.com/RocketsAreNostalgic/ran-enhanced-cover/issues/39)) ([89e8db5](https://github.com/RocketsAreNostalgic/ran-enhanced-cover/commit/89e8db5d6a4a09266600040d775aa3eb3ed5d689))
+
 ## [1.3.4](https://github.com/RocketsAreNostalgic/ran-enhanced-cover/compare/v1.3.3...v1.3.4) (2026-09-22)
 
 
