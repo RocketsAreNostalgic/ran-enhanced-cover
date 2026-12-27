@@ -1,3 +1,5 @@
+![RAN Enhanced Cover. The Cover block you know, optimized for video.](https://raw.githubusercontent.com/RocketsAreNostalgic/ran-enhanced-cover/main/wordpress-org/assets/banner-1544x500.png)
+
 # RAN Enhanced Cover
 
 **Overview** · Rockets Are Nostalgic
