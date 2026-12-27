@@ -83,6 +83,10 @@ It should. It works in the block editor, where you can choose from your theme's 
 
 Yes, on one site or the whole network. If your sites share a domain, such as `example.com/a` and `example.com/b`, pausing a video on one pauses it on the others.
 
+== Source code ==
+
+The block's scripts are minified. Their readable source is in the plugin's `blocks` folder, and the build command is [on GitHub](https://github.com/RocketsAreNostalgic/ran-enhanced-cover/blob/main/QUALITY.md).
+
 == Screenshots ==
 
 1. A theater's opening banner, with the pause button in the corner.
