@@ -1079,17 +1079,15 @@ function EnhancedCoverEdit(props) {
 	const textColors = textColorsOnWash(attributes, allColors);
 
 	/**
-	 * Save the video sources, and copy the first to the older single-video attributes.
+	 * Save the video sources, and clear the single video saved by older blocks.
 	 *
 	 * @param {VideoSource[]} nextSources Video sources, in order.
 	 */
 	function setVideoSources(nextSources) {
-		const firstSource = nextSources[0] || null;
-
 		setAttributes({
-			videoId: firstSource ? firstSource.id : 0,
+			videoId: 0,
 			videoSources: nextSources,
-			videoUrl: firstSource ? firstSource.url : '',
+			videoUrl: '',
 		});
 	}
 

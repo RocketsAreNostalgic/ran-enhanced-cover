@@ -4,7 +4,6 @@ allowBuilds:
     '@parcel/watcher': true
     core-js: true
     core-js-pure: true
-    fs-ext-extra-prebuilt: false
     unrs-resolver: true
 strictPeerDependencies: true
 # The build tools ship ESLint 10, which these plugins don't list yet. Only the
