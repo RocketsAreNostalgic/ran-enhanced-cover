@@ -38,7 +38,7 @@
 		"test": [
 			"bash tests/php-syntax-contract.sh",
 			"python3 tests/standards-contract.py",
-			"@php tests/release-changelog-contract.php"
+			"@php tests/release-archive-contract.php"
 		]
 	},
 	"config": {

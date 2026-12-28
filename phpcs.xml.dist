@@ -52,7 +52,7 @@
 		<exclude-pattern>*/blocks/media/video-cover/render.php</exclude-pattern>
 		<exclude-pattern>*/scripts/prepare-pot-for-release.php</exclude-pattern>
 		<exclude-pattern>*/scripts/verify-release.php</exclude-pattern>
-		<exclude-pattern>*/tests/release-changelog-contract.php</exclude-pattern>
+		<exclude-pattern>*/tests/release-archive-contract.php</exclude-pattern>
 	</rule>
 	<!-- WordPress chooses the constant names in its test configuration. -->
 	<rule ref="WordPress.NamingConventions.PrefixAllGlobals.NonPrefixedConstantFound">

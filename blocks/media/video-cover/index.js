@@ -679,13 +679,13 @@ function sourceFromMedia(media) {
 }
 
 /**
- * Clean up a saved video source.
+ * Clean up a saved video source. `render.php` skips the same ones.
  *
  * @param {Object} [source] Saved source.
- * @return {VideoSource|null} Video source, or null when it has no URL.
+ * @return {VideoSource|null} Video source, or null when its URL is empty or isn't text.
  */
 function normaliseVideoSource(source) {
-	if (!source || !source.url) {
+	if (!source?.url || typeof source.url !== 'string') {
 		return null;
 	}
 
