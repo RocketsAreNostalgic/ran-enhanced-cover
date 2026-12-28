@@ -679,7 +679,7 @@ function sourceFromMedia(media) {
 }
 
 /**
- * Clean up a saved video source. `render.php` skips the same ones.
+ * Clean up a saved video source.
  *
  * @param {Object} [source] Saved source.
  * @return {VideoSource|null} Video source, or null when its URL is empty or isn't text.

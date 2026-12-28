@@ -96,7 +96,7 @@ The block's scripts are minified. Their readable source is in the plugin's `bloc
 == Changelog ==
 
 = 1.4.1 =
-* The editor now ignores saved video sources without a valid address, as the public page does.
+* The editor now ignores saved video sources without a valid address.
 * The plugin no longer checks its own files each time a page loads.
 
 = 1.4.0 =
@@ -133,5 +133,5 @@ See the [full history on GitHub](https://github.com/RocketsAreNostalgic/ran-enha
 
 == Upgrade Notice ==
 
-= 1.4.0 =
-Words in a cover are now white unless you choose a color. If a cover has a light color wash, check that you can still read them.
+= 1.4.1 =
+Since 1.4.0, words in a cover are white unless you choose a color. If a cover has a light color wash, check that you can still read them.
