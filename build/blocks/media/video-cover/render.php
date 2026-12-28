@@ -215,7 +215,8 @@ $video_sources   = array();
 
 if ( ! empty( $attributes['videoSources'] ) && is_array( $attributes['videoSources'] ) ) {
 	foreach ( $attributes['videoSources'] as $source ) {
-		if ( ! is_array( $source ) || empty( $source['url'] ) ) {
+		// WordPress checks that this attribute is a list, but not what's in it.
+		if ( ! is_array( $source ) || empty( $source['url'] ) || ! is_string( $source['url'] ) ) {
 			continue;
 		}
 

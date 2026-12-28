@@ -39,12 +39,12 @@ msgstr ""
 msgid "https://github.com/RocketsAreNostalgic/"
 msgstr ""
 
-#: blocks/media/video-cover/render.php:304
+#: blocks/media/video-cover/render.php:305
 #: blocks/media/video-cover/index.js:1663
 msgid "Play"
 msgstr ""
 
-#: blocks/media/video-cover/render.php:305
+#: blocks/media/video-cover/render.php:306
 #: blocks/media/video-cover/index.js:1664
 msgid "Pause"
 msgstr ""
