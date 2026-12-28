@@ -20,7 +20,6 @@
 	<exclude-pattern>*/build/*</exclude-pattern>
 	<exclude-pattern>*/node_modules/*</exclude-pattern>
 	<exclude-pattern>*/vendor/*</exclude-pattern>
-	<exclude-pattern>*/blocks/enhanced-cover/*.asset.php</exclude-pattern>
 
 	<!-- Shared RAN WordPress/WPCS/PHPCompatibility ancestry. -->
 	<rule ref="RANWordPressPlugin"/>

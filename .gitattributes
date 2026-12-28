@@ -10,7 +10,6 @@
 /.gitignore export-ignore
 /.prettierignore export-ignore
 /stylelint.config.mjs export-ignore
-/.wp-env.json export-ignore
 /package.json export-ignore
 /pnpm-lock.yaml export-ignore
 /pnpm-workspace.yaml export-ignore

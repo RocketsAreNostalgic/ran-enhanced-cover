@@ -2,7 +2,7 @@
 /**
  * Build and validate the RAN Enhanced Cover runtime archive.
  *
- * Usage: php scripts/build-release.php [output-directory] [--check] [--output=/absolute/archive.zip]
+ * Usage: php scripts/build-release.php [--check] [--output=/absolute/archive.zip]
  *
  * @package RAN_Enhanced_Cover
  */
@@ -204,7 +204,7 @@ function ran_enhanced_cover_release_validate_versions( string $root, string $ver
 }
 
 /**
- * Resolve the requested output file while preserving the legacy directory argument.
+ * Resolve the requested output file, or the default one in `dist/`.
  *
  * @param array<int,string> $arguments Command arguments without the script path.
  * @param string            $root Plugin root.
@@ -213,8 +213,7 @@ function ran_enhanced_cover_release_validate_versions( string $root, string $ver
  * @throws RuntimeException When the requested arguments are invalid.
  */
 function ran_enhanced_cover_release_output_path( array $arguments, string $root, string $version ): string {
-	$output_file      = null;
-	$output_directory = null;
+	$output_file = null;
 
 	for ( $index = 0, $argument_count = count( $arguments ); $index < $argument_count; $index++ ) {
 		$argument = $arguments[ $index ];
@@ -237,30 +236,10 @@ function ran_enhanced_cover_release_output_path( array $arguments, string $root,
 			continue;
 		}
 
-		if ( 0 === strpos( $argument, '--' ) ) {
-			throw new RuntimeException( 'Unknown release archive option: ' . $argument );
-		}
-
-		if ( null !== $output_directory ) {
-			throw new RuntimeException( 'Only one legacy release output directory may be provided.' );
-		}
-
-		$output_directory = $argument;
+		throw new RuntimeException( 'Unknown release archive option: ' . $argument );
 	}
 
-	if ( null !== $output_file && null !== $output_directory ) {
-		throw new RuntimeException( 'Use either an output directory or --output, not both.' );
-	}
-
-	if ( null !== $output_file ) {
-		return $output_file;
-	}
-
-	if ( null === $output_directory ) {
-		$output_directory = $root . '/dist';
-	}
-
-	return rtrim( $output_directory, DIRECTORY_SEPARATOR ) . '/' . RAN_ENHANCED_COVER_RELEASE_SLUG . '-' . $version . '.zip';
+	return $output_file ?? $root . '/dist/' . RAN_ENHANCED_COVER_RELEASE_SLUG . '-' . $version . '.zip';
 }
 
 /**

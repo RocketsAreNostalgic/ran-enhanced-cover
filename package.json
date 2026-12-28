@@ -29,7 +29,6 @@
 		"@playwright/test": "^1.66.1",
 		"@rocketsarenostalgic/quality-config": "github:RocketsAreNostalgic/ran-quality-config#de9021daed112dff40c40756061345eaddf0dec6",
 		"@wordpress/browserslist-config": "6.57.0",
-		"@wordpress/env": "^12.4.1",
 		"@wordpress/eslint-plugin": "25.7.0",
 		"@wordpress/npm-package-json-lint-config": "5.57.0",
 		"@wordpress/prettier-config": "4.51.0",
@@ -44,7 +43,6 @@
 		"typescript": "6.0.3"
 	},
 	"scripts": {
-		"hooks:install": "git config core.hooksPath .githooks",
 		"prepare": "git config core.hooksPath .githooks",
 		"start": "node tools/wordpress-build/node_modules/@wordpress/scripts/bin/wp-scripts.js start --source-path=blocks --output-path=build/blocks",
 		"build": "node tools/wordpress-build/node_modules/@wordpress/scripts/bin/wp-scripts.js build --source-path=blocks --output-path=build/blocks",
@@ -57,7 +55,6 @@
 		"i18n:pot": "pnpm pot",
 		"check": "pnpm lint:pkg-json && pnpm lint:js && pnpm lint:css && pnpm format:check",
 		"check:generated": "pnpm build && pnpm i18n:pot && git diff --exit-code -- build/blocks languages/ran-enhanced-cover.pot",
-		"check:build": "pnpm check:generated",
 		"release": "php scripts/build-release.php",
 		"release:verify": "php scripts/verify-release.php",
 		"release:plugin-check": "bash scripts/plugin-check.sh",

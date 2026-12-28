@@ -15,8 +15,6 @@ $version = ran_enhanced_cover_release_plugin_version( $root );
 $unused  = array(
 	'README.md',
 	'blocks/enhanced-cover/render.php',
-	'blocks/enhanced-cover/index.asset.php',
-	'blocks/enhanced-cover/view.asset.php',
 );
 $needed  = array(
 	'blocks/enhanced-cover/index.js',

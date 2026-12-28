@@ -40,12 +40,12 @@ msgid "https://github.com/RocketsAreNostalgic/"
 msgstr ""
 
 #: blocks/enhanced-cover/render.php:305
-#: blocks/enhanced-cover/index.js:1666
+#: blocks/enhanced-cover/index.js:1664
 msgid "Play"
 msgstr ""
 
 #: blocks/enhanced-cover/render.php:306
-#: blocks/enhanced-cover/index.js:1667
+#: blocks/enhanced-cover/index.js:1665
 msgid "Pause"
 msgstr ""
 
@@ -66,7 +66,7 @@ msgid "Spacing preset"
 msgstr ""
 
 #: blocks/enhanced-cover/index.js:785
-#: blocks/enhanced-cover/index.js:1334
+#: blocks/enhanced-cover/index.js:1332
 msgid "Video sources"
 msgstr ""
 
@@ -83,7 +83,7 @@ msgid "Move down"
 msgstr ""
 
 #: blocks/enhanced-cover/index.js:868
-#: blocks/enhanced-cover/index.js:1320
+#: blocks/enhanced-cover/index.js:1318
 msgid "Replace video"
 msgstr ""
 
@@ -99,113 +99,113 @@ msgstr ""
 msgid "No file selected"
 msgstr ""
 
-#: blocks/enhanced-cover/index.js:1299
+#: blocks/enhanced-cover/index.js:1297
 msgid "Change content position"
 msgstr ""
 
-#: blocks/enhanced-cover/index.js:1321
+#: blocks/enhanced-cover/index.js:1319
 msgid "Add video"
 msgstr ""
 
-#: blocks/enhanced-cover/index.js:1356
+#: blocks/enhanced-cover/index.js:1354
 msgid "Media"
 msgstr ""
 
-#: blocks/enhanced-cover/index.js:1362
+#: blocks/enhanced-cover/index.js:1360
 msgid "Replace"
 msgstr ""
 
-#: blocks/enhanced-cover/index.js:1363
+#: blocks/enhanced-cover/index.js:1361
 msgid "Select"
 msgstr ""
 
-#: blocks/enhanced-cover/index.js:1364
+#: blocks/enhanced-cover/index.js:1362
 msgid "Clear"
 msgstr ""
 
-#: blocks/enhanced-cover/index.js:1365
+#: blocks/enhanced-cover/index.js:1363
 msgid "Poster image"
 msgstr ""
 
-#: blocks/enhanced-cover/index.js:1377
+#: blocks/enhanced-cover/index.js:1375
 msgid "If this GIF is animated, visitors have no way to pause it. Use a still image instead."
 msgstr ""
 
-#: blocks/enhanced-cover/index.js:1385
+#: blocks/enhanced-cover/index.js:1383
 msgid "Focal point"
 msgstr ""
 
-#: blocks/enhanced-cover/index.js:1398
+#: blocks/enhanced-cover/index.js:1396
 msgid "Pause/play control"
 msgstr ""
 
-#: blocks/enhanced-cover/index.js:1402
+#: blocks/enhanced-cover/index.js:1400
 msgid "Show pause/play control"
 msgstr ""
 
-#: blocks/enhanced-cover/index.js:1413
+#: blocks/enhanced-cover/index.js:1411
 msgid "Visitors will have no way to stop this video."
 msgstr ""
 
-#: blocks/enhanced-cover/index.js:1420
+#: blocks/enhanced-cover/index.js:1418
 msgid "Control position"
 msgstr ""
 
-#: blocks/enhanced-cover/index.js:1424
+#: blocks/enhanced-cover/index.js:1422
 msgid "Bottom right"
 msgstr ""
 
-#: blocks/enhanced-cover/index.js:1428
+#: blocks/enhanced-cover/index.js:1426
 msgid "Bottom left"
 msgstr ""
 
-#: blocks/enhanced-cover/index.js:1432
+#: blocks/enhanced-cover/index.js:1430
 msgid "Top right"
 msgstr ""
 
-#: blocks/enhanced-cover/index.js:1436
+#: blocks/enhanced-cover/index.js:1434
 msgid "Top left"
 msgstr ""
 
-#: blocks/enhanced-cover/index.js:1440
+#: blocks/enhanced-cover/index.js:1438
 msgid "Bottom center"
 msgstr ""
 
-#: blocks/enhanced-cover/index.js:1447
+#: blocks/enhanced-cover/index.js:1445
 msgid "Top center"
 msgstr ""
 
-#: blocks/enhanced-cover/index.js:1458
+#: blocks/enhanced-cover/index.js:1456
 msgid "Block-axis inset"
 msgstr ""
 
-#: blocks/enhanced-cover/index.js:1466
+#: blocks/enhanced-cover/index.js:1464
 msgid "Inline-axis inset"
 msgstr ""
 
-#: blocks/enhanced-cover/index.js:1486
-#: blocks/enhanced-cover/index.js:1504
+#: blocks/enhanced-cover/index.js:1484
+#: blocks/enhanced-cover/index.js:1502
 msgid "Minimum height"
 msgstr ""
 
-#: blocks/enhanced-cover/index.js:1529
+#: blocks/enhanced-cover/index.js:1527
 msgid "Background color"
 msgstr ""
 
-#: blocks/enhanced-cover/index.js:1546
+#: blocks/enhanced-cover/index.js:1544
 msgid "Color wash"
 msgstr ""
 
-#: blocks/enhanced-cover/index.js:1565
-#: blocks/enhanced-cover/index.js:1576
+#: blocks/enhanced-cover/index.js:1563
+#: blocks/enhanced-cover/index.js:1574
 msgid "Wash opacity"
 msgstr ""
 
-#: blocks/enhanced-cover/index.js:1591
+#: blocks/enhanced-cover/index.js:1589
 msgid "With a thin wash, the words may be hard to read over parts of the video or image."
 msgstr ""
 
-#: blocks/enhanced-cover/index.js:1643
+#: blocks/enhanced-cover/index.js:1641
 msgid "Select a video and poster image."
 msgstr ""
 

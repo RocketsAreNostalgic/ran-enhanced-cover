@@ -65,7 +65,6 @@
 		const nextLabel = isPaused ? playLabel : pauseLabel;
 
 		button.setAttribute('aria-label', nextLabel);
-		button.setAttribute('data-state', isPaused ? 'paused' : 'playing');
 
 		if (label) {
 			label.textContent = nextLabel;
