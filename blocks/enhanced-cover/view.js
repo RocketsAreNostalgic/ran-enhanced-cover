@@ -2,8 +2,8 @@
  * Pause/play behavior for RAN Enhanced Cover on the public page.
  *
  * Loads only when a block has a video. Expects the markup from `render.php`:
- * `.wp-block-ran-enhanced-cover`, `.ran-video-cover__media`, and an optional
- * `.ran-video-cover__toggle`. Video starts paused, and plays by itself only when
+ * `.wp-block-ran-enhanced-cover`, `.ran-enhanced-cover__media`, and an optional
+ * `.ran-enhanced-cover__toggle`. Video starts paused, and plays by itself only when
  * the visitor has not asked for reduced motion or paused it before. The button plays
  * it either way. Pause stops every block, here and in other open tabs, and is kept in
  * local storage for the visitor's next page. Play starts only the video beside it. The
@@ -12,7 +12,7 @@
  * visitor's choice.
  */
 (function () {
-	const STORAGE_KEY = 'ranVideoCoverPaused';
+	const STORAGE_KEY = 'ranEnhancedCoverPaused';
 
 	/**
 	 * Read whether the visitor has paused video on this site.
@@ -53,13 +53,13 @@
 	 * @param {boolean}     isPaused Whether the video is paused.
 	 */
 	function setButtonState(root, isPaused) {
-		const button = findPart(root, '.ran-video-cover__toggle');
+		const button = findPart(root, '.ran-enhanced-cover__toggle');
 
 		if (!button) {
 			return;
 		}
 
-		const label = button.querySelector('.ran-video-cover__toggle-label');
+		const label = button.querySelector('.ran-enhanced-cover__toggle-label');
 		const playLabel = button.getAttribute('data-play-label') || 'Play';
 		const pauseLabel = button.getAttribute('data-pause-label') || 'Pause';
 		const nextLabel = isPaused ? playLabel : pauseLabel;
@@ -132,7 +132,7 @@
 		document
 			.querySelectorAll('.wp-block-ran-enhanced-cover')
 			.forEach(function (root) {
-				const video = findPart(root, 'video.ran-video-cover__media');
+				const video = findPart(root, 'video.ran-enhanced-cover__media');
 
 				if (video) {
 					pauseVideo(root, video, true);
@@ -145,7 +145,7 @@
 	 *
 	 * @param {MouseEvent} event Click event.
 	 */
-	function toggleBanner(event) {
+	function toggleCover(event) {
 		const root = event.currentTarget.closest(
 			'.wp-block-ran-enhanced-cover'
 		);
@@ -156,12 +156,12 @@
 			return;
 		}
 
-		playVideo(root, findPart(root, 'video.ran-video-cover__media'));
+		playVideo(root, findPart(root, 'video.ran-enhanced-cover__media'));
 
 		// Playing one of several videos isn't a wish for the rest to start again.
 		if (
 			!document.querySelector(
-				'.wp-block-ran-enhanced-cover.is-paused > .ran-video-cover__toggle'
+				'.wp-block-ran-enhanced-cover.is-paused > .ran-enhanced-cover__toggle'
 			)
 		) {
 			setStoredPausePreference(false);
@@ -174,20 +174,20 @@
 	 * @param {HTMLElement} root     Block wrapper.
 	 * @param {boolean}     isPaused Whether the video should start paused.
 	 */
-	function initBanner(root, isPaused) {
-		if (root.dataset.ranVideoCoverReady) {
+	function initCover(root, isPaused) {
+		if (root.dataset.ranEnhancedCoverReady) {
 			return;
 		}
 
-		root.dataset.ranVideoCoverReady = 'true';
+		root.dataset.ranEnhancedCoverReady = 'true';
 
-		const video = findPart(root, 'video.ran-video-cover__media');
+		const video = findPart(root, 'video.ran-enhanced-cover__media');
 
 		if (!video) {
 			return;
 		}
 
-		const button = findPart(root, '.ran-video-cover__toggle');
+		const button = findPart(root, '.ran-enhanced-cover__toggle');
 
 		if (isPaused) {
 			pauseVideo(root, video, true);
@@ -196,7 +196,7 @@
 		}
 
 		if (button) {
-			button.addEventListener('click', toggleBanner);
+			button.addEventListener('click', toggleCover);
 			button.hidden = false;
 		}
 	}
@@ -210,12 +210,12 @@
 			window.matchMedia('(prefers-reduced-motion: reduce)');
 		const prefersReducedMotion = !!(mediaQuery && mediaQuery.matches);
 		const isPaused = prefersReducedMotion || getStoredPausePreference();
-		const banners = document.querySelectorAll(
+		const covers = document.querySelectorAll(
 			'.wp-block-ran-enhanced-cover'
 		);
 
-		for (let index = 0; index < banners.length; index++) {
-			initBanner(banners[index], isPaused);
+		for (let index = 0; index < covers.length; index++) {
+			initCover(covers[index], isPaused);
 		}
 
 		window.addEventListener('storage', function (event) {

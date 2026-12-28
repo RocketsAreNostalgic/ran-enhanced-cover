@@ -19,9 +19,9 @@ const addViewScriptEntry = (config) => ({
 	devtool: false,
 	entry: async () => ({
 		...(await config.entry()),
-		'media/video-cover/view': path.resolve(
+		'enhanced-cover/view': path.resolve(
 			__dirname,
-			'blocks/media/video-cover/view.js'
+			'blocks/enhanced-cover/view.js'
 		),
 	}),
 });

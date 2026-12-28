@@ -2,7 +2,7 @@
 /**
  * Check that files WordPress never uses stay out of the release archive.
  *
- * @package RAN_Video_Cover
+ * @package RAN_Enhanced_Cover
  */
 
 // phpcs:disable WordPress.WP.AlternativeFunctions, WordPress.Security.EscapeOutput -- Standalone CLI test; it runs without WordPress and writes only a temporary archive and terminal text.
@@ -14,16 +14,16 @@ $files   = ran_enhanced_cover_release_files( $root, ran_enhanced_cover_release_a
 $version = ran_enhanced_cover_release_plugin_version( $root );
 $unused  = array(
 	'README.md',
-	'blocks/media/video-cover/render.php',
-	'blocks/media/video-cover/index.asset.php',
-	'blocks/media/video-cover/view.asset.php',
+	'blocks/enhanced-cover/render.php',
+	'blocks/enhanced-cover/index.asset.php',
+	'blocks/enhanced-cover/view.asset.php',
 );
 $needed  = array(
-	'blocks/media/video-cover/index.js',
-	'blocks/media/video-cover/view.js',
-	'build/blocks/media/video-cover/render.php',
-	'build/blocks/media/video-cover/index.asset.php',
-	'build/blocks/media/video-cover/view.asset.php',
+	'blocks/enhanced-cover/index.js',
+	'blocks/enhanced-cover/view.js',
+	'build/blocks/enhanced-cover/render.php',
+	'build/blocks/enhanced-cover/index.asset.php',
+	'build/blocks/enhanced-cover/view.asset.php',
 );
 
 if ( array() !== array_intersect( $unused, $files ) || array() !== array_diff( $needed, $files ) ) {

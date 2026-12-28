@@ -98,6 +98,7 @@ The block's scripts are minified. Their readable source is in the plugin's `bloc
 = 1.4.1 =
 * The editor now ignores saved video sources without a valid address.
 * The plugin no longer checks its own files each time a page loads.
+* The block's CSS class names and variables now start with `ran-enhanced-cover`. If you've styled the block with your own CSS, change the names there too.
 
 = 1.4.0 =
 * The words and links in a cover are now white, and the pause button is dark, whatever your theme's colors are. Colors you choose still win.

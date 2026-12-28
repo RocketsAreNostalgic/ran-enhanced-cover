@@ -4,7 +4,7 @@
  *
  * Usage: php scripts/build-release.php [output-directory] [--check] [--output=/absolute/archive.zip]
  *
- * @package RAN_Video_Cover
+ * @package RAN_Enhanced_Cover
  */
 
 // phpcs:disable WordPress.Security.EscapeOutput.ExceptionNotEscaped -- Standalone CLI process; output is terminal text and native local filesystem operations do not require WordPress.
@@ -182,8 +182,8 @@ function ran_enhanced_cover_release_validate_versions( string $root, string $ver
 	$package      = file_get_contents( $root . '/package.json' );
 	$pot          = file_get_contents( $root . '/languages/ran-enhanced-cover.pot' );
 	$readme       = file_get_contents( $root . '/readme.txt' );
-	$source_block = file_get_contents( $root . '/blocks/media/video-cover/block.json' );
-	$build_block  = file_get_contents( $root . '/build/blocks/media/video-cover/block.json' );
+	$source_block = file_get_contents( $root . '/blocks/enhanced-cover/block.json' );
+	$build_block  = file_get_contents( $root . '/build/blocks/enhanced-cover/block.json' );
 
 	if (
 		false === $plugin_file ||
@@ -192,7 +192,7 @@ function ran_enhanced_cover_release_validate_versions( string $root, string $ver
 		false === $readme ||
 		false === $source_block ||
 		false === $build_block ||
-		! str_contains( $plugin_file, "RAN_VIDEO_COVER_VERSION', '" . $version . "'" ) ||
+		! str_contains( $plugin_file, "RAN_ENHANCED_COVER_VERSION', '" . $version . "'" ) ||
 		! preg_match( '/"version"\s*:\s*"' . preg_quote( $version, '/' ) . '"/', $package ) ||
 		! preg_match( '/"version"\s*:\s*"' . preg_quote( $version, '/' ) . '"/', $source_block ) ||
 		! preg_match( '/"version"\s*:\s*"' . preg_quote( $version, '/' ) . '"/', $build_block ) ||
@@ -312,8 +312,8 @@ function ran_enhanced_cover_release_validate_archive( string $archive_path, arra
 	$plugin_file  = $archive->getFromName( RAN_ENHANCED_COVER_RELEASE_SLUG . '/ran-enhanced-cover.php' );
 	$readme       = $archive->getFromName( RAN_ENHANCED_COVER_RELEASE_SLUG . '/readme.txt' );
 	$pot          = $archive->getFromName( RAN_ENHANCED_COVER_RELEASE_SLUG . '/languages/ran-enhanced-cover.pot' );
-	$source_block = $archive->getFromName( RAN_ENHANCED_COVER_RELEASE_SLUG . '/blocks/media/video-cover/block.json' );
-	$build_block  = $archive->getFromName( RAN_ENHANCED_COVER_RELEASE_SLUG . '/build/blocks/media/video-cover/block.json' );
+	$source_block = $archive->getFromName( RAN_ENHANCED_COVER_RELEASE_SLUG . '/blocks/enhanced-cover/block.json' );
+	$build_block  = $archive->getFromName( RAN_ENHANCED_COVER_RELEASE_SLUG . '/build/blocks/enhanced-cover/block.json' );
 	$archive->close();
 	$expected_readme         = ran_enhanced_cover_release_file_contents( dirname( __DIR__ ), 'readme.txt' );
 	$readme_metadata_pattern = '/^Stable tag:[\t ]*' . preg_quote( $version, '/' ) . '[\t ]*\RLicense:[\t ]*[^\r\n]+\RLicense URI:[\t ]*https?:\/\/[^\s]+[\t ]*$/mi';
@@ -327,7 +327,7 @@ function ran_enhanced_cover_release_validate_archive( string $archive_path, arra
 		false === $build_block ||
 		$expected_readme !== $readme ||
 		! preg_match( '/^ \* Version:\s*' . preg_quote( $version, '/' ) . '\s*$/m', $plugin_file ) ||
-		! str_contains( $plugin_file, "RAN_VIDEO_COVER_VERSION', '" . $version . "'" ) ||
+		! str_contains( $plugin_file, "RAN_ENHANCED_COVER_VERSION', '" . $version . "'" ) ||
 		! preg_match( '/^Stable tag:\s*' . preg_quote( $version, '/' ) . '\s*$/mi', $readme ) ||
 		preg_match( $release_marker_pattern, $readme ) ||
 		! preg_match( $readme_metadata_pattern, $readme ) ||
@@ -363,7 +363,7 @@ function ran_enhanced_cover_release_main( array $arguments ): int {
 		$files     = ran_enhanced_cover_release_files( $root, $allowlist );
 		ran_enhanced_cover_release_validate_versions( $root, $version );
 
-		if ( empty( $files ) || ! in_array( 'build/blocks/media/video-cover/index.js', $files, true ) ) {
+		if ( empty( $files ) || ! in_array( 'build/blocks/enhanced-cover/index.js', $files, true ) ) {
 			throw new RuntimeException( 'Generated runtime block assets are required before building a release archive.' );
 		}
 

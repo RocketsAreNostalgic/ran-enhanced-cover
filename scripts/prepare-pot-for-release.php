@@ -8,7 +8,7 @@
  * metadata that otherwise depends on the checkout directory, generation time,
  * or local WP-CLI version.
  *
- * @package RAN_Video_Cover
+ * @package RAN_Enhanced_Cover
  */
 
 // phpcs:disable WordPress.WP.AlternativeFunctions -- Standalone CLI process; output is terminal text and native local filesystem operations do not require WordPress.

@@ -1,24 +1,24 @@
 <?php
 /**
- * Integration tests for the dynamic Video Cover renderer.
+ * Integration tests for the dynamic Enhanced Cover renderer.
  *
- * @package RAN_Video_Cover
+ * @package RAN_Enhanced_Cover
  */
 
-namespace RAN\VideoCover\Tests;
+namespace RAN\EnhancedCover\Tests;
 
-use RAN\VideoCover\Blocks;
+use RAN\EnhancedCover\Blocks;
 
 /**
  * Covers the motion-safe output and server-side attribute validation.
  */
-class VideoCoverRenderTest extends \WP_UnitTestCase {
+class EnhancedCoverRenderTest extends \WP_UnitTestCase {
 	/**
 	 * Frontend runtime handle registered by the plugin.
 	 *
 	 * @var string
 	 */
-	private const RUNTIME_HANDLE = 'ran-video-cover-view';
+	private const RUNTIME_HANDLE = 'ran-enhanced-cover-view';
 
 	/**
 	 * Ensure the dynamic block is registered even when the suite boots after init.
@@ -122,8 +122,8 @@ class VideoCoverRenderTest extends \WP_UnitTestCase {
 			'<!-- wp:ran/enhanced-cover {"videoUrl":"https://example.com/video.mp4","pauseControlPosition":"middle middle","pauseControlInsetBlock":"expression(alert(1))","pauseControlInsetInline":"var:preset|spacing|missing-scale"} --><p>Example content</p><!-- /wp:ran/enhanced-cover -->'
 		);
 
-		$this->assertStringContainsString( '--ran-video-cover-toggle-block-end:1rem;', $rendered );
-		$this->assertStringContainsString( '--ran-video-cover-toggle-inline-end:1rem;', $rendered );
+		$this->assertStringContainsString( '--ran-enhanced-cover-toggle-block-end:1rem;', $rendered );
+		$this->assertStringContainsString( '--ran-enhanced-cover-toggle-inline-end:1rem;', $rendered );
 		$this->assertStringNotContainsString( 'expression(', $rendered );
 	}
 
@@ -137,8 +137,8 @@ class VideoCoverRenderTest extends \WP_UnitTestCase {
 			'<!-- wp:ran/enhanced-cover {"videoUrl":"https://example.com/video.mp4","pauseControlInsetBlock":"0","pauseControlInsetInline":"0"} --><p>Example content</p><!-- /wp:ran/enhanced-cover -->'
 		);
 
-		$this->assertStringContainsString( '--ran-video-cover-toggle-block-end:0px;', $rendered );
-		$this->assertStringContainsString( '--ran-video-cover-toggle-inline-end:0px;', $rendered );
+		$this->assertStringContainsString( '--ran-enhanced-cover-toggle-block-end:0px;', $rendered );
+		$this->assertStringContainsString( '--ran-enhanced-cover-toggle-inline-end:0px;', $rendered );
 	}
 
 	/**
@@ -173,7 +173,7 @@ class VideoCoverRenderTest extends \WP_UnitTestCase {
 		);
 
 		$this->assertStringContainsString(
-			'--ran-video-cover-wash:var(--wp--preset--color--brand-purple, #121212);',
+			'--ran-enhanced-cover-wash:var(--wp--preset--color--brand-purple, #121212);',
 			$rendered
 		);
 	}
@@ -189,7 +189,7 @@ class VideoCoverRenderTest extends \WP_UnitTestCase {
 		);
 
 		$this->assertStringContainsString(
-			'--ran-video-cover-background:var(--wp--preset--color--brand-purple, transparent)',
+			'--ran-enhanced-cover-background:var(--wp--preset--color--brand-purple, transparent)',
 			$rendered
 		);
 	}
@@ -205,7 +205,7 @@ class VideoCoverRenderTest extends \WP_UnitTestCase {
 		);
 
 		$this->assertStringContainsString(
-			'--ran-video-cover-background:#123456',
+			'--ran-enhanced-cover-background:#123456',
 			$rendered
 		);
 	}
@@ -221,7 +221,7 @@ class VideoCoverRenderTest extends \WP_UnitTestCase {
 		);
 
 		$this->assertStringContainsString(
-			'--ran-video-cover-background:transparent',
+			'--ran-enhanced-cover-background:transparent',
 			$rendered
 		);
 	}
@@ -236,10 +236,10 @@ class VideoCoverRenderTest extends \WP_UnitTestCase {
 			'<!-- wp:ran/enhanced-cover {"videoSources":[],"pauseControl":true} --><p>Example content</p><!-- /wp:ran/enhanced-cover -->'
 		);
 
-		$this->assertStringNotContainsString( 'ran-video-cover__media', $rendered );
+		$this->assertStringNotContainsString( 'ran-enhanced-cover__media', $rendered );
 		$this->assertStringNotContainsString( '<video ', $rendered );
 		$this->assertStringNotContainsString( '<source ', $rendered );
-		$this->assertStringNotContainsString( 'ran-video-cover__toggle', $rendered );
+		$this->assertStringNotContainsString( 'ran-enhanced-cover__toggle', $rendered );
 		$this->assertFalse( wp_script_is( self::RUNTIME_HANDLE, 'enqueued' ) );
 	}
 
@@ -253,9 +253,9 @@ class VideoCoverRenderTest extends \WP_UnitTestCase {
 			'<!-- wp:ran/enhanced-cover {"posterUrl":"https://example.com/poster.jpg","pauseControl":true} --><p>Example content</p><!-- /wp:ran/enhanced-cover -->'
 		);
 
-		$this->assertStringContainsString( '<img class="ran-video-cover__media"', $rendered );
+		$this->assertStringContainsString( '<img class="ran-enhanced-cover__media"', $rendered );
 		$this->assertStringNotContainsString( '<video ', $rendered );
-		$this->assertStringNotContainsString( 'ran-video-cover__toggle', $rendered );
+		$this->assertStringNotContainsString( 'ran-enhanced-cover__toggle', $rendered );
 		$this->assertFalse( wp_script_is( self::RUNTIME_HANDLE, 'enqueued' ) );
 	}
 
@@ -269,8 +269,8 @@ class VideoCoverRenderTest extends \WP_UnitTestCase {
 			'<!-- wp:ran/enhanced-cover {"videoUrl":"https://example.com/video.mp4","pauseControl":true} --><p>Example content</p><!-- /wp:ran/enhanced-cover -->'
 		);
 
-		$this->assertStringContainsString( '<video class="ran-video-cover__media"', $rendered );
-		$this->assertStringContainsString( 'class="ran-video-cover__toggle" type="button" hidden ', $rendered );
+		$this->assertStringContainsString( '<video class="ran-enhanced-cover__media"', $rendered );
+		$this->assertStringContainsString( 'class="ran-enhanced-cover__toggle" type="button" hidden ', $rendered );
 		$this->assertStringContainsString( '>Play<', $rendered );
 		$this->assertTrue( wp_script_is( self::RUNTIME_HANDLE, 'enqueued' ) );
 	}

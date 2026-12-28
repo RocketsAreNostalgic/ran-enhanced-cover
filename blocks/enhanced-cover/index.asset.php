@@ -1,8 +1,8 @@
 <?php
 /**
- * Asset metadata for the RAN Video Cover editor script.
+ * Asset metadata for the RAN Enhanced Cover editor script.
  *
- * @package RAN_Video_Cover
+ * @package RAN_Enhanced_Cover
  */
 
 return array(

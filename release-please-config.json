@@ -82,12 +82,12 @@
 				},
 				{
 					"type": "json",
-					"path": "blocks/media/video-cover/block.json",
+					"path": "blocks/enhanced-cover/block.json",
 					"jsonpath": "$.version"
 				},
 				{
 					"type": "json",
-					"path": "build/blocks/media/video-cover/block.json",
+					"path": "build/blocks/enhanced-cover/block.json",
 					"jsonpath": "$.version"
 				},
 				{

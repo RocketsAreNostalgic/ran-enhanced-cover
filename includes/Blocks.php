@@ -1,11 +1,11 @@
 <?php
 /**
- * Block registration for RAN Video Cover.
+ * Block registration for RAN Enhanced Cover.
  *
- * @package RAN_Video_Cover
+ * @package RAN_Enhanced_Cover
  */
 
-namespace RAN\VideoCover;
+namespace RAN\EnhancedCover;
 
 if ( ! defined( 'ABSPATH' ) ) {
 	exit;
@@ -22,7 +22,7 @@ final class Blocks {
 	 *
 	 * @var string
 	 */
-	public const VIEW_SCRIPT_HANDLE = 'ran-video-cover-view';
+	public const VIEW_SCRIPT_HANDLE = 'ran-enhanced-cover-view';
 
 	/**
 	 * Register all block metadata directories.
@@ -57,9 +57,9 @@ final class Blocks {
 
 		wp_register_script(
 			self::VIEW_SCRIPT_HANDLE,
-			RAN_VIDEO_COVER_PLUGIN_URL . 'build/blocks/media/video-cover/view.js',
+			RAN_ENHANCED_COVER_PLUGIN_URL . 'build/blocks/enhanced-cover/view.js',
 			isset( $asset['dependencies'] ) && is_array( $asset['dependencies'] ) ? $asset['dependencies'] : array(),
-			isset( $asset['version'] ) ? $asset['version'] : RAN_VIDEO_COVER_VERSION,
+			isset( $asset['version'] ) ? $asset['version'] : RAN_ENHANCED_COVER_VERSION,
 			true
 		);
 	}
@@ -70,6 +70,6 @@ final class Blocks {
 	 * @return string
 	 */
 	private static function block_directory(): string {
-		return RAN_VIDEO_COVER_PLUGIN_DIR . 'build/blocks/media/video-cover';
+		return RAN_ENHANCED_COVER_PLUGIN_DIR . 'build/blocks/enhanced-cover';
 	}
 }
