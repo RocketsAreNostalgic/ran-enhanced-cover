@@ -49,12 +49,6 @@ msgstr ""
 msgid "Pause"
 msgstr ""
 
-#. translators: %s: comma-separated generated asset paths.
-#: includes/Blocks.php:103
-#, php-format
-msgid "RAN Enhanced Cover could not register because its compiled build assets are missing: %s. Reinstall the release ZIP or rebuild the plugin with <code>pnpm build</code>."
-msgstr ""
-
 #: blocks/media/video-cover/index.js:96
 msgid "Banner heading"
 msgstr ""

@@ -1,6 +1,5 @@
 # Files and directories shipped in the WordPress.org upload archive.
 LICENSE
-README.md
 readme.txt
 ran-enhanced-cover.php
 blocks

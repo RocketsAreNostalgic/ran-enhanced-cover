@@ -95,13 +95,43 @@ The block's scripts are minified. Their readable source is in the plugin's `bloc
 
 == Changelog ==
 
-<!-- generated-from: CHANGELOG.md -->
+= 1.4.1 =
+* The editor now ignores saved video sources without a valid address.
+* The plugin no longer checks its own files each time a page loads.
+
+= 1.4.0 =
+* The words and links in a cover are now white, and the pause button is dark, whatever your theme's colors are. Colors you choose still win.
+* The pause button no longer covers your words. A short cover may grow a little to make room for it.
+* Pressing **Play** starts only the video beside the button. **Pause** still stops them all, in every open tab.
+* If you put one cover inside another, each has its own button.
+* If a visitor turns on their device's setting for less motion while a video is playing, it pauses.
+* Visitors who have asked for less motion, or paused a video before, now see your poster image even on a slow page. Before, they sometimes saw the video's first frame.
+* If JavaScript is off, visitors no longer see a **Play** button that can't work.
+* The editor warns you if your words are hard to read on the color wash, if you turn off the pause button, or if you choose a GIF, because visitors can't pause one.
+* The preview for choosing a focal point no longer plays by itself.
+* Turning off full height now works on a cover that was saved at full height.
+* A minimum height of 0 now looks the same in the editor as on your page.
+* New covers start with a level 2 heading, because most themes already show the page title as level 1.
+* Video sources without a valid address are skipped, and the others still show.
+* The block has a new icon.
+* Tested with WordPress 7.2.
+
+= 1.1.1 to 1.3.4 =
+* These versions changed how we build and release the plugin. The block works as it did in 1.1.0.
+
+= 1.1.0 =
+* The block and the plugin are now called Enhanced Cover.
+* You can add the same video in more than one format, and choose the order browsers try them in.
+* You can set a background color to show through a transparent video.
+* The block's settings are now closer to those of the WordPress Cover block.
+* The space around the pause button is now right.
 
 = 1.0.0 =
-* First public release.
-* Adds motion-safe playback, portable block assets, validated positioning controls, and WordPress.org release metadata.
+* The first version: a cover with a background video, a poster image and a pause button. Videos don't start by themselves for visitors who have asked for less motion.
+
+See the [full history on GitHub](https://github.com/RocketsAreNostalgic/ran-enhanced-cover/blob/main/CHANGELOG.md).
 
 == Upgrade Notice ==
 
-= 1.0.0 =
-First public release of RAN Enhanced Cover.
+= 1.4.1 =
+Since 1.4.0, words in a cover are white unless you choose a color. If a cover has a light color wash, check that you can still read them.
