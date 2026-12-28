@@ -271,7 +271,7 @@ jobs:
                   else
                       wp core download --path="$fresh_root" --version="$wp_version"
                   fi
-                  wp config create --path="$fresh_root" --dbname=ran_video_cover_release --dbuser=root --dbpass='' --dbhost=127.0.0.1 --skip-check
+                  wp config create --path="$fresh_root" --dbname=ran_enhanced_cover_release --dbuser=root --dbpass='' --dbhost=127.0.0.1 --skip-check
                   wp db create --path="$fresh_root"
                   wp core install --path="$fresh_root" --url=http://localhost --title='RAN release test' --admin_user=admin --admin_password=release-test-password --admin_email=admin@example.test
                   wp plugin install "$GITHUB_WORKSPACE/dist/ran-enhanced-cover-${{ needs.quality.outputs.version }}.zip" --path="$fresh_root" --activate

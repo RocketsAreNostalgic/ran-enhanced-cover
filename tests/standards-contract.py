@@ -38,11 +38,11 @@ with tempfile.TemporaryDirectory(prefix="cover-standards-") as directory:
         require(snapshot() == clean, "Quality contract failed")
 
     # All three selected roots must reject and fix ordinary formatting errors.
-    for relative in ("ran-enhanced-cover.php", "includes/Blocks.php", "tests/wp-tests-config.php.template", "tests/phpstan/bootstrap.php", "scripts/prepare-pot-for-release.php", "blocks/media/video-cover/render.php"):
+    for relative in ("ran-enhanced-cover.php", "includes/Blocks.php", "tests/wp-tests-config.php.template", "tests/phpstan/bootstrap.php", "scripts/prepare-pot-for-release.php", "blocks/enhanced-cover/render.php"):
         path = root / relative
         original = path.read_bytes()
         try:
-            path.write_bytes(original + b"\n$ran_video_cover_quality_probe = array(1,2);\n")
+            path.write_bytes(original + b"\n$ran_enhanced_cover_quality_probe = array(1,2);\n")
             result = run()
             require(result.returncode != 0, relative)
             result = run("phpcbf")

@@ -7,7 +7,7 @@
 These tests check the public page, not the editor. Publish a page containing a RAN Enhanced Cover block with a playable MP4 and a poster image, then run:
 
 ```sh
-RAN_ENHANCED_COVER_E2E_URL=https://example.test/video-cover-video/ pnpm test:browser
+RAN_ENHANCED_COVER_E2E_URL=https://example.test/enhanced-cover-video/ pnpm test:browser
 ```
 
 Run them once with a block theme and once with a classic theme. They confirm that the page:

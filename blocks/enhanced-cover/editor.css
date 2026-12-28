@@ -4,7 +4,7 @@
 	z-index: 2;
 }
 
-.ran-video-cover__placeholder {
+.ran-enhanced-cover__placeholder {
 	align-items: center;
 	background: rgb(0 0 0 / 0.18);
 	block-size: 100%;
@@ -16,7 +16,7 @@
 	z-index: 0;
 }
 
-.ran-video-cover__placeholder.is-preview {
+.ran-enhanced-cover__placeholder.is-preview {
 	background:
 		linear-gradient(135deg, rgb(0 0 0 / 0.38), rgb(0 0 0 / 0.08)),
 		repeating-linear-gradient(
@@ -29,7 +29,7 @@
 		color-mix(in srgb, currentcolor 16%, transparent);
 }
 
-.ran-video-cover__placeholder.is-preview span {
+.ran-enhanced-cover__placeholder.is-preview span {
 	block-size: 3rem;
 	border: 1px solid rgb(255 255 255 / 0.7);
 	border-radius: 999px;
@@ -37,7 +37,7 @@
 	position: relative;
 }
 
-.ran-video-cover__placeholder.is-preview span::before {
+.ran-enhanced-cover__placeholder.is-preview span::before {
 	block-size: 0;
 	border-block: 0.55rem solid transparent;
 	border-inline-start: 0.85rem solid currentcolor;
@@ -49,17 +49,17 @@
 	transform: translate(-38%, -50%);
 }
 
-.ran-video-cover-media-control {
+.ran-enhanced-cover-media-control {
 	margin-block-end: 1rem;
 }
 
-.ran-video-cover-media-control__body {
+.ran-enhanced-cover-media-control__body {
 	border: 1px solid #ddd;
 	border-radius: 2px;
 	padding: 0.75rem;
 }
 
-.ran-video-cover-media-control__filename {
+.ran-enhanced-cover-media-control__filename {
 	font-size: 0.8125rem;
 	margin-block-end: 0.75rem;
 	overflow: hidden;
@@ -67,50 +67,50 @@
 	white-space: nowrap;
 }
 
-.ran-video-cover-media-control__actions {
+.ran-enhanced-cover-media-control__actions {
 	align-items: center;
 	display: flex;
 	gap: 0.5rem;
 }
 
-.ran-video-cover-notice {
+.ran-enhanced-cover-notice {
 	grid-column: 1 / -1;
 	margin: 0 0 1rem;
 }
 
-.ran-video-cover-inset-control {
+.ran-enhanced-cover-inset-control {
 	margin-block-end: 1rem;
 }
 
-.ran-video-cover-inset-control__inputs {
+.ran-enhanced-cover-inset-control__inputs {
 	align-items: flex-end;
 	display: grid;
 	gap: 0.75rem;
 	grid-template-columns: max-content minmax(0, 1fr);
 }
 
-.ran-video-cover-inset-control__inputs .components-base-control,
-.ran-video-cover-inset-control__inputs .components-range-control {
+.ran-enhanced-cover-inset-control__inputs .components-base-control,
+.ran-enhanced-cover-inset-control__inputs .components-range-control {
 	margin-block-end: 0;
 }
 
-.ran-video-cover-video-sources-popover {
+.ran-enhanced-cover-video-sources-popover {
 	max-inline-size: min(16rem, calc(100vw - 2rem));
 	padding: 0.75rem;
 }
 
-.ran-video-cover-video-sources-popover h2 {
+.ran-enhanced-cover-video-sources-popover h2 {
 	font-size: 1rem;
 	margin: 0;
 }
 
-.ran-video-cover-video-source {
+.ran-enhanced-cover-video-source {
 	border-block-start: 1px solid #ddd;
 	margin-block-start: 0.75rem;
 	padding-block-start: 0.75rem;
 }
 
-.ran-video-cover-video-source__name {
+.ran-enhanced-cover-video-source__name {
 	font-weight: 600;
 	margin-block: 0 0.5rem;
 	overflow: hidden;
@@ -118,24 +118,24 @@
 	white-space: nowrap;
 }
 
-.ran-video-cover-video-source__actions {
+.ran-enhanced-cover-video-source__actions {
 	display: grid;
 	gap: 0.25rem;
 	grid-template-columns: repeat(4, minmax(0, 1fr));
 }
 
-.ran-video-cover-video-source__order-actions,
-.ran-video-cover-video-source__file-actions {
+.ran-enhanced-cover-video-source__order-actions,
+.ran-enhanced-cover-video-source__file-actions {
 	display: contents;
 }
 
-.ran-video-cover-video-source__actions .components-button {
+.ran-enhanced-cover-video-source__actions .components-button {
 	justify-content: center;
 	min-inline-size: 0;
 	padding-inline: 0;
 }
 
-.ran-video-cover-video-sources-popover__add {
+.ran-enhanced-cover-video-sources-popover__add {
 	inline-size: 100%;
 	justify-content: center;
 	margin-block-start: 0.5rem;

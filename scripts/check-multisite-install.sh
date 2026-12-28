@@ -29,7 +29,7 @@ assert_renders() {
 	# shellcheck disable=SC2016
 	site "$1" eval '
 		$html = do_blocks( "<!-- wp:ran/enhanced-cover {\"videoUrl\":\"https://example.com/video.mp4\"} --><p>Network content</p><!-- /wp:ran/enhanced-cover -->" );
-		$ok   = str_contains( $html, "is-paused" ) && str_contains( $html, "https://example.com/video.mp4" ) && wp_script_is( "ran-video-cover-view", "enqueued" );
+		$ok   = str_contains( $html, "is-paused" ) && str_contains( $html, "https://example.com/video.mp4" ) && wp_script_is( "ran-enhanced-cover-view", "enqueued" );
 		exit( $ok ? 0 : 1 );
 	' || fail "The block did not render on $1."
 }

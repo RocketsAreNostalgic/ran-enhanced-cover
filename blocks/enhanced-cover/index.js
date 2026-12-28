@@ -419,7 +419,7 @@ function InsetControl({
 
 	return el(
 		'div',
-		{ className: 'ran-video-cover-inset-control' },
+		{ className: 'ran-enhanced-cover-inset-control' },
 		el('p', { className: 'components-base-control__label' }, label),
 		el(SelectControl, {
 			label: __('Spacing preset', 'ran-enhanced-cover') + ': ' + label,
@@ -436,7 +436,7 @@ function InsetControl({
 		!preset &&
 			el(
 				'div',
-				{ className: 'ran-video-cover-inset-control__inputs' },
+				{ className: 'ran-enhanced-cover-inset-control__inputs' },
 				el(UnitControl, {
 					__next40pxDefaultSize: true,
 					__unstableInputWidth: '88px',
@@ -523,35 +523,35 @@ function wrapperStyle(attributes, spacingSizes) {
 		attributes.style.dimensions.aspectRatio
 	);
 	const style = {
-		'--ran-video-cover-min-height': hasAspectRatio
+		'--ran-enhanced-cover-min-height': hasAspectRatio
 			? undefined
 			: minHeightValue(attributes),
-		'--ran-video-cover-focal-x': point.x * 100 + '%',
-		'--ran-video-cover-focal-y': point.y * 100 + '%',
-		'--ran-video-cover-background': backgroundValue(attributes),
-		'--ran-video-cover-wash': overlayValue(attributes),
-		'--ran-video-cover-wash-opacity':
+		'--ran-enhanced-cover-focal-x': point.x * 100 + '%',
+		'--ran-enhanced-cover-focal-y': point.y * 100 + '%',
+		'--ran-enhanced-cover-background': backgroundValue(attributes),
+		'--ran-enhanced-cover-wash': overlayValue(attributes),
+		'--ran-enhanced-cover-wash-opacity':
 			(attributes.overlayOpacity || 0) / 100,
-		'--ran-video-cover-toggle-block-start': 'auto',
-		'--ran-video-cover-toggle-block-end': 'auto',
-		'--ran-video-cover-toggle-inline-start': 'auto',
-		'--ran-video-cover-toggle-inline-end': 'auto',
-		'--ran-video-cover-toggle-transform': 'none',
+		'--ran-enhanced-cover-toggle-block-start': 'auto',
+		'--ran-enhanced-cover-toggle-block-end': 'auto',
+		'--ran-enhanced-cover-toggle-inline-start': 'auto',
+		'--ran-enhanced-cover-toggle-inline-end': 'auto',
+		'--ran-enhanced-cover-toggle-transform': 'none',
 	};
 
 	if (togglePosition.indexOf('top') !== -1) {
-		style['--ran-video-cover-toggle-block-start'] = blockInset;
+		style['--ran-enhanced-cover-toggle-block-start'] = blockInset;
 	} else {
-		style['--ran-video-cover-toggle-block-end'] = blockInset;
+		style['--ran-enhanced-cover-toggle-block-end'] = blockInset;
 	}
 
 	if (togglePosition.indexOf('left') !== -1) {
-		style['--ran-video-cover-toggle-inline-start'] = inlineInset;
+		style['--ran-enhanced-cover-toggle-inline-start'] = inlineInset;
 	} else if (togglePosition.indexOf('center') !== -1) {
-		style['--ran-video-cover-toggle-inline-start'] = '50%';
-		style['--ran-video-cover-toggle-transform'] = 'translateX(-50%)';
+		style['--ran-enhanced-cover-toggle-inline-start'] = '50%';
+		style['--ran-enhanced-cover-toggle-transform'] = 'translateX(-50%)';
 	} else {
-		style['--ran-video-cover-toggle-inline-end'] = inlineInset;
+		style['--ran-enhanced-cover-toggle-inline-end'] = inlineInset;
 	}
 
 	return style;
@@ -778,7 +778,10 @@ function VideoSourcesPanel({
 
 	return el(
 		'div',
-		{ className: 'ran-video-cover-video-sources-popover', ref: panelRef },
+		{
+			className: 'ran-enhanced-cover-video-sources-popover',
+			ref: panelRef,
+		},
 		el('h2', null, __('Video sources', 'ran-enhanced-cover')),
 		el(
 			'p',
@@ -792,23 +795,23 @@ function VideoSourcesPanel({
 			return el(
 				'div',
 				{
-					className: 'ran-video-cover-video-source',
+					className: 'ran-enhanced-cover-video-source',
 					'data-source': index,
 					key: source.url + index,
 				},
 				el(
 					'p',
-					{ className: 'ran-video-cover-video-source__name' },
+					{ className: 'ran-enhanced-cover-video-source__name' },
 					fileNameFromUrl(source.url)
 				),
 				el(
 					'div',
-					{ className: 'ran-video-cover-video-source__actions' },
+					{ className: 'ran-enhanced-cover-video-source__actions' },
 					el(
 						'div',
 						{
 							className:
-								'ran-video-cover-video-source__order-actions',
+								'ran-enhanced-cover-video-source__order-actions',
 						},
 						el(Button, {
 							className: 'is-move-up',
@@ -847,7 +850,7 @@ function VideoSourcesPanel({
 						'div',
 						{
 							className:
-								'ran-video-cover-video-source__file-actions',
+								'ran-enhanced-cover-video-source__file-actions',
 						},
 						el(
 							MediaUploadCheck,
@@ -885,7 +888,7 @@ function VideoSourcesPanel({
 								nextFocus.current = [
 									`[data-source="${index}"] .is-remove`,
 									`[data-source="${index - 1}"] .is-remove`,
-									'.ran-video-cover-video-sources-popover__add',
+									'.ran-enhanced-cover-video-sources-popover__add',
 								];
 								onRemove(index);
 							},
@@ -911,7 +914,7 @@ function VideoSourcesPanel({
 						Button,
 						{
 							className:
-								'ran-video-cover-video-sources-popover__add',
+								'ran-enhanced-cover-video-sources-popover__add',
 							icon: 'plus-alt2',
 							onClick() {
 								openMediaLibrary(mediaUpload);
@@ -952,20 +955,20 @@ function MediaSelector({
 }) {
 	return el(
 		BaseControl,
-		{ className: 'ran-video-cover-media-control', label },
+		{ className: 'ran-enhanced-cover-media-control', label },
 		el(
 			'div',
-			{ className: 'ran-video-cover-media-control__body' },
+			{ className: 'ran-enhanced-cover-media-control__body' },
 			el(
 				'div',
-				{ className: 'ran-video-cover-media-control__filename' },
+				{ className: 'ran-enhanced-cover-media-control__filename' },
 				url
 					? fileNameFromUrl(url)
 					: __('No file selected', 'ran-enhanced-cover')
 			),
 			el(
 				'div',
-				{ className: 'ran-video-cover-media-control__actions' },
+				{ className: 'ran-enhanced-cover-media-control__actions' },
 				el(
 					MediaUploadCheck,
 					null,
@@ -1011,7 +1014,7 @@ function EditorWarning({ children }) {
 	return el(
 		Notice,
 		{
-			className: 'ran-video-cover-notice',
+			className: 'ran-enhanced-cover-notice',
 			isDismissible: false,
 			status: 'warning',
 		},
@@ -1029,7 +1032,7 @@ function EditorWarning({ children }) {
  * @param {function(BlockAttributes): void} props.setAttributes Saves changed attributes.
  * @return {Element} Editor view.
  */
-function VideoBannerEdit(props) {
+function EnhancedCoverEdit(props) {
 	const attributes = props.attributes;
 	const setAttributes = props.setAttributes;
 	const videoRef = useRef();
@@ -1603,7 +1606,7 @@ function VideoBannerEdit(props) {
 			el(
 				'video',
 				{
-					className: 'ran-video-cover__media',
+					className: 'ran-enhanced-cover__media',
 					autoPlay: false,
 					muted: true,
 					loop: true,
@@ -1622,7 +1625,7 @@ function VideoBannerEdit(props) {
 		!hasVideo &&
 			attributes.posterUrl &&
 			el('img', {
-				className: 'ran-video-cover__media',
+				className: 'ran-enhanced-cover__media',
 				src: attributes.posterUrl,
 				alt: '',
 				style: mediaPositionStyle(attributes),
@@ -1632,8 +1635,8 @@ function VideoBannerEdit(props) {
 				'div',
 				{
 					className: showGenericPreview
-						? 'ran-video-cover__placeholder is-preview'
-						: 'ran-video-cover__placeholder',
+						? 'ran-enhanced-cover__placeholder is-preview'
+						: 'ran-enhanced-cover__placeholder',
 				},
 				showGenericPreview
 					? el('span', { 'aria-hidden': true })
@@ -1643,19 +1646,19 @@ function VideoBannerEdit(props) {
 						)
 			),
 		el('span', {
-			className: 'ran-video-cover__wash',
+			className: 'ran-enhanced-cover__wash',
 			'aria-hidden': true,
 		}),
 		el(
 			'div',
-			{ className: 'ran-video-cover__content' },
+			{ className: 'ran-enhanced-cover__content' },
 			el(InnerBlocks, { template: TEMPLATE })
 		),
 		hasToggle &&
 			el(
 				'button',
 				{
-					className: 'ran-video-cover__toggle',
+					className: 'ran-enhanced-cover__toggle',
 					type: 'button',
 					onClick: toggleEditorVideo,
 				},
@@ -1667,7 +1670,7 @@ function VideoBannerEdit(props) {
 }
 
 registerBlockType('ran/enhanced-cover', {
-	edit: VideoBannerEdit,
+	edit: EnhancedCoverEdit,
 	icon: ICON,
 
 	save() {

@@ -2,23 +2,23 @@
 /**
  * Bootstrap the WordPress integration test suite.
  *
- * @package RAN_Video_Cover
+ * @package RAN_Enhanced_Cover
  */
 
-$ran_video_cover_tests_dir = getenv( 'WP_TESTS_DIR' );
-$ran_video_cover_autoload  = dirname( __DIR__ ) . '/vendor/autoload.php';
+$ran_enhanced_cover_tests_dir = getenv( 'WP_TESTS_DIR' );
+$ran_enhanced_cover_autoload  = dirname( __DIR__ ) . '/vendor/autoload.php';
 
-if ( ! $ran_video_cover_tests_dir ) {
-	$ran_video_cover_tests_dir = '/tmp/wordpress-tests-lib';
+if ( ! $ran_enhanced_cover_tests_dir ) {
+	$ran_enhanced_cover_tests_dir = '/tmp/wordpress-tests-lib';
 }
 
-if ( ! file_exists( $ran_video_cover_tests_dir . '/includes/functions.php' ) ) {
+if ( ! file_exists( $ran_enhanced_cover_tests_dir . '/includes/functions.php' ) ) {
 	echo 'Missing WordPress test library. Set WP_TESTS_DIR before running composer test:integration.' . PHP_EOL;
 	exit( 1 );
 }
 
-if ( file_exists( $ran_video_cover_autoload ) ) {
-	require_once $ran_video_cover_autoload;
+if ( file_exists( $ran_enhanced_cover_autoload ) ) {
+	require_once $ran_enhanced_cover_autoload;
 }
 
 if ( ! defined( 'WP_TESTS_PHPUNIT_POLYFILLS_PATH' ) ) {
@@ -26,7 +26,7 @@ if ( ! defined( 'WP_TESTS_PHPUNIT_POLYFILLS_PATH' ) ) {
 	define( 'WP_TESTS_PHPUNIT_POLYFILLS_PATH', dirname( __DIR__ ) . '/vendor/yoast/phpunit-polyfills' );
 }
 
-require_once $ran_video_cover_tests_dir . '/includes/functions.php';
+require_once $ran_enhanced_cover_tests_dir . '/includes/functions.php';
 
 tests_add_filter(
 	'muplugins_loaded',
@@ -35,4 +35,4 @@ tests_add_filter(
 	}
 );
 
-require $ran_video_cover_tests_dir . '/includes/bootstrap.php';
+require $ran_enhanced_cover_tests_dir . '/includes/bootstrap.php';

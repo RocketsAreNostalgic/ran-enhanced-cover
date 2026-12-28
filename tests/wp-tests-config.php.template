@@ -2,7 +2,7 @@
 /**
  * Template used only to initialise an isolated WordPress PHPUnit environment.
  *
- * @package RAN_Video_Cover
+ * @package RAN_Enhanced_Cover
  */
 
 define( 'DB_NAME', '{{DB_NAME}}' );

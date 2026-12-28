@@ -8,7 +8,7 @@ module.exports = {
 		...(ranPrettier.overrides || []),
 		{
 			// Release Please's JSON updater emits this metadata array multiline.
-			files: 'blocks/media/video-cover/block.json',
+			files: 'blocks/enhanced-cover/block.json',
 			options: {
 				printWidth: 60,
 			},

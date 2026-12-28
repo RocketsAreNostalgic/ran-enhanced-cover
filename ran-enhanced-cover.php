@@ -15,7 +15,7 @@
  * License: GPL-2.0-or-later
  * License URI: https://www.gnu.org/licenses/gpl-2.0.html
  *
- * @package RAN_Video_Cover
+ * @package RAN_Enhanced_Cover
  */
 
 if ( ! defined( 'ABSPATH' ) ) {
@@ -23,11 +23,11 @@ if ( ! defined( 'ABSPATH' ) ) {
 }
 
 // phpcs:ignore Squiz.Commenting.InlineComment.InvalidEndChar -- Release Please marker.
-define( 'RAN_VIDEO_COVER_VERSION', '1.4.0' ); // x-release-please-version
-define( 'RAN_VIDEO_COVER_PLUGIN_FILE', __FILE__ );
-define( 'RAN_VIDEO_COVER_PLUGIN_DIR', plugin_dir_path( __FILE__ ) );
-define( 'RAN_VIDEO_COVER_PLUGIN_URL', plugin_dir_url( __FILE__ ) );
+define( 'RAN_ENHANCED_COVER_VERSION', '1.4.0' ); // x-release-please-version
+define( 'RAN_ENHANCED_COVER_PLUGIN_FILE', __FILE__ );
+define( 'RAN_ENHANCED_COVER_PLUGIN_DIR', plugin_dir_path( __FILE__ ) );
+define( 'RAN_ENHANCED_COVER_PLUGIN_URL', plugin_dir_url( __FILE__ ) );
 
-require_once RAN_VIDEO_COVER_PLUGIN_DIR . 'includes/Blocks.php';
+require_once RAN_ENHANCED_COVER_PLUGIN_DIR . 'includes/Blocks.php';
 
-add_action( 'init', array( \RAN\VideoCover\Blocks::class, 'register' ) );
+add_action( 'init', array( \RAN\EnhancedCover\Blocks::class, 'register' ) );

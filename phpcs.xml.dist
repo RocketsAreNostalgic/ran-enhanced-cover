@@ -1,5 +1,5 @@
 <?xml version="1.0"?>
-<ruleset name="RAN Video Cover">
+<ruleset name="RAN Enhanced Cover">
 	<description>RAN WordPress plugin standards with repository-local support and identity policy.</description>
 
 	<arg name="basepath" value="."/>
@@ -20,7 +20,7 @@
 	<exclude-pattern>*/build/*</exclude-pattern>
 	<exclude-pattern>*/node_modules/*</exclude-pattern>
 	<exclude-pattern>*/vendor/*</exclude-pattern>
-	<exclude-pattern>*/blocks/media/video-cover/*.asset.php</exclude-pattern>
+	<exclude-pattern>*/blocks/enhanced-cover/*.asset.php</exclude-pattern>
 
 	<!-- Shared RAN WordPress/WPCS/PHPCompatibility ancestry. -->
 	<rule ref="RANWordPressPlugin"/>
@@ -41,15 +41,14 @@
 		<properties>
 			<property name="prefixes" type="array">
 				<element value="ran_enhanced_cover"/>
-				<element value="ran_video_cover"/>
-				<element value="RAN\VideoCover"/>
+				<element value="RAN\EnhancedCover"/>
 			</property>
 		</properties>
 	</rule>
 
 	<!-- WordPress includes render.php inside a function, and the others run without WordPress, so none of these variables reach its global scope. -->
 	<rule ref="WordPress.NamingConventions.PrefixAllGlobals.NonPrefixedVariableFound">
-		<exclude-pattern>*/blocks/media/video-cover/render.php</exclude-pattern>
+		<exclude-pattern>*/blocks/enhanced-cover/render.php</exclude-pattern>
 		<exclude-pattern>*/scripts/prepare-pot-for-release.php</exclude-pattern>
 		<exclude-pattern>*/scripts/verify-release.php</exclude-pattern>
 		<exclude-pattern>*/tests/release-archive-contract.php</exclude-pattern>
