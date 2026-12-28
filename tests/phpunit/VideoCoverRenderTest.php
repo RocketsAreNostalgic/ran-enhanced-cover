@@ -98,6 +98,21 @@ class VideoCoverRenderTest extends \WP_UnitTestCase {
 	}
 
 	/**
+	 * Block markup can be edited by hand, so a source may hold anything. Skip the ones without an address and keep the rest.
+	 *
+	 * @return void
+	 */
+	public function test_video_sources_without_a_text_address_are_skipped(): void {
+		$rendered = do_blocks(
+			'<!-- wp:ran/enhanced-cover {"videoSources":[{"url":["https://example.com/list.mp4"]},{"url":{"0":"https://example.com/object.mp4"}},{"url":42},{"url":true},{"url":null},{"url":""},{},"https://example.com/text.mp4",{"url":"https://example.com/video.mp4"}]} --><p>Example content</p><!-- /wp:ran/enhanced-cover -->'
+		);
+
+		$this->assertSame( 1, substr_count( $rendered, '<source ' ) );
+		$this->assertStringContainsString( '<source src="https://example.com/video.mp4" type="video/mp4">', $rendered );
+		$this->assertStringContainsString( '<p>Example content</p>', $rendered );
+	}
+
+	/**
 	 * Invalid serialized inset and position values must not reach inline CSS.
 	 *
 	 * @return void
