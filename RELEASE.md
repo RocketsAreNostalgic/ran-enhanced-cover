@@ -28,7 +28,7 @@ When packaging `readme.txt`, `scripts/build-release.php` strips Release Please H
 
 ## Changelogs
 
-Release Please writes `CHANGELOG.md` from commit titles, for developers. People who use the plugin read the changelog in `readme.txt`, and we write that by hand. Nothing checks that it's there, so look for it before you merge a release pull request.
+Release Please writes `CHANGELOG.md` from commit titles, for developers. People who use the plugin read the changelog in `readme.txt`, and we write that by hand. On a release pull request, the shared Plugin Check workflow fails if the newest entry isn't the version being released. To fix that, correct `readme.txt` on `main`, then let the release pull request update.
 
 Update the `readme.txt` entry in the same pull request as a change users will notice, under the next version number. If a later change raises that number, update the heading.
 
