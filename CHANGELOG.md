@@ -1,5 +1,13 @@
 # Changelog
 
+## [1.4.1](https://github.com/RocketsAreNostalgic/ran-enhanced-cover/compare/v1.4.0...v1.4.1) (2026-12-28)
+
+
+### Bug Fixes
+
+* **block:** match class names to the Enhanced Cover name ([#78](https://github.com/RocketsAreNostalgic/ran-enhanced-cover/issues/78)) ([1744f2f](https://github.com/RocketsAreNostalgic/ran-enhanced-cover/commit/1744f2f2cc11276840258c9adb8e2fc308221062))
+* **editor:** ignore saved video sources without a valid address ([#76](https://github.com/RocketsAreNostalgic/ran-enhanced-cover/issues/76)) ([57499ab](https://github.com/RocketsAreNostalgic/ran-enhanced-cover/commit/57499abd7ef560e017c33c84c0234c9ccb198fa9))
+
 ## [1.4.0](https://github.com/RocketsAreNostalgic/ran-enhanced-cover/compare/v1.3.4...v1.4.0) (2026-12-28)
 
 
