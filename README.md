@@ -50,24 +50,24 @@ Until this plugin is listed in the WordPress.org Plugin Directory, updates arriv
 
 Add your own CSS to these names. They keep the same meaning on the public page and in the editor.
 
-| Class                          | What it's on                                                                |
-| ------------------------------ | --------------------------------------------------------------------------- |
-| `.wp-block-ran-enhanced-cover` | The whole block. WordPress adds this one, and it's the best place to start. |
-| `.ran-enhanced-cover__media`   | The video or poster image.                                                  |
-| `.ran-enhanced-cover__wash`    | The color wash over the media.                                              |
-| `.ran-enhanced-cover__content` | The blocks inside the cover.                                                |
-| `.ran-enhanced-cover__toggle`  | The pause/play button.                                                      |
-| `.is-paused`                   | The whole block, on the public page, while its video is paused.             |
+| Class                          | What it's on                                                                                       |
+| ------------------------------ | -------------------------------------------------------------------------------------------------- |
+| `.wp-block-ran-enhanced-cover` | The whole block. WordPress adds this one, and it's the best place to start.                        |
+| `.ran-enhanced-cover__media`   | The video or poster image.                                                                         |
+| `.ran-enhanced-cover__wash`    | The color wash over the media.                                                                     |
+| `.ran-enhanced-cover__content` | The blocks inside the cover.                                                                       |
+| `.ran-enhanced-cover__toggle`  | The pause/play button.                                                                             |
+| `.is-paused`                   | The whole block, on the public page, until its video plays. Covers without a video always have it. |
 
 The block's settings fill in these CSS variables on each cover, so change them in the editor and read them in your CSS.
 
-| Variable                                                                                | What it holds                                      |
-| --------------------------------------------------------------------------------------- | -------------------------------------------------- |
-| `--ran-enhanced-cover-min-height`                                                       | Minimum height. Not set with an aspect ratio.      |
-| `--ran-enhanced-cover-focal-x`, `-focal-y`                                              | Focal point, as percentages.                       |
-| `--ran-enhanced-cover-background`                                                       | Background color.                                  |
-| `--ran-enhanced-cover-wash`, `-wash-opacity`                                            | Color wash, and how strong it is from 0 to 1.      |
-| `--ran-enhanced-cover-toggle-block-start`, `-block-end`, `-inline-start`, `-inline-end` | Space between the button and each edge, or `auto`. |
+| Variable                                                                                | What it holds                                                                |
+| --------------------------------------------------------------------------------------- | ---------------------------------------------------------------------------- |
+| `--ran-enhanced-cover-min-height`                                                       | Minimum height. Not set with an aspect ratio.                                |
+| `--ran-enhanced-cover-focal-x`, `-focal-y`                                              | Focal point, as percentages.                                                 |
+| `--ran-enhanced-cover-background`                                                       | Background color.                                                            |
+| `--ran-enhanced-cover-wash`, `-wash-opacity`                                            | Color wash, and how strong it is from 0 to 1.                                |
+| `--ran-enhanced-cover-toggle-block-start`, `-block-end`, `-inline-start`, `-inline-end` | Space between the button and each edge, `auto`, or `50%` when it's centered. |
 
 ## Limits worth knowing first
 
